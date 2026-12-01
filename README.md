@@ -30,18 +30,17 @@ Demonstrates ability to build maintainable, performant, accessible web experienc
 - **Accessibility:** skip-link, `useReducedMotion`, `aria-*`, focus management, jsx-a11y lint
 - **Decisions:** `docs/adr/001-accent-theme.md`, `002-pwa-precache-strategy.md`, `003-lazy-section-architecture.md`
 
-## Showcase — 8 Projects
+## Showcase — 7 Projects
 
 | Project | Role |
 |---------|------|
-| **FER VGG16+SE-Block** (featured, thesis) | Researcher — 66.9% FER-2013, HF Spaces demo |
+| **FER VGG16+SE-Block** (featured, thesis) | Researcher — thesis-reported 66.9% FER-2013, HF Spaces demo |
 | **Agent Status** — AI observability | Architect — MCP, WebSocket, Recharts |
-| **AUREX** — AI Style Intelligence | Full-stack — Laravel + FastAPI microservice |
 | **CashFlow** — AI Finance | Full-stack — Vertex AI, Gmail API |
-| **PayrollPro** — HR/Payroll (flagship) | Architect — 262 tests, RBAC, Pulse |
+| **PayrollPro** — HR/Payroll (flagship) | Architect — 259+ PHPUnit tests, RBAC, Pulse |
 | **Explore Bali** — Travel booking | Full-stack — PHP native, 14-table MySQL |
 | **SuperFood** — OFD Data Platform | Data Engineer — 4-tier, 150 tests, PG16 |
-| **Next — Coming Soon** | Placeholder |
+| **SumenepBukuKerja** — Local Community Catalog | Full-stack — React 19, TypeScript, Convex, AES-256 Vault |
 
 Each project has case study route `/projects/:slug` with architecture, metrics, lessons, roadmap.
 

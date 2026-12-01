@@ -16,75 +16,126 @@ import {
 } from 'lucide-react';
 import { profile, navLinks, socials } from '@/lib/data';
 import { projects } from '@/lib/projects-data';
+import { useLanguage } from '@/lib/LanguageContext';
 
-// ── Section actions ──────────────────────────────────
-const sectionActions = navLinks.map(link => {
-  const iconMap = {
-    Home: Home,
-    About: User,
-    Skills: Code2,
-    Projects: Brain,
-    Gallery: Image,
-    Contact: Mail,
-  };
-  return {
-    id: `section-${link.name.toLowerCase()}`,
-    label: link.name,
-    description: `Scroll to ${link.name} section`,
-    icon: iconMap[link.name] || Search,
-    action: 'scroll',
-    href: link.href,
-  };
-});
+const SECTION_LABELS = {
+  en: { Home: 'Home', About: 'About', Journey: 'Journey', Projects: 'Projects', Skills: 'Skills', Gallery: 'Gallery', GitHub: 'GitHub', Contact: 'Contact' },
+  id: { Home: 'Beranda', About: 'Tentang', Journey: 'Jejak', Projects: 'Proyek', Skills: 'Keahlian', Gallery: 'Galeri', GitHub: 'GitHub', Contact: 'Kontak' },
+};
 
-// ── Quick actions ────────────────────────────────────
-const quickActions = [
-  {
-    id: 'download-resume',
-    label: 'Download Resume',
-    description: `Download ${profile.name}'s resume (PDF)`,
-    icon: Download,
-    action: 'link',
-    href: profile.resumeUrl,
-  },
-  {
-    id: 'open-github',
-    label: 'Open GitHub',
-    description: 'View source code and repositories',
-    icon: Github,
-    action: 'link',
-    href: socials.find(s => s.name === 'GitHub')?.href || '#',
-  },
-  {
-    id: 'open-linkedin',
-    label: 'Open LinkedIn',
-    description: 'Connect on LinkedIn',
-    icon: Linkedin,
-    action: 'link',
-    href: socials.find(s => s.name === 'LinkedIn')?.href || '#',
-  },
-  {
-    id: 'contact-whatsapp',
-    label: 'Contact via WhatsApp',
-    description: 'Send a message directly',
-    icon: MessageCircle,
-    action: 'link',
-    href: 'https://wa.me/6282337753394',
-  },
-];
+const ICON_MAP = {
+  Home,
+  About: User,
+  Skills: Code2,
+  Projects: Brain,
+  Gallery: Image,
+  Contact: Mail,
+};
 
-// ── Project actions ──────────────────────────────────
-const projectActions = projects.map(p => ({
-  id: `project-${p.id}`,
-  label: p.title,
-  description: p.category,
-  icon: p.icon || Brain,
-  action: 'project',
-  project: p,
-}));
+const PALETTE_COPY = {
+  en: {
+    ariaLabel: 'Command palette',
+    placeholder: 'Search pages, projects, actions...',
+    empty: 'No results found.',
+    quickActions: 'Quick Actions',
+    sections: 'Sections',
+    projects: 'Projects',
+    scrollTo: (name) => `Scroll to ${name} section`,
+    downloadResume: 'Download Resume',
+    downloadResumeDesc: `Download ${profile.name}'s resume (PDF)`,
+    openGithub: 'Open GitHub',
+    openGithubDesc: 'View source code and repositories',
+    openLinkedin: 'Open LinkedIn',
+    openLinkedinDesc: 'Connect on LinkedIn',
+    contactWhatsapp: 'Contact via WhatsApp',
+    contactWhatsappDesc: 'Send a message directly',
+    navHint: 'Navigate',
+    openHint: 'Open',
+    closeHint: 'Close',
+  },
+  id: {
+    ariaLabel: 'Palet perintah',
+    placeholder: 'Cari halaman, proyek, aksi...',
+    empty: 'Tidak ada hasil ditemukan.',
+    quickActions: 'Aksi Cepat',
+    sections: 'Bagian Halaman',
+    projects: 'Proyek',
+    scrollTo: (name) => `Gulir ke bagian ${name}`,
+    downloadResume: 'Unduh CV',
+    downloadResumeDesc: `Unduh CV ${profile.name} (PDF)`,
+    openGithub: 'Buka GitHub',
+    openGithubDesc: 'Lihat kode sumber dan repositori',
+    openLinkedin: 'Buka LinkedIn',
+    openLinkedinDesc: 'Terhubung di LinkedIn',
+    contactWhatsapp: 'Hubungi via WhatsApp',
+    contactWhatsappDesc: 'Kirim pesan secara langsung',
+    navHint: 'Navigasi',
+    openHint: 'Buka',
+    closeHint: 'Tutup',
+  },
+};
 
 export default function CommandPalette() {
+  const { lang } = useLanguage();
+  const t = PALETTE_COPY[lang] || PALETTE_COPY.en;
+  const labels = SECTION_LABELS[lang] || SECTION_LABELS.en;
   const [open, setOpen] = useState(false);
+
+  const sectionActions = navLinks.map(link => {
+    const label = labels[link.name] || link.name;
+    return {
+      id: `section-${link.name.toLowerCase()}`,
+      label,
+      description: t.scrollTo(label),
+      icon: ICON_MAP[link.name] || Search,
+      action: 'scroll',
+      href: link.href,
+    };
+  });
+
+  const quickActions = [
+    {
+      id: 'download-resume',
+      label: t.downloadResume,
+      description: t.downloadResumeDesc,
+      icon: Download,
+      action: 'link',
+      href: profile.resumeUrl,
+    },
+    {
+      id: 'open-github',
+      label: t.openGithub,
+      description: t.openGithubDesc,
+      icon: Github,
+      action: 'link',
+      href: socials.find(s => s.name === 'GitHub')?.href || '#',
+    },
+    {
+      id: 'open-linkedin',
+      label: t.openLinkedin,
+      description: t.openLinkedinDesc,
+      icon: Linkedin,
+      action: 'link',
+      href: socials.find(s => s.name === 'LinkedIn')?.href || '#',
+    },
+    {
+      id: 'contact-whatsapp',
+      label: t.contactWhatsapp,
+      description: t.contactWhatsappDesc,
+      icon: MessageCircle,
+      action: 'link',
+      href: 'https://wa.me/6282337753394',
+    },
+  ];
+
+  const projectActions = projects.map(p => ({
+    id: `project-${p.id}`,
+    label: p.title,
+    description: p.category,
+    icon: p.icon || Brain,
+    action: 'project',
+    project: p,
+  }));
   // Mirror of `open` for global key handlers (avoids re-binding per toggle)
   const openRef = useRef(false);
   useEffect(() => { openRef.current = open; }, [open]);
@@ -183,7 +234,7 @@ export default function CommandPalette() {
               <div
                 role="dialog"
                 aria-modal="true"
-                aria-label="Command palette"
+                aria-label={t.ariaLabel}
                 className="relative overflow-hidden rounded-2xl border border-white/[0.08] shadow-2xl"
                 style={{
                   background: 'rgba(9, 9, 11, 0.92)',
@@ -200,17 +251,17 @@ export default function CommandPalette() {
                       autoComplete="off"
                       // eslint-disable-next-line jsx-a11y/no-autofocus -- intentional: focus search input on dialog open (ARIA dialog pattern; user just invoked palette via Cmd-K)
                       autoFocus
-                      placeholder="Search pages, projects, actions..."
+                      placeholder={t.placeholder}
                       className="flex h-14 w-full rounded-md bg-transparent py-3 text-base text-white outline-none placeholder:text-zinc-500"
                     />
                   </div>
                   <CommandPrimitive.List className="max-h-[360px] overflow-y-auto p-2">
                     <CommandPrimitive.Empty className="py-10 text-center text-sm text-zinc-500">
-                      No results found.
+                      {t.empty}
                     </CommandPrimitive.Empty>
 
                     {/* Quick Actions */}
-                    <CommandPrimitive.Group heading="Quick Actions">
+                    <CommandPrimitive.Group heading={t.quickActions}>
                       {quickActions.map((item) => (
                         <CommandPrimitive.Item
                           key={item.id}
@@ -232,7 +283,7 @@ export default function CommandPalette() {
                     <CommandPrimitive.Separator className="h-px bg-white/[0.06] mx-2 my-1" />
 
                     {/* Sections */}
-                    <CommandPrimitive.Group heading="Sections">
+                    <CommandPrimitive.Group heading={t.sections}>
                       {sectionActions.map((item) => (
                         <CommandPrimitive.Item
                           key={item.id}
@@ -254,7 +305,7 @@ export default function CommandPalette() {
                     <CommandPrimitive.Separator className="h-px bg-white/[0.06] mx-2 my-1" />
 
                     {/* Projects */}
-                    <CommandPrimitive.Group heading="Projects">
+                    <CommandPrimitive.Group heading={t.projects}>
                       {projectActions.map((item) => (
                         <CommandPrimitive.Item
                           key={item.id}
@@ -276,10 +327,10 @@ export default function CommandPalette() {
                     {/* Footer hint */}
                     <div className="px-4 py-2.5 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-zinc-400">
                       <div className="flex items-center gap-3">
-                        <span><kbd className="px-1 py-0.5 rounded bg-white/[0.06] font-mono">↑↓</kbd> Navigate</span>
-                        <span><kbd className="px-1 py-0.5 rounded bg-white/[0.06] font-mono">↵</kbd> Open</span>
+                        <span><kbd className="px-1 py-0.5 rounded bg-white/[0.06] font-mono">↑↓</kbd> {t.navHint}</span>
+                        <span><kbd className="px-1 py-0.5 rounded bg-white/[0.06] font-mono">↵</kbd> {t.openHint}</span>
                       </div>
-                      <span><kbd className="px-1 py-0.5 rounded bg-white/[0.06] font-mono">Esc</kbd> Close</span>
+                      <span><kbd className="px-1 py-0.5 rounded bg-white/[0.06] font-mono">Esc</kbd> {t.closeHint}</span>
                     </div>
                   </CommandPrimitive.List>
                 </CommandPrimitive>

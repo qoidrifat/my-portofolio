@@ -32,7 +32,7 @@ export default function StatCard({ icon: Icon, label, value, accent = 'blue', is
           <div className="text-2xl font-black text-white mb-0.5 tabular-nums tracking-tight">
             {value}
           </div>
-          <span className="text-[10px] font-medium text-zinc-500 uppercase tracking-wider">
+          <span className="text-[10px] font-medium text-zinc-400 uppercase tracking-wider">
             {label}
           </span>
         </>

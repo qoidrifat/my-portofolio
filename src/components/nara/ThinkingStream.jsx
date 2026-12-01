@@ -132,7 +132,9 @@ export function Caret({ color, height = 12, fadeAfter }) {
         borderRadius: 1,
         verticalAlign: -2,
         marginLeft: 1,
-        '--fade': fadeAfter != null ? `${fadeAfter.toFixed(2)}s` : 'none',
+        // Omitted rather than 'none': an invalid animation-delay makes the
+        // whole shorthand invalid, which would hide the caret immediately.
+        ...(fadeAfter != null ? { '--fade': `${fadeAfter.toFixed(2)}s` } : {}),
       })}
     />
   );

@@ -42,16 +42,18 @@ const agentStatusWidgets = [
   { label: 'Tokens', value: '24.5K', icon: Zap },
 ];
 
-const aurexWidgets = [
-  { label: 'Style Score', value: '92/100', icon: Sparkles },
-  { label: 'Selfies', value: 'Analyzed', icon: BarChart3 },
-  { label: 'AI Model', value: 'FastAPI', icon: Zap },
-];
+// AUREX removed from the portfolio — visual variant retired with it.
 
 const superfoodWidgets = [
   { label: 'Platforms', value: '3', icon: Globe },
   { label: 'Merchants', value: '128', icon: LineChart },
   { label: 'Menu Items', value: '192', icon: BarChart3 },
+];
+
+const sumenepWidgets = [
+  { label: 'Convex APIs', value: '113', icon: Zap },
+  { label: 'Phone Vault', value: 'AES-256', icon: Activity },
+  { label: 'Payload Cut', value: '−45.1%', icon: BarChart3 },
 ];
 
 const placeholderWidgets = [
@@ -64,14 +66,14 @@ function GeneratedThumbnail({ project }) {
   const isTravel = project.visual === 'travel-booking';
   const isCashflow = project.visual === 'cashflow';
   const isAgentStatus = project.visual === 'agent-status';
-  const isAurex = project.visual === 'aurex';
   const isSuperfood = project.visual === 'superfood';
+  const isSumenep = project.visual === 'sumenep-buku-kerja';
   const isPlaceholder = Boolean(project.isPlaceholder);
   const widgets = isTravel ? travelWidgets
     : isCashflow ? cashflowWidgets
     : isAgentStatus ? agentStatusWidgets
-    : isAurex ? aurexWidgets
     : isSuperfood ? superfoodWidgets
+    : isSumenep ? sumenepWidgets
     : isPlaceholder ? placeholderWidgets
     : payrollWidgets;
   const Icon = project.icon;

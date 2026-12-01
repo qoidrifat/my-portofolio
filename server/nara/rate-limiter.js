@@ -8,7 +8,20 @@
 // (INCR / SET NX), and the budget reservation is an atomic pair of
 // check-and-set operations on a single hash. No client-side read-modify-write.
 
-const FEATURE_PREFIX = process.env.NARA_RATELIMIT_PREFIX || 'nara';
+import { readKeyPrefix, logAccountingFailure } from './response-cache.js';
+
+/**
+ * Rate-limiter namespace (F2).
+ *
+ * Resolved per call, not at module load, so the environment can differ per
+ * invocation (tests, and any future runtime change). The default `nara` keeps
+ * existing deployments on the keyspace they already use.
+ *
+ * @returns {string}
+ */
+function featurePrefix() {
+  return readKeyPrefix(process.env.NARA_RATELIMIT_PREFIX, 'nara');
+}
 
 /** Redis REST endpoint, injected by Vercel from the marketplace integration. */
 function storeConfig() {
@@ -70,7 +83,9 @@ export function limits() {
     globalMonthly: Number(process.env.NARA_LIMIT_GLOBAL_MONTHLY ?? 400),
     monthlyBudgetUSD: Number(process.env.NARA_BUDGET_USD ?? 0.10),
     maxInputTokens: Number(process.env.NARA_MAX_INPUT_TOKENS ?? 1200),
-    maxOutputTokens: Number(process.env.NARA_MAX_OUTPUT_TOKENS ?? 800),
+    // Phase F: 800 → 600, matching deploy-provider's output ceiling so the
+    // reservation equals what the provider can actually be billed for.
+    maxOutputTokens: Number(process.env.NARA_MAX_OUTPUT_TOKENS ?? 600),
     // Published Deploy GLM-5.3-Flash rates (verified by smoke test GATE 3-A).
     inputPer1M: 0.05,
     outputPer1M: 0.17,
@@ -94,7 +109,7 @@ export async function checkAndReserve(who) {
   const sessionHash = await hashId(who.sessionId);
   const day = dayKey();
   const month = monthKey();
-  const p = FEATURE_PREFIX;
+  const p = featurePrefix();
 
   // Estimated cost reservation for one max-sized request (PRD §7.3 step 8).
   const estCost =
@@ -190,7 +205,7 @@ export async function reconcileUsage(u) {
   const L = limits();
   const cfg = storeConfig();
   const month = monthKey();
-  const p = FEATURE_PREFIX;
+  const p = featurePrefix();
   const sessionHash = await hashId(u.sessionId);
   const lockKey = `${p}:lock:${sessionHash}`;
 
@@ -200,6 +215,12 @@ export async function reconcileUsage(u) {
     (promptTokens / 1_000_000) * L.inputPer1M +
     (completionTokens / 1_000_000) * L.outputPer1M;
 
+  // B-02: accounting is best-effort and must never discard a paid answer. The
+  // operations above are idempotent Redis increments; if one fails the partial
+  // result is intentionally LEFT IN PLACE — re-running would double-charge, so
+  // there is no retry loop. Any shortfall is self-limiting: whatever part of the
+  // reservation was not released stays held (bounding spend) until the month key
+  // expires, and checkAndReserve() still fails closed on the next request.
   try {
     const budKey = `${p}:budget:${month}`;
     // Release the full reservation, then charge actual usage.
@@ -212,6 +233,14 @@ export async function reconcileUsage(u) {
       await redis(['HINCRBY', budKey, 'promptTokens', promptTokens]);
       await redis(['HINCRBY', budKey, 'completionTokens', completionTokens]);
     }
+  } catch (e) {
+    // Sanitized observability: a failure class only — never a session id, IP,
+    // question, or token count. reservationHeld=true tells the operator the
+    // reservation was not (fully) released and ages out with the month key.
+    logAccountingFailure({
+      reason: e instanceof Error && /^store_/.test(e.message) ? e.message : 'store_error',
+      reservationHeld: true,
+    });
   } finally {
     try {
       await redis(['DEL', lockKey]);
@@ -223,7 +252,7 @@ export async function reconcileUsage(u) {
 export async function releaseReservation(sessionId) {
   const cfg = storeConfig();
   if (!cfg) return;
-  const p = FEATURE_PREFIX;
+  const p = featurePrefix();
   const sessionHash = await hashId(sessionId);
   const L = limits();
   try {
@@ -238,7 +267,7 @@ export async function releaseReservation(sessionId) {
 /** Aggregate usage for monitoring — never exposes per-visitor data. */
 export async function getMonthlyUsage() {
   try {
-    const budKey = `${FEATURE_PREFIX}:budget:${monthKey()}`;
+    const budKey = `${featurePrefix()}:budget:${monthKey()}`;
     const [spent, promptTokens, completionTokens] = await Promise.all([
       redis(['HGET', budKey, 'spentUSD']),
       redis(['HGET', budKey, 'promptTokens']),
@@ -253,4 +282,20 @@ export async function getMonthlyUsage() {
   } catch {
     return null;
   }
+}
+
+// ── Test hooks (R1) ─────────────────────────────────────────────────────────
+// Exposed only so tests can assert env-driven namespace selection and salt
+// behaviour without issuing Redis commands. Neither function performs I/O.
+
+/** Current limiter namespace. @returns {string} */
+export function featurePrefixForTest() {
+  return featurePrefix();
+}
+
+/** Salted hash of an identifier, exactly as the limiter computes it.
+ *  @param {string} id
+ *  @returns {Promise<string>} hex digest */
+export async function hashIdForTest(id) {
+  return hashId(id);
 }

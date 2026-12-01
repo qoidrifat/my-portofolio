@@ -192,13 +192,13 @@ export default function NaraChatPanel({ open, onClose, onStateChange, seed = nul
           <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
             <div className="flex items-center gap-3">
               <div className="h-12 w-12 shrink-0 rounded-full bg-gradient-to-br from-[hsl(var(--accent-web))] to-[hsl(var(--accent-ai))] p-[2.5px]">
-                <div className="h-full w-full overflow-hidden rounded-full bg-zinc-100">
+                <div className="h-full w-full overflow-hidden rounded-full bg-zinc-900">
                   <NaraAvatar className="h-full w-full" />
                 </div>
               </div>
               <div>
                 <p className="text-sm font-bold leading-tight text-white">{t.chatTitle}</p>
-                <p className="text-[11px] leading-tight text-zinc-500">{t.chatSubtitle}</p>
+                <p className="text-[11px] leading-tight text-zinc-400">{t.chatSubtitle}</p>
               </div>
             </div>
             <button

@@ -12,7 +12,7 @@
 ### PayrollPro — HR, Attendance & Payroll
 - **Repo:** https://github.com/qoidrifat/payrollpro
 - **Status:** DEPLOYMENT BLOCKED — staging requires secrets/DB not available in this portfolio repo (see payrollpro repo for local Docker setup)
-- **Evidence:** 262 PHPUnit tests, `docs/mobile-api.yaml`, `docs/reports/*`, `public/projects/payrollpro/*.webp` verified via `scripts/verify-payrollpro-visuals.mjs`
+- **Evidence:** 259+ PHPUnit tests, `docs/mobile-api.yaml`, `docs/reports/*`, `public/media/payrollpro/*.webp` verified via `scripts/verify-payrollpro-visuals.mjs`
 - **Next:** Staging on Laravel Cloud/Render with MySQL/PG + Redis, `docs/DEPLOYMENT.md` in payrollpro repo
 
 ### SuperFood — OFD Data Platform

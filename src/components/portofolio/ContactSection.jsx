@@ -19,41 +19,69 @@ const COPY = {
     eyebrow: 'Connection',
     headingMain: 'Get In',
     headingAccent: 'Touch',
-    intro: "Have a project in mind or just want to say hello? Let's collaborate to build something exceptional.",
+    intro: "Have a project in mind? Tell me about it and I'll reply within a day.",
+    infoEmail: 'Email',
+    infoPhone: 'Phone',
+    infoLocation: 'Location',
+    locationValue: 'Sumenep, East Java, Indonesia',
     emailLabel: 'Email Address',
     nameLabel: 'Full Name',
-    emailPlaceholder: 'john@example.com',
+    namePlaceholder: 'Your Name',
+    emailPlaceholder: 'you@email.com',
     messageLabel: 'Your Message',
     messagePlaceholder: 'Tell me about your project...',
-    recruiterHeading: 'Fast-Track for Recruiters',
-    recruiterIntro: 'Prefer immediate communication? Reach out via WhatsApp or copy my direct email in one click.',
+    recruiterHeading: 'Reach out directly',
+    recruiterIntro: 'For quicker replies, message me on WhatsApp or copy my email below.',
     copyEmail: 'Copy Email',
+    copiedEmail: 'Copied!',
     whatsapp: 'Direct WhatsApp',
-    submitLabel: 'Transmit Message',
-    transmitting: 'Transmitting…',
-    success: 'Message sent! I\'ll get back to you as soon as possible.',
+    submitLabel: 'Send Message',
+    transmitting: 'Sending…',
+    success: "Message sent! I'll get back to you as soon as possible.",
     cooldown: 'Message already sent. You can send another one in',
     error: 'Something went wrong. Please try again, or email me directly at',
+    toastCopyTitle: 'Email Copied to Clipboard! 📋',
+    toastCopyDesc: 'qoidrifat23@gmail.com ready to paste into your mail app.',
+    toastCopyFailTitle: 'Clipboard unavailable',
+    toastCopyFailDesc: 'Please manually copy: qoidrifat23@gmail.com',
+    toastSentTitle: 'Message sent! 🎉',
+    toastSentDesc: "Thanks for reaching out — I'll get back to you as soon as possible.",
+    toastErrTitle: 'Something went wrong',
+    toastErrDesc: 'Please try again or email me directly at qoidrifat23@gmail.com',
   },
   id: {
     eyebrow: 'Kontak',
     headingMain: 'Hubungi',
     headingAccent: 'Saya',
-    intro: 'Memiliki proyek dalam pikiran atau hanya ingin menyapa? Mari kita bangkit sesuatu yang luar biasa bersama.',
-    emailLabel: 'Email',
+    intro: 'Ceritakan proyek atau kebutuhan tim Anda. Saya biasanya membalas dalam satu hari kerja.',
+    infoEmail: 'Email',
+    infoPhone: 'Telepon',
+    infoLocation: 'Lokasi',
+    locationValue: 'Sumenep, Jawa Timur, Indonesia',
+    emailLabel: 'Alamat Email',
     nameLabel: 'Nama Lengkap',
-    emailPlaceholder: 'john@example.com',
+    namePlaceholder: 'Nama Anda',
+    emailPlaceholder: 'nama@email.com',
     messageLabel: 'Pesan Anda',
-    messagePlaceholder: 'Ceritakan tentang proyek Anda...',
-    recruiterHeading: 'Pantas untuk Rekrutmen',
-    recruiterIntro: 'Memprediksi komunikasi segera? Hubungi melalui WhatsApp atau salin email langsung saya dengan satu klik.',
-    copyEmail: 'Disalin!',
+    messagePlaceholder: 'Ceritakan kebutuhan proyek atau peluang kolaborasi Anda...',
+    recruiterHeading: 'Kontak langsung',
+    recruiterIntro: 'Untuk balasan lebih cepat, hubungi via WhatsApp atau salin email saya di bawah.',
+    copyEmail: 'Salin Email',
+    copiedEmail: 'Tersalin!',
     whatsapp: 'WhatsApp Langsung',
     submitLabel: 'Kirim Pesan',
-    transmitting: 'Mentransmisikan…',
+    transmitting: 'Mengirim…',
     success: 'Pesan terkirim! Saya akan segera membalas.',
     cooldown: 'Pesan sudah terkirim. Anda dapat mengirim lagi dalam',
     error: 'Terjadi kesalahan. Silakan coba lagi, atau hubungi saya langsung di',
+    toastCopyTitle: 'Email Tersalin ke Clipboard! 📋',
+    toastCopyDesc: 'qoidrifat23@gmail.com siap ditempel ke aplikasi email Anda.',
+    toastCopyFailTitle: 'Clipboard tidak tersedia',
+    toastCopyFailDesc: 'Silakan salin secara manual: qoidrifat23@gmail.com',
+    toastSentTitle: 'Pesan terkirim! 🎉',
+    toastSentDesc: 'Terima kasih telah menghubungi — saya akan segera membalas.',
+    toastErrTitle: 'Terjadi kesalahan',
+    toastErrDesc: 'Silakan coba lagi atau kirim email langsung ke qoidrifat23@gmail.com',
   },
 };
 
@@ -73,16 +101,16 @@ export default function ContactSection() {
       await navigator.clipboard.writeText('qoidrifat23@gmail.com');
       setCopied(true);
       toast({
-        title: "Email Copied to Clipboard! 📋",
-        description: "qoidrifat23@gmail.com ready to paste into your mail app.",
+        title: t.toastCopyTitle,
+        description: t.toastCopyDesc,
         duration: 3500,
       });
       setTimeout(() => setCopied(false), 3000);
     } catch (e) {
       logError('Contact', e, { extra: { step: 'clipboard-write' } });
       toast({
-        title: "Clipboard unavailable",
-        description: "Please manually copy: qoidrifat23@gmail.com",
+        title: t.toastCopyFailTitle,
+        description: t.toastCopyFailDesc,
         duration: 4000,
       });
     }
@@ -133,16 +161,16 @@ export default function ContactSection() {
       setStatus('success');
       // Also show a toast notification for extra visibility
       toast({
-        title: "Message sent! 🎉",
-        description: "Thanks for reaching out — I'll get back to you as soon as possible.",
+        title: t.toastSentTitle,
+        description: t.toastSentDesc,
         duration: 5000,
       });
     } catch (e) {
       logError('Contact', e, { extra: { step: 'formspree-submit' } });
       setStatus('error');
       toast({
-        title: "Something went wrong",
-        description: "Please try again or email me directly at qoidrifat23@gmail.com",
+        title: t.toastErrTitle,
+        description: t.toastErrDesc,
         variant: "destructive",
         duration: 6000,
       });
@@ -157,21 +185,12 @@ export default function ContactSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-20">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="px-4 py-1.5 rounded-full bg-[hsl(var(--accent-web))]/10 border border-[hsl(var(--accent-web))]/20 text-[hsl(var(--accent-web))] text-[10px] font-bold uppercase tracking-[0.2em] mb-4 inline-block"
-          >
-            {t.eyebrow}
-          </motion.span>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black text-white mb-6"
+            className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-6"
           >
             {t.headingMain} <span className="text-zinc-500">{t.headingAccent}</span>
           </motion.h2>
@@ -197,9 +216,9 @@ export default function ContactSection() {
           >
             <div className="space-y-6">
               {[
-                { icon: Mail, label: "Email", value: "qoidrifat23@gmail.com", href: "mailto:qoidrifat23@gmail.com", color: "blue", hoverBorder: 'hover:border-[hsl(var(--accent-web))]/30', iconStyle: 'border-[hsl(var(--accent-web))]/30 bg-[hsl(var(--accent-web))]/10 text-[hsl(var(--accent-web))]' },
-                { icon: Phone, label: "Phone", value: "+62 823 3775 3394", href: "tel:+6282337753394", color: "emerald", hoverBorder: 'hover:border-[hsl(var(--accent-ai))]/30', iconStyle: 'border-[hsl(var(--accent-ai))]/30 bg-[hsl(var(--accent-ai))]/10 text-[hsl(var(--accent-ai))]' },
-                { icon: MapPin, label: "Location", value: "Surabaya, Indonesia", color: "purple", hoverBorder: 'hover:border-purple-500/30', iconStyle: 'border-purple-500/30 bg-purple-500/10 text-purple-400' }
+                { icon: Mail, label: t.infoEmail, value: "qoidrifat23@gmail.com", href: "mailto:qoidrifat23@gmail.com", color: "blue", hoverBorder: 'hover:border-[hsl(var(--accent-web))]/30', iconStyle: 'border-[hsl(var(--accent-web))]/30 bg-[hsl(var(--accent-web))]/10 text-[hsl(var(--accent-web))]' },
+                { icon: Phone, label: t.infoPhone, value: "+62 823 3775 3394", href: "tel:+6282337753394", color: "emerald", hoverBorder: 'hover:border-[hsl(var(--accent-ai))]/30', iconStyle: 'border-[hsl(var(--accent-ai))]/30 bg-[hsl(var(--accent-ai))]/10 text-[hsl(var(--accent-ai))]' },
+                { icon: MapPin, label: t.infoLocation, value: t.locationValue, color: "purple", hoverBorder: 'hover:border-purple-500/30', iconStyle: 'border-purple-500/30 bg-purple-500/10 text-purple-400' }
               ].map((info, idx) => {
                 const content = (
                   <div className="flex items-center gap-5">
@@ -207,7 +226,7 @@ export default function ContactSection() {
                       <info.icon className="w-6 h-6" />
                     </div>
                     <div>
-                      <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-1">{info.label}</p>
+                      <p className="text-[11px] font-medium text-zinc-400 mb-1">{info.label}</p>
                       <p className="text-white font-bold">{info.value}</p>
                     </div>
                   </div>
@@ -243,7 +262,7 @@ export default function ContactSection() {
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 text-white text-xs font-semibold hover:bg-white/10 transition-all duration-300 active:scale-95"
                 >
                   {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-[hsl(var(--accent-web))]" />}
-                  <span>{copied ? 'Copied!' : t.copyEmail}</span>
+                  <span>{copied ? t.copiedEmail : t.copyEmail}</span>
                 </button>
                 <a
                   href="https://wa.me/6282337753394?text=Hi%20Qoid,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity."
@@ -272,31 +291,31 @@ export default function ContactSection() {
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 <div className="space-y-3">
-                  <label htmlFor="name" className="text-xs font-bold text-zinc-400 uppercase tracking-widest ml-1">{t.nameLabel}</label>
+                  <label htmlFor="name" className="text-xs font-medium text-zinc-400 ml-1">{t.nameLabel}</label>
                   <input 
                     type="text" name="name" id="name" required 
                     autoComplete="name"
-                    placeholder="John Doe"
-                    className="w-full bg-zinc-950/50 border border-white/5 rounded-2xl py-4 px-6 text-white placeholder:text-zinc-500 focus:ring-2 focus:ring-[hsl(var(--accent-web))]/50 focus:border-[hsl(var(--accent-web))]/50 outline-none transition-all duration-300 hover:border-[hsl(var(--accent-web))]/20" 
+                    placeholder={t.namePlaceholder}
+                    className="w-full bg-zinc-950/50 border border-white/5 rounded-2xl py-4 px-6 text-white placeholder:text-zinc-400 focus:ring-2 focus:ring-[hsl(var(--accent-web))]/50 focus:border-[hsl(var(--accent-web))]/50 outline-none transition-all duration-300 hover:border-[hsl(var(--accent-web))]/20" 
                   />
                 </div>
                 <div className="space-y-3">
-                  <label htmlFor="email" className="text-xs font-bold text-zinc-400 uppercase tracking-widest ml-1">{t.emailLabel}</label>
+                  <label htmlFor="email" className="text-xs font-medium text-zinc-400 ml-1">{t.emailLabel}</label>
                   <input 
                     type="email" name="email" id="email" required 
                     autoComplete="email"
-                    placeholder="john@example.com"
-                    className="w-full bg-zinc-950/50 border border-white/5 rounded-2xl py-4 px-6 text-white placeholder:text-zinc-500 focus:ring-2 focus:ring-[hsl(var(--accent-web))]/50 focus:border-[hsl(var(--accent-web))]/50 outline-none transition-all duration-300 hover:border-[hsl(var(--accent-web))]/20" 
+                    placeholder={t.emailPlaceholder}
+                    className="w-full bg-zinc-950/50 border border-white/5 rounded-2xl py-4 px-6 text-white placeholder:text-zinc-400 focus:ring-2 focus:ring-[hsl(var(--accent-web))]/50 focus:border-[hsl(var(--accent-web))]/50 outline-none transition-all duration-300 hover:border-[hsl(var(--accent-web))]/20" 
                   />
                 </div>
               </div>
               <div className="space-y-3">
-                <label htmlFor="message" className="text-xs font-bold text-zinc-400 uppercase tracking-widest ml-1">{t.messageLabel}</label>
+                <label htmlFor="message" className="text-xs font-medium text-zinc-400 ml-1">{t.messageLabel}</label>
                 <textarea 
                   name="message" id="message" rows="6" required 
                   autoComplete="off"
-                  placeholder="Tell me about your project..."
-                  className="w-full bg-zinc-950/50 border border-white/5 rounded-[2rem] py-4 px-6 text-white placeholder:text-zinc-500 focus:ring-2 focus:ring-[hsl(var(--accent-web))]/50 focus:border-[hsl(var(--accent-web))]/50 outline-none transition-all duration-300 resize-none hover:border-[hsl(var(--accent-web))]/20"
+                  placeholder={t.messagePlaceholder}
+                  className="w-full bg-zinc-950/50 border border-white/5 rounded-[2rem] py-4 px-6 text-white placeholder:text-zinc-400 focus:ring-2 focus:ring-[hsl(var(--accent-web))]/50 focus:border-[hsl(var(--accent-web))]/50 outline-none transition-all duration-300 resize-none hover:border-[hsl(var(--accent-web))]/20"
                 ></textarea>
               </div>
               {/* Honeypot — Formspree rejects any submission that fills _gotcha.
@@ -312,7 +331,7 @@ export default function ContactSection() {
               <button
                 type="submit"
                 disabled={status === 'submitting' || isCoolingDown}
-                className="group relative w-full overflow-hidden px-8 py-5 bg-[hsl(var(--accent-web-btn))] rounded-[2rem] text-white font-black text-sm uppercase tracking-[0.2em] transition-all hover:brightness-110 shadow-xl shadow-[hsl(var(--accent-web))]/20 disabled:opacity-60 disabled:cursor-wait"
+                className="group relative w-full overflow-hidden px-8 py-4 bg-[hsl(var(--accent-web-btn))] rounded-2xl text-white font-semibold text-sm transition-all hover:brightness-110 shadow-lg shadow-[hsl(var(--accent-web))]/20 disabled:opacity-60 disabled:cursor-wait"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-[hsl(var(--accent-web))] to-[hsl(var(--accent-web-btn))] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <span className="relative z-10 flex items-center justify-center gap-3">

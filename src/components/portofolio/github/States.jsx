@@ -17,10 +17,10 @@ const COPY = {
   },
   id: {
     unableToLoad: 'Gagal memuat data GitHub',
-    rateLimit: 'Batas API GitHub mungkin telah exceeded. Data akan segera kembali.',
+    rateLimit: 'Batas laju GitHub API mungkin tercapai. Data akan tersedia kembali sesaat lagi.',
     retry: 'Coba lagi',
     noRepos: 'Tidak ada repositori untuk ditampilkan',
-    noOriginalRepos: 'Tidak ada repositori publik asli yang tersedia. Cek lagi nanti untuk proyek baru.',
+    noOriginalRepos: 'Tidak ada repositori publik asli yang tersedia. Periksa kembali nanti untuk proyek terbaru.',
     browseGitHub: 'Lihat di GitHub',
     currentStreak: 'Streak Saat Ini',
     days: 'hari',
@@ -39,7 +39,7 @@ export function ErrorState({ onRetry }) {
         <AlertCircle className="w-6 h-6 text-red-400" aria-hidden="true" />
       </div>
       <h3 className="text-lg font-bold text-white mb-2">{t.unableToLoad}</h3>
-      <p className="text-zinc-500 text-sm max-w-md mx-auto mb-8 leading-relaxed">
+      <p className="text-zinc-400 text-sm max-w-md mx-auto mb-8 leading-relaxed">
         {t.rateLimit}
       </p>
       <motion.button
@@ -60,10 +60,10 @@ export function EmptyState() {
   return (
     <div className="text-center py-16">
       <div className="w-16 h-16 rounded-2xl bg-zinc-800/50 border border-zinc-700/50 flex items-center justify-center mx-auto mb-5">
-        <FolderOpen className="w-6 h-6 text-zinc-500" aria-hidden="true" />
+        <FolderOpen className="w-6 h-6 text-zinc-400" aria-hidden="true" />
       </div>
       <h3 className="text-lg font-bold text-white mb-2">{t.noRepos}</h3>
-      <p className="text-zinc-500 text-sm max-w-md mx-auto mb-6 leading-relaxed">
+      <p className="text-zinc-400 text-sm max-w-md mx-auto mb-6 leading-relaxed">
         {t.noOriginalRepos}
       </p>
       <a
@@ -111,9 +111,9 @@ export function StreakBadge({ eventsCount, isLoading }) {
       </div>
       <div className="text-2xl font-black text-white mb-0.5 tabular-nums tracking-tight">
         {streak}
-        <span className="text-base font-bold text-zinc-500 ml-0.5">{t.days}</span>
+        <span className="text-base font-bold text-zinc-400 ml-0.5">{t.days}</span>
       </div>
-      <span className="text-[10px] font-medium text-zinc-500 uppercase tracking-wider">
+      <span className="text-[10px] font-medium text-zinc-400 uppercase tracking-wider">
         {t.currentStreak}
       </span>
     </motion.div>

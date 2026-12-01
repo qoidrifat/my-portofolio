@@ -1,4 +1,4 @@
-import { Brain, Building2, Globe, MapPinned, Wallet, Activity, Sparkles } from 'lucide-react';
+import { Brain, Building2, Globe, MapPinned, Wallet, Activity, Store } from 'lucide-react';
 
 // Project + case-study content. Split out of data.js so the app shell
 // (Layout, Hero, intro) does not ship ~54 KB of case studies on the LCP path.
@@ -12,10 +12,10 @@ export const projects = [
     year: '2024',
     role: 'Researcher & Developer',
     impact: [
-      '+15.2% validation accuracy vs baseline',
-      '66.9% accuracy on FER-2013 in-the-wild dataset',
-      'Deployed real-time inference on Hugging Face Spaces',
-      'SE-Block attention for adaptive feature recalibration',
+      'VGG16 + SE-Block attention architecture for adaptive facial feature recalibration',
+      'Thesis evaluation reported 66.9% validation accuracy on FER-2013 (+15.2% vs baseline)',
+      'Deployed interactive real-time Gradio inference demo on Hugging Face Spaces',
+      'Mitigated class imbalance & noisy labels with Class Weights, Label Smoothing, and TTA',
     ],
     imageUrl: '/project1.webp',
     technologies: [
@@ -27,7 +27,7 @@ export const projects = [
 
 A key innovation of this project is the integration of the Squeeze-and-Excitation (SE-Block) attention mechanism immediately following the VGG16 backbone. This mechanism enables the model to adaptively recalibrate feature weights, effectively prioritizing crucial facial regions (such as the eyes and mouth) while suppressing background noise.
 
-To achieve optimal performance, an 'Aggressive Fine-Tuning' strategy was implemented by unfreezing high-level convolutional layers (blocks 4 & 5). Furthermore, advanced regularization techniques, including Label Smoothing and Class Weights, were applied to mitigate overfitting and address data imbalance. Experimental results demonstrate that this method (Optimized Scenario) achieved a validation accuracy of 66.9%, a significant 15.2% improvement over the baseline model. The final system has been deployed using Gradio on Hugging Face Spaces for real-time inference.`,
+To achieve optimal performance, an 'Aggressive Fine-Tuning' strategy was implemented by unfreezing high-level convolutional layers (blocks 4 & 5). Furthermore, advanced regularization techniques, including Label Smoothing and Class Weights, were applied to mitigate overfitting and address data imbalance. As reported in the undergraduate thesis evaluation, the optimized scenario reached 66.9% validation accuracy (+15.2% over the baseline scenario). The inference demo has been deployed using Gradio on Hugging Face Spaces.`,
     challenges:
 `1. Class Imbalance: The FER-2013 dataset exhibits extreme disparity in class distribution (e.g., 'Happy' is far more prevalent than 'Disgust'). 
    Solution: Implemented Class Weights within the Loss Function to penalize misclassifications of minority classes more heavily.
@@ -87,48 +87,7 @@ To achieve optimal performance, an 'Aggressive Fine-Tuning' strategy was impleme
     color: 'from-violet-500 to-cyan-500',
   },
 
-  // ── AUREX: AI-powered style intelligence ──
-  {
-    id: 3,
-    slug: 'aurex',
-    title: 'AUREX — AI Style Intelligence',
-    category: 'AI-Powered Web Application',
-    filterCategory: 'AI Web App',
-    accent: 'web',
-    year: '2026',
-    role: 'Full-stack Developer',
-    impact: [
-      'AI-powered facial landmark analysis for personalized style & outfit recommendations from selfies',
-      'Laravel 13 backend with Sanctum-protected API and TailwindCSS + AlpineJS frontend',
-      'Python FastAPI microservice architecture with MediaPipe FaceLandmarker for real-time inference',
-    ],
-    imageUrl: null,
-    visual: 'aurex',
-    technologies: [
-      'Laravel', 'PHP', 'Tailwind CSS', 'AlpineJS',
-      'Python', 'FastAPI', 'MySQL', 'SQLite',
-    ],
-    features: [
-      'AI-powered facial feature & skin tone analysis',
-      'Personalized outfit and style recommendations',
-      'Selfie upload with instant landmark detection',
-      'Laravel Sanctum for secure API authentication',
-      'Python FastAPI microservice with MediaPipe integration',
-      'Responsive TailwindCSS + AlpineJS frontend',
-      'Clean separation between PHP business logic and Python AI pipeline',
-      'MySQL production / SQLite local development',
-    ],
-    longDescription:
-      'AUREX is an AI style intelligence platform analyzing 3D facial landmarks and skin tones from selfies for style recommendations. Features a Laravel 13 backend with TailwindCSS and AlpineJS.\n\nAI inference runs via a Python FastAPI microservice powered by Google MediaPipe FaceLandmarker and OpenCV, delivering sub-100ms inference with Sanctum authentication.',
-    challenges:
-      '1. Microservice Architecture: Defined an OpenAPI specification between Laravel and Python FastAPI with graceful fallbacks.\n2. Landmark Detection: Client-side downscaling with MediaPipe GPU delegate processing for sub-100ms inference.\n3. Skin Tone Robustness: Multi-point sampling across facial landmarks for stable detection under varied lighting.',
-    githubUrl: 'https://github.com/qoidrifat/aurex',
-    demoUrl: null,
-    featured: false,
-    icon: Sparkles,
-    color: 'from-amber-500 to-rose-500',
-  },
-
+  // ── CashFlow: AI-powered personal finance ──
   {
     id: 7,
     slug: 'cashflow',
@@ -164,7 +123,7 @@ To achieve optimal performance, an 'Aggressive Fine-Tuning' strategy was impleme
     challenges:
       '1. Email Parsing: Template regex parser with ML fallback for bank/e-wallet formats.\n2. Vertex AI Integration: Structured prompts with confidence thresholds for receipt OCR.\n3. OAuth2 Security: Token encryption at rest and automatic token refresh handling.',
     githubUrl: 'https://github.com/qoidrifat/cashflow',
-    demoUrl: 'https://qoidrifat.github.io/cashflow/',
+    demoUrl: 'https://cashflow-live-demo.vercel.app',
     featured: false,
     icon: Wallet,
     color: 'from-emerald-500 to-teal-500',
@@ -184,7 +143,7 @@ To achieve optimal performance, an 'Aggressive Fine-Tuning' strategy was impleme
     description:
       'An open-source HR, attendance & payroll platform for Indonesian companies — Laravel 12 + Vue 3 + Inertia.js, QR & mobile attendance, BPJS/PPh 21 tax engine, payslip PDFs, self-service employee portal, and a public status page.',
     impact: [
-      '262 PHPUnit tests / 568 assertions covering services, policies, auth, attendance, payroll, portal, reports & settings',
+      '259+ PHPUnit tests covering services, policies, auth, attendance, payroll, portal, reports & settings',
       'QR + mobile attendance with GPS geofence and offline sync via a Sanctum-protected API',
       'Indonesian tax engine — BPJS Kesehatan, BPJS Ketenagakerjaan, PPh 21, PTKP, proration, payslip PDF',
       'Self-service employee portal + public status page + Laravel Pulse monitoring',
@@ -226,7 +185,7 @@ To achieve optimal performance, an 'Aggressive Fine-Tuning' strategy was impleme
       },
       {
         label: 'Testing',
-        items: ['PHPUnit 11', '262 tests', '568 assertions'],
+        items: ['PHPUnit 11', '259+ tests', 'CI Verified'],
       },
     ],
     features: [
@@ -245,14 +204,14 @@ To achieve optimal performance, an 'Aggressive Fine-Tuning' strategy was impleme
       'Light & dark mode with a modern responsive UI',
     ],
     metrics: [
-      { value: '262', label: 'PHPUnit Tests' },
-      { value: '568', label: 'Assertions' },
+      { value: '259+', label: 'PHPUnit Tests' },
       { value: '11', label: 'Modules' },
       { value: '3', label: 'User Roles' },
       { value: '4', label: 'Mobile Endpoints' },
       { value: '3', label: 'Export Libraries' },
       { value: '760', label: 'Attendance Records' },
       { value: '8', label: 'Demo Employees' },
+      { value: 'CI', label: 'GitHub Actions' },
     ],
     architecture: {
       summary:
@@ -315,7 +274,7 @@ To achieve optimal performance, an 'Aggressive Fine-Tuning' strategy was impleme
       ],
       foot: [
         { id: 'pulse', label: 'Laravel Pulse', sub: 'server health', icon: 'gauge' },
-        { id: 'tests', label: 'PHPUnit ×262', sub: '568 assertions', icon: 'flask' },
+        { id: 'tests', label: 'PHPUnit 259+', sub: 'automated suite', icon: 'flask' },
         { id: 'ci', label: 'GitHub Actions', sub: 'lint · test · audit', icon: 'workflow' },
       ],
     },
@@ -354,7 +313,7 @@ To achieve optimal performance, an 'Aggressive Fine-Tuning' strategy was impleme
       {
         title: 'Layered architecture earns its keep',
         detail:
-          'Keeping controllers as thin HTTP adapters and moving rules into Actions/Services/Repositories made a 262-test suite possible without test doubles fighting the framework.',
+          'Keeping controllers as thin HTTP adapters and moving rules into Actions/Services/Repositories made a 259+ test suite possible without test doubles fighting the framework.',
       },
       {
         title: 'One attendance model, many adapters',
@@ -369,7 +328,7 @@ To achieve optimal performance, an 'Aggressive Fine-Tuning' strategy was impleme
       {
         title: 'CI catches regressions early',
         detail:
-          'A GitHub Actions pipeline running lint, tests, build and a security audit kept the 262-test suite green while the feature surface grew to 11 modules.',
+          'A GitHub Actions pipeline running lint, tests, build and a security audit kept the 259+ test suite green while the feature surface grew to 11 modules.',
       },
     ],
     roadmap: [
@@ -379,7 +338,7 @@ To achieve optimal performance, an 'Aggressive Fine-Tuning' strategy was impleme
         status: 'In Progress',
         tone: 'active',
         detail:
-          'Grow beyond the current ≥20% coverage badge while keeping all 262 tests / 568 assertions green — prioritizing payroll proration and tax edge cases.',
+          'Grow beyond the current ≥20% coverage badge while keeping all 259+ PHPUnit tests green — prioritizing payroll proration and tax edge cases.',
       },
       {
         phase: 'Phase 2',
@@ -407,7 +366,7 @@ To achieve optimal performance, an 'Aggressive Fine-Tuning' strategy was impleme
       },
     ],
     longDescription:
-      'PayrollPro is an open-source HR, attendance, and payroll platform for Indonesian companies with BPJS Kesehatan, BPJS Ketenagakerjaan, PPh 21, and PTKP tax compliance.\n\nBuilt with Laravel 12, Vue 3, Inertia.js 2, and Tailwind CSS 3. Features three attendance capture adapters (manual, signed QR URLs, and Sanctum mobile API with GPS geofencing) backed by 262 PHPUnit tests (568 assertions), DomPDF payslips, and Laravel Pulse monitoring.',
+      'PayrollPro is an open-source HR, attendance, and payroll platform for Indonesian companies with BPJS Kesehatan, BPJS Ketenagakerjaan, PPh 21, and PTKP tax compliance.\n\nBuilt with Laravel 12, Vue 3, Inertia.js 2, and Tailwind CSS 3. Features three attendance capture adapters (manual, signed QR URLs, and Sanctum mobile API with GPS geofencing) backed by 259+ PHPUnit tests, DomPDF payslips, and Laravel Pulse monitoring.',
     challenges:
       '1. Payroll Compliance: Dedicated Services layer (payroll, tax, BPJS) with type-safe Enums, Action orchestration, and DomPDF generation.\n2. Device Attendance: Unified attendance model supporting manual forms, signed QR codes, and Sanctum mobile API with GPS geofencing.\n3. Multi-Surface State: Spatie Permission RBAC with isolated self-service employee portal.\n4. Sensitive PII: Field-level encryption at rest, CSP headers, rate limiting, and CI security audits.',
         githubUrl: 'https://github.com/qoidrifat/payrollpro',
@@ -931,32 +890,114 @@ To achieve optimal performance, an 'Aggressive Fine-Tuning' strategy was impleme
     color: 'from-orange-500 to-red-500',
   },
 
+  // ── SumenepBukuKerja: Community Local Service Directory & Convex Platform ──
   {
     id: 6,
-    slug: 'qoid-ra-psd',
-    title: 'Next Project — Coming Soon',
-    category: 'Upcoming Project',
-    filterCategory: 'Upcoming',
+    slug: 'sumenep-buku-kerja',
+    title: 'SumenepBukuKerja — Local Service Directory & Community Platform',
+    subtitle: 'Security-Hardened React 19 + TypeScript + Convex Directory for Sumenep',
+    category: 'Community Web Platform',
+    filterCategory: 'Web Platform',
     accent: 'web',
     year: '2026',
-    role: 'Currently Under Development',
+    role: 'Full-Stack Developer & Security Architect',
+    status: 'Production Live',
+    description:
+      'A local service directory and community request board for Sumenep, East Java — React 19, TypeScript, Tailwind v4, and Convex realtime backend with AES-GCM-256 citizen phone encryption, opaque WhatsApp contact handoff, and automated authorization auditing.',
     impact: [
-      'A new case study will be published soon',
-      'This portfolio is continuously evolving',
+      '113 public Convex endpoints audited by regression tests (106 auth-gated + 7 intentional public)',
+      'AES-GCM-256 + HKDF encryption-at-rest for citizen phone numbers with HMAC-128 search keys',
+      'Opaque 128-bit contactRef WhatsApp handoff keeps business phone numbers out of public APIs',
+      '45.1% public catalog payload reduction (447.9 KB → 245.8 KB across 500 listings) via explicit DTO projections',
     ],
     imageUrl: null,
-    technologies: [],
-    features: [],
+    visual: 'sumenep-buku-kerja',
+    technologies: [
+      'React 19', 'TypeScript', 'Vite 7', 'Tailwind CSS v4', 'Convex',
+      'Convex Auth', 'React Router v7', 'Shadcn UI', 'MapLibre GL',
+      'Vitest', 'Playwright',
+    ],
+    techGroups: [
+      {
+        label: 'Frontend',
+        items: ['React 19', 'TypeScript', 'Vite 7', 'React Router v7', 'Tailwind CSS v4', 'Shadcn UI', 'MapLibre GL'],
+      },
+      {
+        label: 'Backend & Realtime',
+        items: ['Convex', 'Convex Auth (Email OTP)', 'Convex Crons', 'Convex File Storage'],
+      },
+      {
+        label: 'Security',
+        items: ['AES-GCM-256 + HKDF Vault', 'HMAC-128 Search Index', 'Opaque contactRef', 'Security Desk + 9 Rules'],
+      },
+      {
+        label: 'Testing & QA',
+        items: ['Vitest', 'convex-test', 'Playwright E2E', 'Public Surface Audit'],
+      },
+    ],
+    features: [
+      'Local vendor & service catalog with map coordinates (MapLibre GL) and category filtering',
+      'Community service request board with sanitized DTOs (isMine, canManage, canOffer)',
+      'Opaque 128-bit contactRef WhatsApp handoff — zero raw business phone numbers exposed publicly',
+      'AES-GCM-256 + HKDF citizen phone vault (phoneVault.ts) with HMAC-128 lookup keys',
+      'Centralized authorization gates across 113 Convex functions enforced by public-surface-audit.test.ts',
+      'Security Desk dashboard with securityIncidents logging, 9 detection rules, and IP rate-limiting',
+      'Automated weekly private JSON backups via Convex cron & daily orphan blob pruning',
+      'Client-side SHA-256 upload deduplication and strict raster MIME allowlist (blocking SVG XSS)',
+    ],
+    metrics: [
+      { value: '113', label: 'Convex Functions' },
+      { value: '106', label: 'Auth-Gated APIs' },
+      { value: '−45.1%', label: 'Payload Cut' },
+      { value: 'AES-256', label: 'Phone Vault' },
+    ],
+    architecture: {
+      summary:
+        'SumenepBukuKerja separates public discovery surfaces from privileged mutations using explicit server-side DTO projections (toPublicCatalogVendor) and centralized Convex authorization guards. Sensitive citizen phone numbers flow strictly through phoneVault.ts (HKDF-derived AES-GCM-256 + HMAC-128 keys), while public business contacts resolve server-side via rate-limited opaque contactRef handoffs.',
+      lanes: [
+        {
+          id: 'client',
+          label: 'Client Surface',
+          nodes: [
+            { id: 'spa', label: 'React 19 + TS', sub: 'Vite 7 · Tailwind v4', icon: 'browser' },
+            { id: 'maps', label: 'MapLibre GL', sub: 'local geo-discovery', icon: 'globe' },
+            { id: 'upload', label: 'Image Pipeline', sub: 'SHA-256 dedup · raster', icon: 'layout' },
+          ],
+        },
+        {
+          id: 'auth',
+          label: 'Auth & Security Gates',
+          nodes: [
+            { id: 'cauth', label: 'Convex Auth', sub: 'Email OTP · sessions', icon: 'key' },
+            { id: 'guards', label: 'Auth Guards', sub: '106/113 gated APIs', icon: 'breaker' },
+            { id: 'sdesk', label: 'Security Desk', sub: '9 incident rules', icon: 'gauge' },
+          ],
+        },
+        {
+          id: 'data',
+          label: 'Vault & Storage',
+          nodes: [
+            { id: 'vault', label: 'phoneVault.ts', sub: 'AES-GCM-256 · HMAC', icon: 'lock' },
+            { id: 'convex', label: 'Convex DB', sub: 'explicit DTOs', icon: 'database' },
+            { id: 'crons', label: 'Backup & Prune', sub: 'weekly snapshot · 24h GC', icon: 'calendar' },
+          ],
+        },
+      ],
+      foot: [
+        { id: 'audit', label: 'Surface Audit', sub: 'regression-locked', icon: 'flask' },
+        { id: 'dto', label: '−45.1% Payload', sub: '37 → 21 fields', icon: 'gauge' },
+        { id: 'e2e', label: 'Vitest + Playwright', sub: 'unit & browser QA', icon: 'workflow' },
+      ],
+    },
     longDescription:
-      'This portfolio is continuously evolving. A brand new case study featuring cutting-edge technology and novel solutions is currently under development. Check back soon for the full story, including the challenges, architecture decisions, and key results.',
+      'SumenepBukuKerja is a production local service directory and community marketplace built for residents and small businesses in Sumenep, East Java. Designed with React 19, TypeScript, Vite 7, Tailwind CSS v4, and Convex, it connects citizens with local service providers through a curated catalog, community request board, verified reviews, and an admin security workspace.\n\nSecurity and data minimization are first-class engineering constraints. Public catalog queries apply explicit server-side projections (cutting 500-listing payloads by 45.1% from 447.9 KB to 245.8 KB and stripping internal IDs/analytics). Business phone numbers never appear in public responses — clicks resolve server-side via opaque 128-bit contactRef tokens into rate-limited WhatsApp handoffs. Citizen phone records are encrypted at rest with HKDF-derived AES-GCM-256 keys and searchable via HMAC-128 digests, while automated tests lock all 113 public Convex endpoints against accidental unauthenticated exposure.',
     challenges:
-      'Stay tuned — the full case study will be published once development is complete.',
-    githubUrl: '#',
-    demoUrl: null,
+      '1. Public Data Minimization: Prevent internal user IDs, analytics counters, and raw phone numbers from leaking through public queries.\n   Solution: Introduced explicit server-side DTO whitelists (toPublicCatalogVendor, request-dto.ts) and opaque 128-bit contactRef handoffs, verified by regression tests.\n\n2. Encrypting Citizen Phone Numbers Without Breaking Lookups: Raw numbers had to be encrypted at rest while remaining searchable.\n   Solution: Built phoneVault.ts with HKDF-derived AES-GCM-256 ciphertext paired with separate HMAC-128 search keys and an idempotent zero-downtime migration sequence.\n\n3. Preventing Auth Drift Across 113 Public Functions: Large serverless codebases easily ship unguarded mutations.\n   Solution: Wrote public-surface-audit.test.ts to statically scan src/convex/*.ts on every test run and fail CI if any public endpoint omits an authorization guard.',
+    githubUrl: 'https://github.com/qoidrifat/sumenepbukukerja',
+    demoUrl: 'https://sumenepbukukerja.freebuff.app',
     featured: false,
-    isPlaceholder: true,
-    icon: Sparkles,
-    color: 'from-violet-500 to-fuchsia-500',
+    icon: Store,
+    color: 'from-blue-500 to-cyan-500',
   },
 ];
 

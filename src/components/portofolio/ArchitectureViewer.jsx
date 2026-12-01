@@ -45,7 +45,7 @@ function ArchNode({ node, index, isInView, shouldReduceMotion }) {
         </div>
         <div className="min-w-0">
           <p className="text-[11px] font-bold text-white leading-tight truncate">{node.label}</p>
-          <p className="text-[9px] font-medium text-zinc-500 uppercase tracking-[0.08em] mt-0.5 truncate">
+          <p className="text-[9px] font-medium text-zinc-400 uppercase tracking-[0.08em] mt-0.5 truncate">
             {node.sub}
           </p>
         </div>
@@ -104,7 +104,7 @@ function Lane({ lane, index, isInView, shouldReduceMotion, compact = false }) {
         <span className="w-5 h-5 rounded-md bg-accent-web/10 border border-accent-web/20 flex items-center justify-center shrink-0">
           <span className="text-[9px] font-black text-accent-web">{index + 1}</span>
         </span>
-        <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-zinc-500 truncate">
+        <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-zinc-400 truncate">
           {lane.label}
         </span>
       </div>

@@ -6,6 +6,7 @@ import { queryClientInstance } from '@/lib/query-clients';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import { LanguageProvider } from '@/lib/LanguageContext';
 import HeroSection from '@/components/portofolio/HeroSection';
+import HeroDeveloperPass from '@/components/portofolio/HeroDeveloperPass';
 import ContactSection from '@/components/portofolio/ContactSection';
 import Layout from '@/Layout';
 import RepoCard from '@/components/portofolio/github/RepoCard';
@@ -31,7 +32,7 @@ describe('UI Component Test Suite', () => {
           <HeroSection />
         </Wrapper>
       );
-      expect(screen.getByText("Qoid Rif'at")).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 1, name: /Qoid Rif'at/i })).toBeInTheDocument();
       expect(screen.getByText(/Full-Stack Developer/)).toBeInTheDocument();
     });
 
@@ -41,8 +42,8 @@ describe('UI Component Test Suite', () => {
           <HeroSection />
         </Wrapper>
       );
-      expect(screen.getByText(/4\+/)).toBeInTheDocument();
-      expect(screen.getByText(/Engineering Experience|Years Coding/)).toBeInTheDocument();
+      expect(screen.getAllByText(/4\+/).length).toBeGreaterThan(0);
+      expect(screen.getByText(/^Coding$/)).toBeInTheDocument();
     });
 
     it('renders View Work and Download CV CTA controls', () => {
@@ -77,13 +78,13 @@ describe('UI Component Test Suite', () => {
           <ContactSection />
         </Wrapper>
       );
-      const submitBtn = screen.getByRole('button', { name: /transmit message/i });
+      const submitBtn = screen.getByRole('button', { name: /send message/i });
       expect(submitBtn).toHaveAttribute('type', 'submit');
     });
   });
 
   describe('Layout Navigation & Ergonomics', () => {
-    it('renders mobile menu trigger with accessible label and minimum size', () => {
+    it('renders mobile menu trigger with accessible label and minimum size', async () => {
       render(
         <Wrapper>
           <Layout>
@@ -91,12 +92,13 @@ describe('UI Component Test Suite', () => {
           </Layout>
         </Wrapper>
       );
-      const menuBtn = screen.getByRole('button', { name: /toggle menu/i });
+      // HamburgerSheet is lazy — wait for the chunk to resolve.
+      const menuBtn = await screen.findByRole('button', { name: /navigation menu/i }, { timeout: 5000 });
       expect(menuBtn).toBeInTheDocument();
       expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
     });
 
-    it('toggles mobile menu drawer on click', () => {
+    it('toggles mobile menu sheet on click', async () => {
       render(
         <Wrapper>
           <Layout>
@@ -104,7 +106,7 @@ describe('UI Component Test Suite', () => {
           </Layout>
         </Wrapper>
       );
-      const menuBtn = screen.getByRole('button', { name: /toggle menu/i });
+      const menuBtn = await screen.findByRole('button', { name: /navigation menu/i });
       fireEvent.click(menuBtn);
       expect(menuBtn).toHaveAttribute('aria-expanded', 'true');
     });
@@ -183,5 +185,46 @@ describe('UI Component Test Suite', () => {
       expect(screen.getAllByText('JavaScript').length).toBeGreaterThan(0);
       expect(screen.getAllByText('Tailwind').length).toBeGreaterThan(0);
     });
-});
+  });
+
+  describe('HeroDeveloperPass', () => {
+    it('renders developer pass front face with portrait and flips to Recruiter Brief', () => {
+      render(
+        <Wrapper>
+          <HeroDeveloperPass />
+        </Wrapper>
+      );
+      const portrait = screen.getByAltText(/portrait/i);
+      expect(portrait).toHaveAttribute('src', '/profile.webp');
+      expect(screen.getByText(/ID · QR-2026-FS/)).toBeInTheDocument();
+
+      const flipBtn = screen.getByRole('button', { name: /recruiter brief/i });
+      expect(flipBtn).toHaveAttribute('aria-pressed', 'false');
+      fireEvent.click(flipBtn);
+
+      const backBtn = screen.getByRole('button', { name: /id pass/i });
+      expect(backBtn).toHaveAttribute('aria-pressed', 'true');
+      const cashflowLink = screen.getByRole('link', { name: /cashflow ai/i });
+      expect(cashflowLink).toHaveAttribute('href', 'https://cashflow-live-demo.vercel.app');
+    });
+
+    it('copies email on back face and shows Copied confirmation', async () => {
+      const writeText = vi.fn().mockResolvedValue(undefined);
+      Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText },
+        configurable: true,
+      });
+
+      render(
+        <Wrapper>
+          <HeroDeveloperPass />
+        </Wrapper>
+      );
+      fireEvent.click(screen.getByRole('button', { name: /recruiter brief/i }));
+      fireEvent.click(screen.getByRole('button', { name: /copy email/i }));
+
+      expect(writeText).toHaveBeenCalledWith('qoidrifat23@gmail.com');
+      expect(await screen.findByText(/copied/i)).toBeInTheDocument();
+    });
+  });
 });

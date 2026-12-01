@@ -8,12 +8,15 @@
 // take precedence, so /api/nara-chat is served by this file. Verified against
 // the deployed routing table in the release-candidate phases.
 
-import { renderContextForPrompt, selectContext, KNOWLEDGE } from '../src/lib/nara/knowledge.js';
+import { renderContextForPrompt, knowledgeFingerprint } from '../src/lib/nara/knowledge.js';
+import { createHash } from 'node:crypto';
 import { checkTopic } from '../src/lib/nara/topic-guard.js';
-import { systemPrompt } from '../server/nara/prompt-policy.js';
+import { systemPrompt, PROMPT_VERSION } from '../server/nara/prompt-policy.js';
 import { validateResponse } from '../server/nara/response-validator.js';
-import { chatCompletion } from '../server/nara/deploy-provider.js';
-import { checkAndReserve, reconcileUsage, releaseReservation } from '../server/nara/rate-limiter.js';
+import { chatCompletion, modelId, generationSignature } from '../server/nara/deploy-provider.js';
+import { checkAndReserve, reconcileUsage, releaseReservation, limits } from '../server/nara/rate-limiter.js';
+import { enforceInputBudget } from '../server/nara/token-budget.js';
+import { cacheKey, cacheGet, cacheSet, dedupe, bumpMetric, logCacheOutcome } from '../server/nara/response-cache.js';
 
 // Vercel rejects 'nodejs18.x' — the current accepted values are 'nodejs',
 // 'edge' and 'experimental-edge'. 'nodejs' pins the platform default (20+).
@@ -139,28 +142,147 @@ export default async function handler(req, res) {
   const context = renderContextForPrompt({ question: message });
   const factsProvided = /## RELEVANT PROJECTS/.test(context);
 
+  // ── Phase A + D: cache lookup and enforced input budget ──
+  //
+  // The rate limiter above has already run, so a cache hit cannot be used to
+  // bypass request protection — it costs a visitor the same gate slot as a
+  // miss. What a hit does skip is the provider spend: the reservation made by
+  // checkAndReserve() is released below before returning.
+  //
+  // Cache scope (R4): every request is cacheable, because the key carries a
+  // digest of the exact conversation history. Identical question + identical
+  // history = the same deterministic answer, so a repeat is served instantly —
+  // without ever letting two visitors with different conversation states read
+  // each other's entry.
+  const history = Array.isArray(body.conversation) ? body.conversation.slice(-2) : [];
+  const cacheable = true;
+
+  const budget = enforceInputBudget({
+    system: systemPrompt(language),
+    context,
+    question: message,
+    history,
+    maxTokens: limits().maxInputTokens,
+  });
+
+  // Digest AFTER budget enforcement: the provider sees budget.history, so that
+  // is what determines the answer — and therefore what the key must cover.
+  const historyDigest = budget.history.length
+    ? createHash('sha256')
+        .update(budget.history.map((m) => `${m.role}\u0000${m.content}`).join('\u0001'))
+        .digest('hex')
+        .slice(0, 24)
+    : '';
+
+  const key = cacheKey({
+    question: message,
+    language,
+    knowledgeVersion: knowledgeFingerprint(),
+    promptVersion: PROMPT_VERSION,
+    modelId,
+    generation: generationSignature(),
+    historyDigest,
+  });
+
+  {
+    const hit = await cacheGet(key);
+    if (hit) {
+      // Defence in depth: a cached value was validated when it was written, but
+      // it crosses a process boundary, so it is re-validated on the way out.
+      // A value that would now be refused is treated as a miss instead of being
+      // served, which also retires entries written before a policy change.
+      const revalidated = validateResponse(hit, { language, questionScore: gate.score, factsProvided });
+      if (revalidated.status === 'ok' && revalidated.message === hit) {
+        bumpMetric('hit');
+        logCacheOutcome({ outcome: 'cached', ms: Date.now() - started });
+        // Nothing was spent, so the budget reservation must not stay held.
+        await releaseReservation(sessionId);
+        return res.status(200).json({
+          ok: true,
+          status: 'ok',
+          scope: 'portfolio',
+          message: hit,
+          usage: { remainingSessionMessages: gateResult.remaining ?? null, reasoningTokens: 0, cached: true },
+        });
+      }
+    }
+    bumpMetric('miss');
+  }
+
+  // A request already known to exceed the hard input budget is never sent.
+  // The visitor gets a deterministic, honest answer and the provider is not
+  // called — cheaper and safer than letting the provider truncate it.
+  if (!budget.fits) {
+    await releaseReservation(sessionId);
+    return res.status(200).json({
+      ok: true,
+      status: 'error',
+      scope: 'portfolio',
+      message: language === 'id'
+        ? 'Pertanyaan ini terlalu panjang untuk kuproses. Coba ringkas jadi satu atau dua kalimat, ya.'
+        : 'That question is too long for me to process. Try shortening it to a sentence or two.',
+    });
+  }
+
   try {
-    const provider = await chatCompletion({
-      system: systemPrompt(language),
-      context,
-      question: message,
-      language,
-      history: Array.isArray(body.conversation) ? body.conversation.slice(-2) : [],
-    });
+    // dedupe() reports ownership (B-01): the owner ran the provider and owns its
+    // bill; followers shared the owner's result and must only release the
+    // reservation they made, never book the owner's usage a second time.
+    // The key already covers the exact history digest, so concurrent identical
+    // conversations share safely and different conversations never meet.
+    const call = () =>
+      chatCompletion({
+        system: systemPrompt(language),
+        // Budget enforcement may have trimmed sections; the provider gets
+        // exactly what was measured, never the pre-trim context.
+        context: budget.context,
+        question: message,
+        language,
+        history: budget.history,
+      });
+    const deduped = await dedupe(key, call);
+    const provider = deduped.result;
+    bumpMetric('providerCall');
+    if (!deduped.owner) bumpMetric('deduped');
 
-    // FR-RATE-008: reconcile with provider-reported usage, release the lock.
-    await reconcileUsage({
-      sessionId,
-      promptTokens: provider.usage.promptTokens,
-      completionTokens: provider.usage.completionTokens,
-    });
-
-    // FR-KB-006: validate before returning (SR-006).
+    // FR-KB-006 first (B-02): decide the response before touching accounting, so
+    // an accounting failure can never turn a paid-for answer into a 502.
     const validated = validateResponse(provider.content, {
       language,
       questionScore: gate.score,
       factsProvided,
     });
+
+    // Only a grounded, non-refused answer is ever cached: a refusal or a
+    // sanitized edge case must be re-evaluated next time, not frozen.
+    //
+    // B-02: the cache write is best-effort, like the cache read. A store error
+    // here must cost the visitor the cache, never the answer — cacheSet already
+    // swallows internally, and a non-true return just skips the metric.
+    let stored = false;
+    if (validated.status === 'ok') {
+      stored = await Promise.resolve()
+        .then(() => cacheSet(key, validated.message))
+        .catch(() => false);
+      if (stored) bumpMetric('write');
+    }
+
+    // Observability line sits AFTER the write so its counters include it
+    // (the R3 log showed write:0 purely because of its old position).
+    logCacheOutcome({ outcome: deduped.owner ? 'provider' : 'deduped', tokens: budget.tokens, ms: Date.now() - started });
+
+    // FR-RATE-008: the owner reconciles its own reservation AND books the
+    // provider's actual usage. A follower releases only its own reservation —
+    // the same usage must never be booked twice.
+    if (deduped.owner) {
+      await reconcileUsage({
+        sessionId,
+        promptTokens: provider.usage.promptTokens,
+        completionTokens: provider.usage.completionTokens,
+      });
+    } else {
+      await releaseReservation(sessionId);
+    }
 
     return res.status(200).json({
       ok: true,

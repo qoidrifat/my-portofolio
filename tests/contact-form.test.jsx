@@ -27,7 +27,7 @@ async function fillAndSubmit({ name = 'Ada', email = 'ada@example.com', message 
   if (gotcha !== undefined) {
     fireEvent.change(document.querySelector('input[name="_gotcha"]'), { target: { value: gotcha } });
   }
-  const button = screen.getByRole('button', { name: /transmit message|kirim pesan/i });
+  const button = screen.getByRole('button', { name: /send message|kirim pesan/i });
   await act(async () => { fireEvent.submit(button.closest('form')); });
   return button;
 }
@@ -126,7 +126,7 @@ describe('ContactSection — send lifecycle', () => {
 
     await act(async () => { vi.advanceTimersByTime(61_000); });
 
-    const button = screen.getByRole('button', { name: /transmit message|kirim pesan/i });
+    const button = screen.getByRole('button', { name: /send message|kirim pesan/i });
     expect(button).not.toBeDisabled();
     await act(async () => { fireEvent.submit(button.closest('form')); });
     expect(spy).toHaveBeenCalledTimes(2);

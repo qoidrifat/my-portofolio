@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 382 114" fill="none" role="img" aria-label="QoidLab — Build. Innovate. Inspire.">
+  
+    <defs>
+      <linearGradient id="prim-ring" x1="12%" y1="88%" x2="86%" y2="12%">
+        <stop offset="0%" stop-color="#1d4ed8" />
+        <stop offset="32%" stop-color="#2563eb" />
+        <stop offset="62%" stop-color="#06b6d4" />
+        <stop offset="100%" stop-color="#2ef2c9" />
+      </linearGradient>
+      <linearGradient id="prim-facet-top" x1="18%" y1="30%" x2="88%" y2="25%">
+        <stop offset="0%" stop-color="#38bdf8" />
+        <stop offset="55%" stop-color="#22d3ee" />
+        <stop offset="100%" stop-color="#2ef2c9" />
+      </linearGradient>
+      <linearGradient id="prim-facet-left" x1="10%" y1="26%" x2="52%" y2="92%">
+        <stop offset="0%" stop-color="#38bdf8" />
+        <stop offset="48%" stop-color="#2563eb" />
+        <stop offset="100%" stop-color="#1d4ed8" />
+      </linearGradient>
+      <linearGradient id="prim-tail" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#2563eb" />
+        <stop offset="45%" stop-color="#06b6d4" />
+        <stop offset="100%" stop-color="#2ef2c9" />
+      </linearGradient>
+    </defs>
+  <g transform="translate(4, 7) scale(1)">
+    
+    <g>
+      <path d="
+    M 50 6.5
+    Q 52.5 5 55 6.5
+    L 84 23.5
+    Q 87 25.2 87 28.8
+    L 87 60.5
+    Q 87 62.6 85.2 61.5
+    L 71.2 53.2
+    Q 70 52.5 70 51
+    L 70 36.2
+    L 50 24.5
+    L 30 36.2
+    L 30 63.8
+    L 50 75.5
+    L 57.8 71
+    Q 59.5 70 61.1 71
+    L 73.2 78.2
+    Q 74.6 79 73.2 80
+    L 54.5 91.5
+    Q 50 94.2 45.5 91.5
+    L 16 74.5
+    Q 13 72.8 13 69.2
+    L 13 28.8
+    Q 13 25.2 16 23.5
+    L 45 6.5
+    Q 47.5 5 50 6.5 Z" fill="url(#prim-ring)" />
+      <path d="M 50 6.5 Q 52.5 5 55 6.5 L 84 23.5 Q 87 25.2 87 28.8 L 87 60.5 Q 87 62.6 85.2 61.5 L 71.2 53.2 Q 70 52.5 70 51 L 70 36.2 L 50 24.5 L 30 36.2 L 15 26.5 Q 14.2 24.6 16 23.5 L 45 6.5 Q 47.5 5 50 6.5 Z" fill="url(#prim-facet-top)" opacity="0.88" />
+      <path d="M 15 26.5 L 30 36.2 L 30 63.8 L 50 75.5 L 57.8 71 Q 59.5 70 61.1 71 L 73.2 78.2 Q 74.6 79 73.2 80 L 54.5 91.5 Q 50 94.2 45.5 91.5 L 16 74.5 Q 13 72.8 13 69.2 L 13 28.8 Q 13 27.3 15 26.5 Z" fill="url(#prim-facet-left)" opacity="0.92" />
+      <path d="
+    M 48.2 49.6
+    Q 50 48.5 51.9 49.7
+    L 95.8 76.2
+    Q 97.6 77.3 96.3 79.1
+    L 87.2 86.2
+    Q 85.5 87.5 83.6 86.4
+    L 47.6 64.5
+    Q 46 63.5 46 61.6
+    L 46 52.2
+    Q 46 50.8 48.2 49.6 Z" fill="url(#prim-tail)" />
+    </g>
+  </g>
+  <text x="122" y="64" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.6">
+    <tspan fill="#FFFFFF">Qoid</tspan><tspan fill="#1AC6F7">Lab</tspan>
+  </text>
+  <text x="125" y="92" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#94A3B8" letter-spacing="3.5">BUILD · INNOVATE · INSPIRE</text>
+</svg>

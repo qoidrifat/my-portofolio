@@ -1,10 +1,8 @@
-import { useState, Suspense, lazy } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Download, Briefcase, Code2, CheckCircle2, FileText } from 'lucide-react';
 import { profile } from '@/lib/data';
 import { useAnimatedCounter } from '@/hooks/useAnimatedCounter';
-
-const PortfolioMascot = lazy(() => import('@/components/mascot/PortfolioMascot'));
+import HeroDeveloperPass from '@/components/portofolio/HeroDeveloperPass';
 import { useLanguage } from '@/lib/LanguageContext';
 
 function AnimatedStat({ value, suffix = '', label, icon: Icon, delay = 0 }) {
@@ -53,7 +51,6 @@ function StaticStat({ display, label, icon: Icon }) {
 export default function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
   const { lang } = useLanguage();
-  const [mascotMood, setMascotMood] = useState(null);
 
   const t = {
     en: {
@@ -72,7 +69,7 @@ export default function HeroSection() {
         'Applied AI Integration',
       ],
       stats: {
-        experience: { display: '4+ Yrs', label: 'Engineering Experience' },
+        experience: { display: '4+ Yrs', label: 'Coding' },
         projects: { value: 8, suffix: '+', label: 'Showcased Projects' },
         tests: { value: 260, suffix: '+', label: 'Automated Tests' },
       },
@@ -82,7 +79,7 @@ export default function HeroSection() {
       greeting: 'Halo, Saya',
       role: 'Full-Stack Developer',
       tagline: 'Membangun aplikasi web end-to-end, arsitektur backend yang tangguh, dan pengalaman digital cerdas.',
-      location: `Berbasis di ${profile.location}. Terbuka untuk posisi remote & hybrid.`,
+      location: 'Berbasis di Sumenep, Jawa Timur, Indonesia. Terbuka untuk posisi remote & hybrid.',
       explore: 'Jelajahi Proyek',
       viewCv: 'Lihat CV',
       downloadCv: 'Unduh CV',
@@ -93,12 +90,38 @@ export default function HeroSection() {
         'Integrasi AI Terapan',
       ],
       stats: {
-        experience: { display: '4+ Yrs', label: 'Engineering Experience' },
+        experience: { display: '4+ Thn', label: 'Pengalaman Coding' },
         projects: { value: 8, suffix: '+', label: 'Proyek Portofolio' },
-        tests: { value: 260, suffix: '+', label: 'Automated Tests' },
+        tests: { value: 260, suffix: '+', label: 'Pengujian Otomatis' },
       },
+      previewCvAria: 'Pratinjau CV di tab baru',
+      downloadCvAria: 'Unduh CV langsung',
+      downloadCvTitle: 'Unduh CV (PDF)',
     },
-  }[lang] || t.en;
+  }[lang] || {
+    status: profile.status,
+    greeting: "Hi, I'm",
+    role: profile.role,
+    tagline: profile.tagline,
+    location: `Based in ${profile.location}. Available for remote & hybrid roles.`,
+    explore: 'Explore My Work',
+    viewCv: 'View CV',
+    downloadCv: 'Download CV',
+    capabilities: [
+      'Full-Stack Web Apps',
+      'Backend & REST APIs',
+      'Database Architecture',
+      'Applied AI Integration',
+    ],
+    stats: {
+      experience: { display: '4+ Yrs', label: 'Coding' },
+      projects: { value: 8, suffix: '+', label: 'Showcased Projects' },
+      tests: { value: 260, suffix: '+', label: 'Automated Tests' },
+    },
+    previewCvAria: 'Preview CV in new tab',
+    downloadCvAria: 'Download CV directly',
+    downloadCvTitle: 'Download CV (PDF)',
+  };
 
   const scrollToProjects = () => {
     const element = document.getElementById('projects');
@@ -131,8 +154,6 @@ export default function HeroSection() {
               initial={shouldReduceMotion ? false : { opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: 'easeOut' }}
-              onMouseEnter={() => setMascotMood('greeting')}
-              onMouseLeave={() => setMascotMood(null)}
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-accent-web text-xs font-medium mb-6 backdrop-blur-sm cursor-default hover:border-accent-web/30 transition-colors"
             >
               <span className="relative flex h-2 w-2">
@@ -178,7 +199,7 @@ export default function HeroSection() {
               className="text-sm sm:text-base text-zinc-300 max-w-xl mb-6 leading-relaxed"
             >
               {t.tagline}{' '}
-              <span className="text-zinc-500 block sm:inline mt-1 sm:mt-0 font-medium">
+              <span className="text-zinc-400 block sm:inline mt-1 sm:mt-0 font-medium">
                 {t.location}
               </span>
             </motion.p>
@@ -210,8 +231,6 @@ export default function HeroSection() {
               {/* Primary: Explore My Work */}
               <motion.button
                 onClick={scrollToProjects}
-                onMouseEnter={() => setMascotMood('curious')}
-                onMouseLeave={() => setMascotMood(null)}
                 className="group relative w-full sm:w-auto px-7 py-3.5 bg-accent-web text-accent-web-foreground shadow-lg shadow-accent-web/20 rounded-xl font-bold flex items-center justify-center gap-2 hover:brightness-110 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
                 whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
@@ -226,12 +245,10 @@ export default function HeroSection() {
                   href={profile.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onMouseEnter={() => setMascotMood('happy')}
-                  onMouseLeave={() => setMascotMood(null)}
                   className="group flex-1 sm:flex-initial px-5 py-3.5 bg-white/[0.04] border border-white/10 rounded-xl text-zinc-200 font-semibold flex items-center justify-center gap-2 hover:bg-white/[0.08] hover:text-white hover:border-white/20 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
                   whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
                   whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                  aria-label="Preview CV in new tab"
+                  aria-label={t.previewCvAria || 'Preview CV in new tab'}
                 >
                   <FileText className="w-4 h-4 text-accent-web" aria-hidden="true" />
                   <span>{t.viewCv}</span>
@@ -240,13 +257,11 @@ export default function HeroSection() {
                 <motion.a
                   href={profile.resumeUrl}
                   download
-                  onMouseEnter={() => setMascotMood('happy')}
-                  onMouseLeave={() => setMascotMood(null)}
                   className="p-3.5 bg-white/[0.04] border border-white/10 rounded-xl text-zinc-300 hover:text-white hover:bg-white/[0.08] hover:border-accent-web/30 transition-all duration-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
                   whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
                   whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                  aria-label="Download CV directly"
-                  title="Download CV (PDF)"
+                  aria-label={t.downloadCvAria || 'Download CV directly'}
+                  title={t.downloadCvTitle || 'Download CV (PDF)'}
                 >
                   <Download className="w-4 h-4 text-accent-web" aria-hidden="true" />
                 </motion.a>
@@ -282,25 +297,9 @@ export default function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right Column: Signature Animated Mascot */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center order-1 lg:order-2">
-            <div className="relative">
-              {/* Decorative aura behind mascot */}
-              <div
-                className="absolute inset-0 -m-8 rounded-full bg-gradient-to-tr from-accent-web/15 to-accent-ai/10 blur-3xl pointer-events-none"
-                aria-hidden="true"
-              />
-
-              {/* The Mascot — code-split to keep index chunk strictly within performance budget */}
-              <Suspense fallback={<div className="w-[240px] h-[240px]" aria-hidden="true" />}>
-                <PortfolioMascot
-                  externalExpression={mascotMood}
-                  onAskNara={() => window.dispatchEvent(new CustomEvent('nara:open'))}
-                  size={240}
-                  className="relative z-10"
-                />
-              </Suspense>
-            </div>
+          {/* Right Column: Interactive Holographic Developer Pass + Flip Recruiter Brief */}
+          <div className="lg:col-span-5 flex items-center justify-center order-1 lg:order-2">
+            <HeroDeveloperPass />
           </div>
         </div>
       </div>

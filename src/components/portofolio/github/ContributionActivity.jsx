@@ -4,7 +4,7 @@ import { Activity, ExternalLink } from 'lucide-react';
 import { LangDot } from './badges';
 import { SkeletonLine } from './Skeleton';
 import { timeAgo } from './utils';
-import { useCopy } from '@/lib/LanguageContext';
+import { useCopy, useLanguage } from '@/lib/LanguageContext';
 
 const COPY = {
   en: {
@@ -14,12 +14,13 @@ const COPY = {
   },
   id: {
     recentActivity: 'Aktivitas Terbaru',
-    latestUpdates: 'Perbaruan repositori terbaru',
+    latestUpdates: 'Pembaruan repositori terbaru',
     latest: 'Terbaru',
   },
 };
 
 export default function ContributionActivity({ repos, isLoading, isInView, shouldReduceMotion }) {
+  const { lang } = useLanguage();
   const t = useCopy(COPY);
   const recentActivity = useMemo(() => {
     if (!repos || repos.length === 0) return [];
@@ -60,7 +61,7 @@ export default function ContributionActivity({ repos, isLoading, isInView, shoul
         </div>
         <div>
           <h3 className="text-sm font-bold text-white">{t.recentActivity}</h3>
-          <p className="text-[10px] text-zinc-500 font-medium">{t.latestUpdates}</p>
+          <p className="text-[10px] text-zinc-400 font-medium">{t.latestUpdates}</p>
         </div>
       </div>
 
@@ -98,7 +99,7 @@ export default function ContributionActivity({ repos, isLoading, isInView, shoul
                 </div>
                 <div className="flex items-center gap-2 mt-0.5">
                   {repo.language && <LangDot language={repo.language} />}
-                  <span className="text-[10px] text-zinc-600">{timeAgo(repo.updatedAt)}</span>
+                  <span className="text-[10px] text-zinc-600">{timeAgo(repo.updatedAt, lang)}</span>
                 </div>
               </div>
               <ExternalLink className="w-3 h-3 text-zinc-700 shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true" />

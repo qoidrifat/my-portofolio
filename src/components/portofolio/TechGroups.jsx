@@ -16,7 +16,7 @@ export default function TechGroups({ groups, compact = false }) {
     <div className="space-y-5">
       {groups.map((group) => (
         <div key={group.label}>
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-500 mb-2.5">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-400 mb-2.5">
             {group.label}
           </p>
           <div className="flex flex-wrap gap-2">

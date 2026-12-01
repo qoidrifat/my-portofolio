@@ -470,10 +470,17 @@ img {
 
 @keyframes naraChFade {
   from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 @keyframes naraCaretBreath {
-  50% { opacity: 1; }
+  0%, 100% { opacity: 0.15; }
+  50%      { opacity: 1; }
+}
+
+/* Caret retires once the reply finished typing instead of blinking forever. */
+@keyframes naraCaretOut {
+  to { opacity: 0; }
 }
 
 @keyframes naraShimmer {
@@ -505,14 +512,20 @@ img {
    layers (p99 113 ms); the rise is animated per word instead. */
 .nara-ch {
   display: inline;
-  opacity: 0;
+  /* No base `opacity: 0` here: `both` already applies the `from` state before
+     the delay. Leaving it set made the element's own value the animation's
+     implicit target, which is the bug that hid every answer in production. */
   animation: naraChFade var(--f, 0.14s) ease-out both;
   animation-delay: var(--d, 0s);
 }
 
 .nara-caret {
   display: inline-block;
-  animation: naraCaretBreath 1.1s ease-in-out infinite;
+  /* Blink while typing, then fade after --fade (set per reply from its typing
+     duration). Without the second animation the caret blinked forever. */
+  animation:
+    naraCaretBreath 1.1s ease-in-out infinite,
+    naraCaretOut 0.45s ease-out var(--fade, 99999s) forwards;
 }
 
 .nara-shimmer {
@@ -570,4 +583,19 @@ img {
     color: #8e8e93;
     -webkit-text-fill-color: currentColor;
   }
+}
+
+/* ═══ CLI Terminal (TerminalEasterEgg) — subtle CRT scanline texture ═══ */
+.terminal-scan {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+@media (prefers-reduced-motion: reduce) {
+  /* the texture is static; nothing to disable — kept for symmetry with other motion rules */
 }

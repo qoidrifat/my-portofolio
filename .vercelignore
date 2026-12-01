@@ -1,0 +1,56 @@
+# =============================================================================
+# .vercelignore — Curated Production Allowlist for Vercel Deployment
+# =============================================================================
+# Ignore everything at the repository root by default, then explicitly include
+# only the core application source, serverless API, build configuration, and
+# essential engineering documentation.
+
+/*
+
+# ── Core root entry & build configuration ──
+!/index.html
+!/package.json
+!/package-lock.json
+!/vercel.json
+!/vite.config.js
+!/tailwind.config.js
+!/postcss.config.js
+!/jsconfig.json
+!/components.json
+!/README.md
+!/CHANGELOG.md
+!/LICENSE
+
+# ── Application source, static assets, and Vercel serverless API ──
+!/src
+!/public
+!/api
+!/server
+
+# ── Build scripts (only what `npm run build` requires) ──
+!/scripts
+/scripts/*
+!/scripts/generate-stats.mjs
+
+# ── Essential documentation only ──
+!/docs
+/docs/*
+!/docs/README.md
+!/docs/DEPLOYMENT.md
+!/docs/adr
+!/docs/nara
+/docs/nara/*
+!/docs/nara/04-ai-and-security-implementation.md
+!/docs/nara/06-quality-and-performance-report.md
+!/docs/nara/08-reference-ui-port.md
+!/docs/nara/09-e2e-framework.md
+!/docs/security
+/docs/security/*
+!/docs/security/phase-11-final-hardening.md
+!/docs/security/phase-12-release-candidate.md
+
+# ── Safety hygiene inside included directories ──
+**/node_modules
+**/*.log
+**/*.bak
+**/.DS_Store

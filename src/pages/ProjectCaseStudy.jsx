@@ -7,10 +7,76 @@ import {
   Gauge, ShieldCheck, BookOpen, FileText, Image as ImageIcon,
   Network, Lightbulb, Compass,
 } from 'lucide-react';
+import { profile } from '@/lib/data';
 import { projects } from '@/lib/projects-data';
+import { localizeProject } from '@/lib/projects-data-id';
+import { useLanguage } from '@/lib/LanguageContext';
 import ProjectVisual from '@/components/portofolio/ProjectVisual';
 import ArchitectureViewer from '@/components/portofolio/ArchitectureViewer';
 import TechGroups from '@/components/portofolio/TechGroups';
+
+const CS_COPY = {
+  en: {
+    notFoundTitle: 'Project not found',
+    notFoundDesc: "The case study you're looking for doesn't exist or has been removed.",
+    backPortfolio: 'Back to Portfolio',
+    caseStudy: 'Case Study',
+    year: 'Year',
+    technologies: 'Technologies',
+    keyResults: 'Key Results',
+    liveDemo: 'Live Demo',
+    sourceCode: 'Source Code',
+    overview: 'Overview',
+    projectMetrics: 'Project Metrics',
+    architecture: 'Architecture',
+    acquisitionStrategy: 'Acquisition Strategy',
+    recommendedLane: 'Recommended Lane',
+    reliability: 'reliability',
+    platformCoverage: 'Platform Coverage',
+    productionLane: 'Production lane:',
+    gallery: 'Gallery',
+    keyFeatures: 'Key Features',
+    challengesSolutions: 'Challenges & Solutions',
+    lessonsLearned: 'Lessons Learned',
+    takeaway: 'Takeaway',
+    futureRoadmap: 'Future Roadmap',
+    documentation: 'Documentation',
+    relatedA: 'Related',
+    relatedB: 'Projects',
+    relatedDesc: 'Explore more projects that share similar technologies or themes.',
+    readCaseStudy: 'Read Case Study',
+  },
+  id: {
+    notFoundTitle: 'Proyek tidak ditemukan',
+    notFoundDesc: 'Studi kasus yang Anda cari tidak tersedia atau telah dihapus.',
+    backPortfolio: 'Kembali ke Portofolio',
+    caseStudy: 'Studi Kasus',
+    year: 'Tahun',
+    technologies: 'Teknologi',
+    keyResults: 'Hasil Utama',
+    liveDemo: 'Demo Langsung',
+    sourceCode: 'Kode Sumber',
+    overview: 'Ringkasan',
+    projectMetrics: 'Metrik Proyek',
+    architecture: 'Arsitektur',
+    acquisitionStrategy: 'Strategi Akuisisi',
+    recommendedLane: 'Jalur Direkomendasikan',
+    reliability: 'keandalan',
+    platformCoverage: 'Cakupan Platform',
+    productionLane: 'Jalur produksi:',
+    gallery: 'Galeri',
+    keyFeatures: 'Fitur Utama',
+    challengesSolutions: 'Tantangan & Solusi',
+    lessonsLearned: 'Pelajaran Utama',
+    takeaway: 'Intisari',
+    futureRoadmap: 'Peta Jalan',
+    documentation: 'Dokumentasi',
+    relatedA: 'Proyek',
+    relatedB: 'Terkait',
+    relatedDesc: 'Jelajahi proyek lain dengan teknologi atau tema serupa.',
+    readCaseStudy: 'Baca Studi Kasus',
+  },
+};
 
 // ── Section wrapper with scroll-trigger ─────────────────────────────────────
 function FadeSection({ children, delay = 0, className = '' }) {
@@ -34,7 +100,7 @@ function StatCard({ value, label }) {
   return (
     <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center">
       <div className="text-2xl font-black text-white mb-1">{value}</div>
-      <div className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">{label}</div>
+      <div className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">{label}</div>
     </div>
   );
 }
@@ -42,13 +108,16 @@ function StatCard({ value, label }) {
 // ── Main component ──────────────────────────────────────────────────────────
 export default function ProjectCaseStudy() {
   const { slug } = useParams();
+  const { lang, setLang } = useLanguage();
+  const t = CS_COPY[lang] || CS_COPY.en;
 
-  const project = projects.find(p => p.slug === slug);
+  const rawProject = projects.find(p => p.slug === slug);
+  const project = localizeProject(rawProject, lang);
 
   useEffect(() => {
     if (!project) return;
-    document.title = `${project.title} — Qoid Rif'at`;
-    return () => { document.title = "Qoid Rif'at — Full-Stack Developer Portfolio"; };
+    document.title = `${project.title} — QoidLab`;
+    return () => { document.title = "QoidLab — Qoid Rif'at | Full-Stack Developer"; };
   }, [project]);
 
   // Scroll to top on mount
@@ -60,15 +129,18 @@ export default function ProjectCaseStudy() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-zinc-950 px-6">
         <div className="text-center max-w-md">
+          <div className="flex justify-center mb-6">
+            <img src={profile.brand.dark} alt="QoidLab" className="h-9 w-auto" />
+          </div>
           <div className="text-8xl font-black text-zinc-800 mb-6">404</div>
-          <h1 className="text-2xl font-bold text-white mb-3">Project not found</h1>
-          <p className="text-zinc-400 mb-8">The case study you're looking for doesn't exist or has been removed.</p>
+          <h1 className="text-2xl font-bold text-white mb-3">{t.notFoundTitle}</h1>
+          <p className="text-zinc-400 mb-8">{t.notFoundDesc}</p>
           <Link
             to="/"
             className="inline-flex items-center gap-2 px-6 py-3 bg-[hsl(var(--accent-web-btn))] rounded-xl text-white font-bold hover:brightness-110 transition-all duration-300"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to Portfolio
+            {t.backPortfolio}
           </Link>
         </div>
       </div>
@@ -77,7 +149,10 @@ export default function ProjectCaseStudy() {
 
   const hasDemo = project.demoUrl && project.demoUrl !== '#';
   const hasValidSourceCode = Boolean(project.githubUrl && project.githubUrl !== '#');
-  const relatedProjects = projects.filter(p => p.id !== project.id && (p.accent === project.accent || p.filterCategory === project.filterCategory)).slice(0, 3);
+  const relatedProjects = projects
+    .filter(p => p.id !== project.id && (p.accent === project.accent || p.filterCategory === project.filterCategory))
+    .slice(0, 3)
+    .map(p => localizeProject(p, lang));
 
   return (
     <div className="min-h-screen bg-zinc-950">
@@ -85,17 +160,45 @@ export default function ProjectCaseStudy() {
       <div className="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-lg border-b border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            <Link
-              to="/"
-              className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors text-sm font-medium group"
-            >
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-              <span>Back to Portfolio</span>
-            </Link>
+            <div className="flex items-center gap-4">
+              <Link to="/" aria-label="QoidLab Home" className="shrink-0">
+                <img src={profile.brand.dark} alt="QoidLab Logo" className="h-7 w-auto" />
+              </Link>
+              <span className="h-4 w-px bg-white/10 hidden sm:block" aria-hidden="true" />
+              <Link
+                to="/"
+                className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors text-sm font-medium group"
+              >
+                <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+                <span>{t.backPortfolio}</span>
+              </Link>
+            </div>
 
-            <span className="text-xs text-zinc-500 font-medium hidden sm:block">
-              Case Study
-            </span>
+            <div className="flex items-center gap-3">
+              <div className="flex items-center p-0.5 rounded-full bg-white/5 border border-border-soft text-xs font-mono">
+                <button
+                  type="button"
+                  onClick={() => setLang('en')}
+                  className={`px-2.5 py-1 rounded-full transition-all ${
+                    lang === 'en' ? 'bg-accent-web text-accent-web-foreground font-bold' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLang('id')}
+                  className={`px-2.5 py-1 rounded-full transition-all ${
+                    lang === 'id' ? 'bg-accent-web text-accent-web-foreground font-bold' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  ID
+                </button>
+              </div>
+              <span className="text-xs text-zinc-400 font-medium hidden sm:block">
+                {t.caseStudy}
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -146,7 +249,7 @@ export default function ProjectCaseStudy() {
               <div className="flex items-center gap-3 flex-wrap">
                 <span className="px-4 py-1.5 rounded-full bg-accent-web/10 border border-accent-web/20 text-accent-web text-[10px] font-bold uppercase tracking-[0.2em] inline-flex items-center gap-1.5">
                   <Sparkles className="w-3 h-3" />
-                  Case Study
+                  {t.caseStudy}
                 </span>
                 <span className="px-3 py-1.5 rounded-full bg-zinc-800/50 border border-zinc-700/50 text-zinc-400 text-[10px] font-bold uppercase tracking-[0.2em] inline-flex items-center gap-1.5">
                   <Calendar className="w-3 h-3" />
@@ -166,16 +269,16 @@ export default function ProjectCaseStudy() {
                   <span>{project.role}</span>
                 </div>
                 <span className="text-zinc-700">/</span>
-                <span className="text-zinc-500">{project.category}</span>
+                <span className="text-zinc-400">{project.category}</span>
               </div>
 
               {/* Quick stats */}
               <div className="grid grid-cols-3 gap-3">
-                <StatCard value={project.year} label="Year" />
-                <StatCard value={project.technologies.length} label="Technologies" />
+                <StatCard value={project.year} label={t.year} />
+                <StatCard value={project.technologies.length} label={t.technologies} />
                 <StatCard
                   value={Array.isArray(project.impact) ? project.impact.length : 0}
-                  label="Key Results"
+                  label={t.keyResults}
                 />
               </div>
 
@@ -188,7 +291,7 @@ export default function ProjectCaseStudy() {
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 px-8 py-4 bg-[hsl(var(--accent-web-btn))] rounded-2xl text-white font-bold hover:brightness-110 transition-all duration-300 shadow-lg shadow-accent-web/20 group"
                   >
-                    <span>Live Demo</span>
+                    <span>{t.liveDemo}</span>
                     <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </a>
                 )}
@@ -200,7 +303,7 @@ export default function ProjectCaseStudy() {
                     className="flex items-center justify-center gap-2 px-8 py-4 bg-white/5 border border-white/10 rounded-2xl text-white font-bold hover:bg-white/10 hover:border-white/20 transition-all duration-300"
                   >
                     <Github className="w-4 h-4" />
-                    <span>Source Code</span>
+                    <span>{t.sourceCode}</span>
                   </a>
                 )}
               </div>
@@ -219,7 +322,7 @@ export default function ProjectCaseStudy() {
                 <div className="w-10 h-10 rounded-2xl bg-accent-web/10 border border-accent-web/20 flex items-center justify-center">
                   <Rocket className="w-5 h-5 text-accent-web" />
                 </div>
-                <h2 className="text-2xl font-bold text-white">Overview</h2>
+                <h2 className="text-2xl font-bold text-white">{t.overview}</h2>
               </div>
               <div className="prose prose-invert max-w-none">
                 {project.longDescription.split('\n\n').map((para, i) => (
@@ -239,7 +342,7 @@ export default function ProjectCaseStudy() {
                   <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
                     <BarChart3 className="w-5 h-5 text-emerald-500" />
                   </div>
-                  <h2 className="text-2xl font-bold text-white">Key Results</h2>
+                  <h2 className="text-2xl font-bold text-white">{t.keyResults}</h2>
                 </div>
                 <div className="grid gap-3">
                   {project.impact.map((item, i) => (
@@ -266,7 +369,7 @@ export default function ProjectCaseStudy() {
                   <div className="w-10 h-10 rounded-2xl bg-accent-web/10 border border-accent-web/20 flex items-center justify-center">
                     <Gauge className="w-5 h-5 text-accent-web" />
                   </div>
-                  <h2 className="text-2xl font-bold text-white">Project Metrics</h2>
+                  <h2 className="text-2xl font-bold text-white">{t.projectMetrics}</h2>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {project.metrics.map((metric, i) => (
@@ -275,7 +378,7 @@ export default function ProjectCaseStudy() {
                       className="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.04] hover:border-accent-web/20 transition-all duration-300"
                     >
                       <div className="text-2xl md:text-3xl font-black text-white mb-1">{metric.value}</div>
-                      <div className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">{metric.label}</div>
+                      <div className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">{metric.label}</div>
                     </div>
                   ))}
                 </div>
@@ -291,7 +394,7 @@ export default function ProjectCaseStudy() {
                   <div className="w-10 h-10 rounded-2xl bg-accent-web/10 border border-accent-web/20 flex items-center justify-center">
                     <Network className="w-5 h-5 text-accent-web" />
                   </div>
-                  <h2 className="text-2xl font-bold text-white">Architecture</h2>
+                  <h2 className="text-2xl font-bold text-white">{t.architecture}</h2>
                 </div>
                 <ArchitectureViewer architecture={project.architecture} />
               </div>
@@ -306,7 +409,7 @@ export default function ProjectCaseStudy() {
                   <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
                     <Target className="w-5 h-5 text-amber-500" />
                   </div>
-                  <h2 className="text-2xl font-bold text-white">Acquisition Strategy</h2>
+                  <h2 className="text-2xl font-bold text-white">{t.acquisitionStrategy}</h2>
                 </div>
                 <div className="grid gap-3">
                   {project.tiers.map((tier) => (
@@ -320,14 +423,14 @@ export default function ProjectCaseStudy() {
                     >
                       {tier.recommended && (
                         <div className="absolute top-4 right-4 px-2.5 py-1 bg-accent-web/15 border border-accent-web/30 rounded-full">
-                          <span className="text-[9px] font-bold uppercase tracking-wider text-accent-web">Recommended Lane</span>
+                          <span className="text-[9px] font-bold uppercase tracking-wider text-accent-web">{t.recommendedLane}</span>
                         </div>
                       )}
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-2">
                         <span className="text-[10px] font-black text-accent-web uppercase tracking-[0.18em]">{tier.tier}</span>
                         <h3 className="text-base font-bold text-white">{tier.name}</h3>
                         <span className="text-[10px] font-bold px-2 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-zinc-400">
-                          {tier.reliability} reliability
+                          {tier.reliability} {t.reliability}
                         </span>
                         <span className={`text-[10px] font-bold px-2 py-1 rounded-lg border ${
                           tier.legal === 'Clean'
@@ -356,7 +459,7 @@ export default function ProjectCaseStudy() {
                   <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
                     <ShieldCheck className="w-5 h-5 text-emerald-500" />
                   </div>
-                  <h2 className="text-2xl font-bold text-white">Platform Coverage</h2>
+                  <h2 className="text-2xl font-bold text-white">{t.platformCoverage}</h2>
                 </div>
                 <div className="grid gap-3">
                   {project.platforms.map((platform) => (
@@ -372,8 +475,8 @@ export default function ProjectCaseStudy() {
                         </div>
                         <div>
                           <p className="text-sm font-bold text-white">{platform.name}</p>
-                          <p className="text-[10px] text-zinc-500 uppercase tracking-wider mt-0.5">
-                            Production lane: {platform.lane}
+                          <p className="text-[10px] text-zinc-400 uppercase tracking-wider mt-0.5">
+                            {t.productionLane} {platform.lane}
                           </p>
                         </div>
                       </div>
@@ -408,7 +511,7 @@ export default function ProjectCaseStudy() {
                   <div className="w-10 h-10 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
                     <ImageIcon className="w-5 h-5 text-purple-400" />
                   </div>
-                  <h2 className="text-2xl font-bold text-white">Gallery</h2>
+                  <h2 className="text-2xl font-bold text-white">{t.gallery}</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {project.screenshots.map((shot) => (
@@ -438,7 +541,7 @@ export default function ProjectCaseStudy() {
                 <div className="w-10 h-10 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
                   <Layers className="w-5 h-5 text-purple-500" />
                 </div>
-                <h2 className="text-2xl font-bold text-white">Technologies</h2>
+                <h2 className="text-2xl font-bold text-white">{t.technologies}</h2>
               </div>
               {/* Grouped view for projects that ship techGroups — matches the modal presentation */}
               {Array.isArray(project.techGroups) && project.techGroups.length > 0 ? (
@@ -466,7 +569,7 @@ export default function ProjectCaseStudy() {
                   <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
                     <ListChecks className="w-5 h-5 text-amber-500" />
                   </div>
-                  <h2 className="text-2xl font-bold text-white">Key Features</h2>
+                  <h2 className="text-2xl font-bold text-white">{t.keyFeatures}</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {project.features.map(feature => (
@@ -492,7 +595,7 @@ export default function ProjectCaseStudy() {
                 <div className="w-10 h-10 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
                   <Target className="w-5 h-5 text-red-500" />
                 </div>
-                <h2 className="text-2xl font-bold text-white">Challenges & Solutions</h2>
+                <h2 className="text-2xl font-bold text-white">{t.challengesSolutions}</h2>
               </div>
               <div className="prose prose-invert max-w-none">
                 {project.challenges.split('\n\n').map((para, i) => (
@@ -512,7 +615,7 @@ export default function ProjectCaseStudy() {
                   <div className="w-10 h-10 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center">
                     <Lightbulb className="w-5 h-5 text-violet-400" />
                   </div>
-                  <h2 className="text-2xl font-bold text-white">Lessons Learned</h2>
+                  <h2 className="text-2xl font-bold text-white">{t.lessonsLearned}</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {project.lessons.map((lesson, i) => (
@@ -524,8 +627,8 @@ export default function ProjectCaseStudy() {
                         <div className="w-6 h-6 rounded-lg bg-violet-500/10 border border-violet-500/20 flex items-center justify-center shrink-0">
                           <span className="text-[10px] font-black text-violet-400">{String(i + 1).padStart(2, '0')}</span>
                         </div>
-                        <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-zinc-500">
-                          Takeaway
+                        <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-zinc-400">
+                          {t.takeaway}
                         </span>
                       </div>
                       <h3 className="text-sm font-bold text-white mb-2 leading-snug">{lesson.title}</h3>
@@ -545,7 +648,7 @@ export default function ProjectCaseStudy() {
                   <div className="w-10 h-10 rounded-2xl bg-accent-web/10 border border-accent-web/20 flex items-center justify-center">
                     <Compass className="w-5 h-5 text-accent-web" />
                   </div>
-                  <h2 className="text-2xl font-bold text-white">Future Roadmap</h2>
+                  <h2 className="text-2xl font-bold text-white">{t.futureRoadmap}</h2>
                 </div>
                 <div className="relative">
                   {/* Vertical timeline rail */}
@@ -602,7 +705,7 @@ export default function ProjectCaseStudy() {
                   <div className="w-10 h-10 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center">
                     <FileText className="w-5 h-5 text-sky-400" />
                   </div>
-                  <h2 className="text-2xl font-bold text-white">Documentation</h2>
+                  <h2 className="text-2xl font-bold text-white">{t.documentation}</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {project.docs.map((doc) => (
@@ -634,9 +737,9 @@ export default function ProjectCaseStudy() {
             <FadeSection delay={0.1}>
               <div className="text-center mb-16">
                 <h2 className="text-3xl md:text-4xl font-black text-white mb-4">
-                  Related <span className="text-zinc-500">Projects</span>
+                  {t.relatedA} <span className="text-zinc-500">{t.relatedB}</span>
                 </h2>
-                <p className="text-zinc-400 text-lg">Explore more projects that share similar technologies or themes.</p>
+                <p className="text-zinc-400 text-lg">{t.relatedDesc}</p>
               </div>
             </FadeSection>
 
@@ -657,13 +760,13 @@ export default function ProjectCaseStudy() {
                           <div className="p-1.5 rounded-lg bg-zinc-800/50">
                             <rp.icon className="w-4 h-4 text-zinc-300" />
                           </div>
-                          <span className="text-[9px] font-medium text-zinc-500 uppercase tracking-wider">{rp.category}</span>
+                          <span className="text-[9px] font-medium text-zinc-400 uppercase tracking-wider">{rp.category}</span>
                         </div>
                         <h3 className="text-base font-bold text-white leading-snug group-hover:text-accent-web transition-colors mb-3">
                           {rp.title}
                         </h3>
                         <div className="flex items-center gap-1.5 text-accent-web text-xs font-bold">
-                          <span>Read Case Study</span>
+                          <span>{t.readCaseStudy}</span>
                           <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                         </div>
                       </div>

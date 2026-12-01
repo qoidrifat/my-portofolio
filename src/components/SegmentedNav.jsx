@@ -10,7 +10,7 @@
 // The result is a glide instead of a jump, and the label weight crossfades
 // during the travel rather than at the end.
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { spring, clamp } from '@/lib/motion/curves';
 
@@ -74,22 +74,40 @@ export default function SegmentedNav({ items, onSelect, className = '' }) {
   const x = useGlide(activeIndex, reduced);
   const n = items.length;
   const trackRef = useRef(/** @type {HTMLDivElement|null} */ (null));
-  const [segW, setSegW] = useState(0);
+  /** @type {[{left: number, width: number}[], (r: {left: number, width: number}[]) => void]} */
+  const [rects, setRects] = useState([]);
 
-  // The indicator is positioned in pixels, so its width must be measured after
-  // layout (labels vary per language) instead of assumed from a percentage.
-  useEffect(() => {
+  // Labels vary in width and per language, so segments are NOT uniform —
+  // an equal-division indicator (trackWidth / n) drifted 3–10px and sat
+  // narrower than its button on most items. Measure every button instead.
+  // useLayoutEffect so the first paint already shows a correctly placed pill.
+  useLayoutEffect(() => {
     const el = trackRef.current;
     if (!el) return undefined;
-    const measure = () => setSegW(el.clientWidth / n);
+    const measure = () =>
+      setRects(
+        Array.from(el.querySelectorAll('button')).map((b) => ({
+          left: b.offsetLeft,
+          width: b.offsetWidth,
+        })),
+      );
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
+    el.querySelectorAll('button').forEach((b) => ro.observe(b));
     return () => ro.disconnect();
-  }, [n]);
+  }, [items]);
 
   const pad = 3;
-  const indicatorW = Math.max(0, segW - 2 * pad);
+  // Interpolate the pill between the two segment rects the glide sits
+  // between; at integer x it lands exactly on that button's rect.
+  const i0 = Math.min(n - 1, Math.max(0, Math.floor(x)));
+  const i1 = Math.min(n - 1, i0 + 1);
+  const t = x - i0;
+  const a = rects[i0] ?? { left: 0, width: 0 };
+  const b = rects[i1] ?? a;
+  const indicatorLeft = pad + a.left + (b.left - a.left) * t;
+  const indicatorW = Math.max(0, a.width + (b.width - a.width) * t - 2 * pad);
 
   return (
     <div
@@ -105,15 +123,16 @@ export default function SegmentedNav({ items, onSelect, className = '' }) {
           data-nara-indicator=""
           className="pointer-events-none absolute top-0 h-full rounded-[9px] bg-white/[0.10]"
           style={{
-            left: pad + x * segW,
+            left: indicatorLeft,
             width: indicatorW,
-            transition: reduced ? 'none' : 'none',
             boxShadow: '0 1px 2px rgba(0,0,0,.18), 0 3px 10px rgba(0,0,0,.16)',
           }}
         />
         {items.map((it, i) => {
           // Weight follows distance from the continuous position, exactly like
-          // the reference: active inside half a segment, otherwise muted.
+          // the reference. Static Inter files can't tween font-weight (it
+          // snaps), so the bold state is a second aria-hidden layer that
+          // crossfades via opacity — compositor-only, no mid-glide pop.
           const near = Math.abs(x - i) < 0.5;
           return (
             <button
@@ -121,14 +140,26 @@ export default function SegmentedNav({ items, onSelect, className = '' }) {
               type="button"
               onClick={() => onSelect(it.href)}
               aria-current={it.active ? 'page' : undefined}
-              className="relative z-10 flex-1 whitespace-nowrap rounded-[9px] px-3 py-2 text-sm"
+              className="relative z-10 flex-1 whitespace-nowrap rounded-[9px] px-3 py-2 text-sm hover:bg-white/[0.06]"
               style={{
-                fontWeight: near ? 600 : 480,
+                fontWeight: 500,
                 color: near ? '#FFFFFF' : 'rgba(161,161,170,0.9)',
-                transition: 'color 260ms ease-out, font-weight 0ms',
+                transition: 'color 260ms ease-out, background-color 200ms ease-out',
               }}
             >
               {it.label}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex items-center justify-center px-3"
+                style={{
+                  fontWeight: 600,
+                  color: '#FFFFFF',
+                  opacity: near ? 1 : 0,
+                  transition: 'opacity 300ms ease-out',
+                }}
+              >
+                {it.label}
+              </span>
             </button>
           );
         })}

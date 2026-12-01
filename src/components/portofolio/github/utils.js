@@ -17,12 +17,23 @@ export function fmt(n) {
   return n;
 }
 
-export function timeAgo(dateStr) {
+export function timeAgo(dateStr, lang = 'en') {
   if (!dateStr) return '';
   const now = Date.now();
   const then = new Date(dateStr).getTime();
   const diff = now - then;
   const mins = Math.floor(diff / 60000);
+  if (lang === 'id') {
+    if (mins < 1) return 'baru saja';
+    if (mins < 60) return `${mins} mnt lalu`;
+    const hours = Math.floor(mins / 60);
+    if (hours < 24) return `${hours} jam lalu`;
+    const days = Math.floor(hours / 24);
+    if (days < 30) return `${days} hr lalu`;
+    const months = Math.floor(days / 30);
+    if (months < 12) return `${months} bln lalu`;
+    return `${Math.floor(months / 12)} thn lalu`;
+  }
   if (mins < 1) return 'just now';
   if (mins < 60) return `${mins}m ago`;
   const hours = Math.floor(mins / 60);
@@ -34,9 +45,9 @@ export function timeAgo(dateStr) {
   return `${Math.floor(months / 12)}y ago`;
 }
 
-export function formatDate(dateStr) {
+export function formatDate(dateStr, lang = 'en') {
   if (!dateStr) return '';
-  return new Date(dateStr).toLocaleDateString('en-US', {
+  return new Date(dateStr).toLocaleDateString(lang === 'id' ? 'id-ID' : 'en-US', {
     weekday: 'short',
     month: 'short',
     day: 'numeric',

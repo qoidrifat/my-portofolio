@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-25T12:11:44.245Z",
+  "generatedAt": "2026-12-01T18:17:07.424Z",
   "buildTime": "< 10s",
   "bundles": [
     {
       "name": "index.js",
-      "size": 202823,
-      "sizeLabel": "198.1 KB",
+      "size": 227518,
+      "sizeLabel": "222.2 KB",
       "type": "js"
     },
     {
@@ -15,21 +15,27 @@
       "type": "js"
     },
     {
-      "name": "vendor-framer.js",
-      "size": 130942,
-      "sizeLabel": "127.9 KB",
+      "name": "vendor-motion.js",
+      "size": 172878,
+      "sizeLabel": "168.8 KB",
       "type": "js"
     },
     {
       "name": "index.css",
-      "size": 92186,
-      "sizeLabel": "90.0 KB",
+      "size": 94464,
+      "sizeLabel": "92.3 KB",
       "type": "css"
     },
     {
       "name": "vendor-icons.js",
-      "size": 74532,
-      "sizeLabel": "72.8 KB",
+      "size": 75264,
+      "sizeLabel": "73.5 KB",
+      "type": "js"
+    },
+    {
+      "name": "GitHubSection.js",
+      "size": 43182,
+      "sizeLabel": "42.2 KB",
       "type": "js"
     },
     {
@@ -39,89 +45,77 @@
       "type": "js"
     },
     {
-      "name": "GitHubSection.js",
-      "size": 36139,
-      "sizeLabel": "35.3 KB",
-      "type": "js"
-    },
-    {
-      "name": "NaraWidget.js",
-      "size": 31261,
-      "sizeLabel": "30.5 KB",
-      "type": "js"
-    },
-    {
-      "name": "ProjectSection.js",
-      "size": 25858,
-      "sizeLabel": "25.3 KB",
+      "name": "TechGroups.js",
+      "size": 35811,
+      "sizeLabel": "35.0 KB",
       "type": "js"
     },
     {
       "name": "ProjectCaseStudy.js",
-      "size": 24143,
-      "sizeLabel": "23.6 KB",
+      "size": 26935,
+      "sizeLabel": "26.3 KB",
       "type": "js"
     },
     {
-      "name": "PortfolioMascot.js",
-      "size": 20991,
-      "sizeLabel": "20.5 KB",
+      "name": "ProjectSection.js",
+      "size": 26174,
+      "sizeLabel": "25.6 KB",
+      "type": "js"
+    },
+    {
+      "name": "NaraWidget.js",
+      "size": 23850,
+      "sizeLabel": "23.3 KB",
       "type": "js"
     },
     {
       "name": "ContactSection.js",
-      "size": 12231,
-      "sizeLabel": "11.9 KB",
+      "size": 12851,
+      "sizeLabel": "12.5 KB",
       "type": "js"
     },
     {
       "name": "CareerTimelineSection.js",
-      "size": 8927,
-      "sizeLabel": "8.7 KB",
-      "type": "js"
-    },
-    {
-      "name": "TechGroups.js",
-      "size": 8798,
-      "sizeLabel": "8.6 KB",
+      "size": 11875,
+      "sizeLabel": "11.6 KB",
       "type": "js"
     },
     {
       "name": "GallerySection.js",
-      "size": 8709,
-      "sizeLabel": "8.5 KB",
+      "size": 9482,
+      "sizeLabel": "9.3 KB",
       "type": "js"
     },
     {
       "name": "TechStackSection.js",
-      "size": 8381,
-      "sizeLabel": "8.2 KB",
-      "type": "js"
-    },
-    {
-      "name": "AboutSection.js",
-      "size": 8239,
-      "sizeLabel": "8.0 KB",
+      "size": 8675,
+      "sizeLabel": "8.5 KB",
       "type": "js"
     },
     {
       "name": "TerminalEasterEgg.js",
-      "size": 6206,
-      "sizeLabel": "6.1 KB",
+      "size": 7255,
+      "sizeLabel": "7.1 KB",
+      "type": "js"
+    },
+    {
+      "name": "AboutSection.js",
+      "size": 7229,
+      "sizeLabel": "7.1 KB",
       "type": "js"
     }
   ],
   "summary": {
-    "totalJsSize": 821010,
-    "totalJsSizeLabel": "801.8 KB",
-    "totalCssSize": 92186,
-    "totalCssSizeLabel": "90.0 KB",
-    "totalPageSize": 922485,
-    "totalPageSizeLabel": "900.9 KB",
-    "totalBundles": 18,
-    "totalSourceFiles": 67,
-    "totalLinesOfCode": 13413,
-    "jsxComponents": 50
+    "totalJsSize": 901809,
+    "totalJsSizeLabel": "880.7 KB",
+    "totalCssSize": 94464,
+    "totalCssSizeLabel": "92.3 KB",
+    "totalPageSize": 1006089,
+    "totalPageSizeLabel": "982.5 KB",
+    "totalBundles": 17,
+    "totalSourceFiles": 70,
+    "totalLinesOfCode": 15891,
+    "jsxComponents": 51
   },
   "scoresEstimated": {
     "performance": 78,

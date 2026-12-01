@@ -2,29 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/webp" href="/icon.webp" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Qoid Rif'at — Full-Stack Developer</title>
-    <meta name="description" content="Qoid Rif'at — Full-Stack Developer from Surabaya, Indonesia. Building end-to-end web applications, robust backend architectures, and intelligent digital experiences." />
+    <title>QoidLab — Qoid Rif'at | Full-Stack Developer</title>
+    <meta name="description" content="QoidLab — Qoid Rif'at, Full-Stack Developer from Sumenep, East Java, Indonesia. Building end-to-end web applications, robust backend architectures, and intelligent digital experiences." />
     <meta name="theme-color" content="#09090b" />
     <meta property="og:type"        content="website" />
-    <meta property="og:title"       content="Qoid Rif'at — Full-Stack Developer Portfolio" />
-    <meta property="og:description" content="Qoid Rif'at — Full-Stack Developer from Surabaya, Indonesia. Building end-to-end web applications, robust backend architectures, and intelligent digital experiences." />
-    <meta property="og:image"       content="/og-image.png" />
+    <meta property="og:site_name"   content="QoidLab" />
+    <meta property="og:title"       content="QoidLab — Qoid Rif'at | Full-Stack Developer Portfolio" />
+    <meta property="og:description" content="Qoid Rif'at — Full-Stack Developer from Sumenep, East Java, Indonesia. Building end-to-end web applications, robust backend architectures, and intelligent digital experiences." />
+    <meta property="og:image"       content="https://qoidlab.my.id/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:url"         content="https://qoidlab.my.id" />
     <meta name="twitter:card"        content="summary_large_image" />
-    <meta name="twitter:title"       content="Qoid Rif'at — Full-Stack Developer Portfolio" />
-    <meta name="twitter:description" content="Qoid Rif'at — Full-Stack Developer from Surabaya, Indonesia. Building end-to-end web applications, robust backend architectures, and intelligent digital experiences." />
-    <meta name="twitter:image"       content="/og-image.png" />
+    <meta name="twitter:title"       content="QoidLab — Qoid Rif'at | Full-Stack Developer Portfolio" />
+    <meta name="twitter:description" content="Qoid Rif'at — Full-Stack Developer from Sumenep, East Java, Indonesia. Building end-to-end web applications, robust backend architectures, and intelligent digital experiences." />
+    <meta name="twitter:image"       content="https://qoidlab.my.id/og-image.png" />
     <!-- ── Resource Hints ── -->
     <link rel="canonical" href="https://qoidlab.my.id" />
-    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
     <!-- ── Preload Critical Assets ── -->
-    <!-- Intro logo (LCP element during intro) -->
-    <link rel="preload" href="/logo.webp" as="image" type="image/webp" fetchpriority="high" />
+    <!-- Intro symbol & navbar lockup (LCP brand elements) -->
+    <link rel="preload" href="/brand/qoidlab-symbol.svg" as="image" type="image/svg+xml" fetchpriority="high" />
+    <link rel="preload" href="/brand/qoidlab-dark.svg" as="image" type="image/svg+xml" fetchpriority="high" />
     <!-- Hero section is text-only; profile.webp is not in above-fold viewport -->
     <!-- Self-hosted Inter font — essential for first text paint (high priority) -->
     <link rel="preload" href="/fonts/inter/Inter-normal-400.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
@@ -81,7 +86,6 @@
 /* Intro first-frame paint — instant dark overlay before any JS/CSS loads */
 #root{background:#09090b;min-height:100vh;min-height:100dvh}
     </style>
-    <title>Qoid Rif'at — AI &amp; Web Developer Portfolio</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -100,14 +104,15 @@
           "telephone": "+62 823 3775 3394",
           "address": {
             "@type": "PostalAddress",
-            "addressLocality": "Surabaya",
+            "addressLocality": "Sumenep",
+            "addressRegion": "East Java",
             "addressCountry": "ID"
           },
           "alumniOf": {
             "@type": "CollegeOrUniversity",
             "name": "Universitas Trunojoyo Madura"
           },
-          "knowsAbout": ["Full-Stack Web Development", "React", "Next.js", "Express", "Laravel", "Node.js", "TypeScript", "PostgreSQL", "REST APIs", "Artificial Intelligence"],
+          "knowsAbout": ["Full-Stack Web Development", "React", "Next.js", "Convex", "Express", "Laravel", "Node.js", "TypeScript", "PostgreSQL", "REST APIs", "Artificial Intelligence"],
           "sameAs": [
             "https://github.com/qoidrifat",
             "https://www.linkedin.com/in/qoid-rif-at-a6b9701b0/",
@@ -118,8 +123,8 @@
           "@type": "WebSite",
           "@id": "https://qoidlab.my.id/#website",
           "url": "https://qoidlab.my.id",
-          "name": "Qoid Rif'at — Full-Stack Developer Portfolio",
-          "description": "Qoid Rif'at — Full-Stack Developer from Surabaya, Indonesia. Building end-to-end web applications, robust backend architectures, and intelligent digital experiences.",
+          "name": "QoidLab — Qoid Rif'at | Full-Stack Developer Portfolio",
+          "description": "Qoid Rif'at — Full-Stack Developer from Sumenep, East Java, Indonesia. Building end-to-end web applications, robust backend architectures, and intelligent digital experiences.",
           "publisher": {
             "@id": "https://qoidlab.my.id/#person"
           },

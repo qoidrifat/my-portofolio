@@ -7,8 +7,9 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
  * and is selected with `useCopy(copy)`. Keeping dictionaries co-located keeps
  * lazy-section copy out of the entry chunk.
  *
- * Scope: UI copy only. Long-form content in src/lib/data.js (project case
- * studies, timeline narratives) stays English.
+ * Scope: Full bilingual UI and portfolio content localization (sections,
+ * project cards/modals/case studies, career timeline, GitHub dashboard,
+ * performance dashboard, gallery, contact, and command palette).
  */
 
 export const LANGS = [

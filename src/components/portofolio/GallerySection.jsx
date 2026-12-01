@@ -2,6 +2,34 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { useRef } from 'react';
 import { X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useLanguage } from '@/lib/LanguageContext';
+
+const GALLERY_COPY = {
+  en: {
+    eyebrow: 'Creative',
+    headingA: 'Capturing',
+    headingB: 'Moments',
+    subtitle: 'Landscape & street photography, shot between deploys.',
+    moreInstagram: 'More on Instagram',
+    viewPrefix: 'View',
+    lightboxPrefix: 'Photo lightbox —',
+    closeLightbox: 'Close lightbox',
+    prevPhoto: 'Previous photo',
+    nextPhoto: 'Next photo',
+  },
+  id: {
+    eyebrow: 'Kreatif',
+    headingA: 'Mengabadikan',
+    headingB: 'Momen',
+    subtitle: 'Fotografi lanskap & jalanan, diabadikan di sela rilis kode.',
+    moreInstagram: 'Selengkapnya di Instagram',
+    viewPrefix: 'Lihat',
+    lightboxPrefix: 'Pratinjau foto —',
+    closeLightbox: 'Tutup pratinjau foto',
+    prevPhoto: 'Foto sebelumnya',
+    nextPhoto: 'Foto berikutnya',
+  },
+};
 
 const photos = [
   {
@@ -9,6 +37,7 @@ const photos = [
     src: "/gallery/original/gedung-perkantoran.webp",
     thumbSrc: "/gallery/preview-modern-office-building.webp",
     alt: "Modern office building",
+    altId: "Gedung perkantoran modern",
     span: "col-span-1 row-span-1 md:col-span-2 md:row-span-2"
   },
   {
@@ -16,6 +45,7 @@ const photos = [
     src: "/gallery/original/menara-kembar-my3.webp",
     thumbSrc: "/gallery/thumb-menara-kembar-my3.webp",
     alt: "Petronas Twin Towers",
+    altId: "Menara Kembar Petronas",
     span: "col-span-1 row-span-1"
   },
   {
@@ -23,6 +53,7 @@ const photos = [
     src: "/gallery/original/cafe.webp",
     thumbSrc: "/gallery/thumb-cafe.webp",
     alt: "Cafe atmosphere",
+    altId: "Suasana kafe",
     span: "col-span-1 row-span-1"
   },
   {
@@ -30,6 +61,7 @@ const photos = [
     src: "/gallery/original/changi-airport.webp",
     thumbSrc: "/gallery/thumb-changi-airport.webp",
     alt: "Changi Airport Singapore",
+    altId: "Bandara Changi Singapura",
     span: "col-span-1 row-span-1"
   },
   {
@@ -37,6 +69,7 @@ const photos = [
     src: "/gallery/original/masjid-my.webp",
     thumbSrc: "/gallery/preview-mosque-malaysia.webp",
     alt: "Mosque in Malaysia",
+    altId: "Masjid di Malaysia",
     span: "col-span-1 row-span-1",
     objectPosition: "bottom"
   },
@@ -45,12 +78,16 @@ const photos = [
     src: "/gallery/original/gedung-pencakar-langit-sg.webp",
     thumbSrc: "/gallery/preview-skyscraper-singapore.webp",
     alt: "Skyscraper Singapore",
+    altId: "Pencakar Langit Singapura",
     span: "col-span-1 row-span-1",
     objectPosition: "bottom"
   }
 ];
 
 export default function GallerySection() {
+  const { lang } = useLanguage();
+  const t = GALLERY_COPY[lang] || GALLERY_COPY.en;
+  const getAlt = (photo) => (lang === 'id' ? photo.altId : photo.alt);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [selectedImage, setSelectedImage] = useState(null);
@@ -146,30 +183,30 @@ export default function GallerySection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* Section Header */}
-        <div className="text-center mb-20">
+        <div className="max-w-2xl mb-20">
           <motion.span
             initial={{ opacity: 0, y: 10 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5 }}
-            className="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em] mb-4 inline-block"
+            className="sr-only"
           >
-            Creative
+            {t.eyebrow}
           </motion.span>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black text-white mb-6"
+            className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-6"
           >
-            Capturing <span className="text-zinc-500">Moments</span>
+            {t.headingA} <span className="text-zinc-500">{t.headingB}</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-zinc-400 max-w-2xl mx-auto text-lg italic"
+            className="text-zinc-400 max-w-2xl mx-auto"
           >
-            "Photography is the story I fail to put into words."
+            {t.subtitle}
           </motion.p>
         </div>
 
@@ -191,11 +228,11 @@ export default function GallerySection() {
               onKeyDown={(e) => handleTileKeyDown(e, photo)}
               role="button"
               tabIndex={0}
-              aria-label={`View ${photo.alt}`}
+              aria-label={`${t.viewPrefix} ${getAlt(photo)}`}
             >
               <img
                 src={photo.thumbSrc || photo.src}
-                alt={photo.alt}
+                alt={getAlt(photo)}
                 loading="lazy"
                 className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1`}
               style={photo.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
@@ -207,7 +244,7 @@ export default function GallerySection() {
               {/* Floating label */}
               <div className="absolute bottom-6 left-6 right-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 z-20">
                 <div className="px-4 py-3 bg-white/10 backdrop-blur-xl border border-white/10 rounded-2xl flex items-center justify-between">
-                  <span className="text-xs font-bold text-white uppercase tracking-wider">{photo.alt}</span>
+                  <span className="text-xs font-bold text-white uppercase tracking-wider">{getAlt(photo)}</span>
                   <ZoomIn className="w-4 h-4 text-white/50" aria-hidden="true" />
                 </div>
               </div>
@@ -231,7 +268,7 @@ export default function GallerySection() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-zinc-400 hover:text-emerald-400 font-bold uppercase tracking-widest text-xs transition-colors group"
           >
-            <span>More on Instagram</span>
+            <span>{t.moreInstagram}</span>
             <div className="w-8 h-[1px] bg-zinc-800 group-hover:bg-emerald-400 group-hover:w-12 transition-all duration-300" />
           </a>
         </motion.div>
@@ -250,7 +287,7 @@ export default function GallerySection() {
             onClick={closeLightbox}
             role="dialog"
             aria-modal="true"
-            aria-label={`Photo lightbox — ${selectedImage.alt}`}
+            aria-label={`${t.lightboxPrefix} ${getAlt(selectedImage)}`}
           >
             <motion.button
               initial={{ opacity: 0, rotate: -90 }}
@@ -260,7 +297,7 @@ export default function GallerySection() {
               autoFocus
               className="absolute top-8 right-8 z-20 p-4 rounded-2xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors"
               onClick={closeLightbox}
-              aria-label="Close lightbox"
+              aria-label={t.closeLightbox}
             >
               <X className="w-6 h-6" aria-hidden="true" />
             </motion.button>
@@ -272,7 +309,7 @@ export default function GallerySection() {
               exit={{ opacity: 0 }}
               className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 p-3 md:p-4 rounded-2xl bg-zinc-950/60 backdrop-blur-md border border-white/10 text-zinc-300 hover:text-white hover:bg-zinc-900 transition-all"
               onClick={(e) => { e.stopPropagation(); goPrev(); }}
-              aria-label="Previous photo"
+              aria-label={t.prevPhoto}
             >
               <ChevronLeft className="w-6 h-6" aria-hidden="true" />
             </motion.button>
@@ -282,7 +319,7 @@ export default function GallerySection() {
               exit={{ opacity: 0 }}
               className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 p-3 md:p-4 rounded-2xl bg-zinc-950/60 backdrop-blur-md border border-white/10 text-zinc-300 hover:text-white hover:bg-zinc-900 transition-all"
               onClick={(e) => { e.stopPropagation(); goNext(); }}
-              aria-label="Next photo"
+              aria-label={t.nextPhoto}
             >
               <ChevronRight className="w-6 h-6" aria-hidden="true" />
             </motion.button>
@@ -306,13 +343,13 @@ export default function GallerySection() {
                   exit={{ opacity: 0, x: -24, scale: 0.98 }}
                   transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                   src={selectedImage.src}
-                  alt={selectedImage.alt}
+                  alt={getAlt(selectedImage)}
                   className="max-w-full max-h-[75vh] object-contain rounded-[2.5rem] shadow-2xl border border-white/5"
                   loading="eager"
                 />
               </AnimatePresence>
               <div className="mt-8 px-8 py-4 bg-white/5 backdrop-blur-xl border border-white/5 rounded-2xl flex items-center gap-4">
-                <p className="text-white font-bold uppercase tracking-[0.2em] text-sm">{selectedImage.alt}</p>
+                <p className="text-white font-bold uppercase tracking-[0.2em] text-sm">{getAlt(selectedImage)}</p>
                 <span className="text-zinc-400 text-xs font-mono" aria-live="polite">
                   {photos.findIndex(p => p.id === selectedImage.id) + 1} / {photos.length}
                 </span>

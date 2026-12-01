@@ -32,8 +32,15 @@ export async function chatCompletion(req) {
     messages.push({ role: 'system', content: `APPROVED PORTFOLIO FACTS:\n\n${req.context}` });
   }
   // History is server-validated upstream; only user/assistant pairs reach here.
+  //
+  // Phase E: 1000 → 400 chars per turn. A follow-up needs the previous answer's
+  // *subject*, not its full prose — the fact that matters is already in the
+  // context block, which is rebuilt per question. At 1000 chars a single
+  // follow-up shipped ~1012 estimated tokens of history and blew the 1200-token
+  // input budget on its own. 400 chars keeps the reference ("that project",
+  // "the one you mentioned") intact at ~half the cost.
   for (const m of req.history ?? []) {
-    messages.push({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content).slice(0, 1000) });
+    messages.push({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content).slice(0, 400) });
   }
   messages.push({ role: 'user', content: req.question });
 
@@ -52,7 +59,15 @@ export async function chatCompletion(req) {
         // completion budget BEFORE any visible content. Verified live:
         // 160 tokens produced finish_reason=length with empty content; 800
         // produced finish_reason=stop with a grounded 332-char answer.
-        max_completion_tokens: Number(process.env.NARA_MAX_OUTPUT_TOKENS ?? 800),
+        //
+        // Phase F: 800 → 600. The live run above needed 65 reasoning + 136
+        // content tokens, and the prompt asks for ≤120 words (~160 tokens), so
+        // 600 leaves ~400 tokens of headroom — more than double the observed
+        // worst case — while cutting the reservation (and therefore the worst
+        // case charge) by 25%. Lowering it to 400 would leave only ~200 tokens
+        // of reasoning headroom, which the same live run came within 135 tokens
+        // of hitting, so it is not worth the risk of an empty answer.
+        max_completion_tokens: maxOutputTokens(),
         temperature: 0.3,
         stream: false,
       }),
@@ -96,3 +111,20 @@ export async function chatCompletion(req) {
 
 /** Model identity used for logging only — never returned to the visitor. */
 export const modelId = MODEL_ID;
+
+/** Output ceiling for one reply. Configurable; 600 by default (see above). */
+export function maxOutputTokens() {
+  return Number(process.env.NARA_MAX_OUTPUT_TOKENS ?? 600);
+}
+
+/**
+ * Everything that can change a generated answer, as one short string.
+ *
+ * Part of the response cache key: if the model, its output ceiling, or the
+ * sampling temperature changes, previously cached text must stop matching.
+ *
+ * @returns {string}
+ */
+export function generationSignature() {
+  return `m=${MODEL_ID}|t=0.3|o=${maxOutputTokens()}|s=0`;
+}

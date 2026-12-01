@@ -224,8 +224,8 @@ export default function NaraWidget({ activeSection = 'hero' }) {
   const bob = reduced
     ? {}
     : wiggle
-      ? { y: 0, rotate: [0, -8, 7, -5, 3, 0], transition: { duration: 0.9, ease: 'easeInOut' } }
-      : { y: [0, -5, 0], transition: { duration: 4.2, repeat: Infinity, ease: 'easeInOut' } };
+      ? { y: 0, rotate: [0, -8, 7, -5, 3, 0], transition: { duration: 0.9, ease: /** @type {const} */ ('easeInOut') } }
+      : { y: [0, -5, 0], transition: { duration: 4.2, repeat: Infinity, ease: /** @type {const} */ ('easeInOut') } };
 
   const bubbleText = bubbleKind === 'section' && sectionPrompt ? sectionPrompt.text : t.bubbleGreeting;
   const bubbleChips = bubbleKind === 'section' && sectionPrompt
@@ -332,7 +332,7 @@ export default function NaraWidget({ activeSection = 'hero' }) {
               click target never moves under the pointer. */}
           <motion.span animate={bob} className="absolute inset-0 block rounded-full">
             <span className="absolute inset-0 rounded-full bg-gradient-to-br from-[hsl(var(--accent-web))] to-[hsl(var(--accent-ai))]" aria-hidden="true" />
-            <span className="absolute inset-[3px] overflow-hidden rounded-full bg-[#134e4a]">
+            <span className="absolute inset-[3px] overflow-hidden rounded-full bg-zinc-900">
               <NaraAvatar className="h-full w-full" />
             </span>
           </motion.span>

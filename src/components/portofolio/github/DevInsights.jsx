@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Code2, Star, TrendingUp, GitBranch } from 'lucide-react';
 import { SkeletonLine } from './Skeleton';
 import { fmt, timeAgo } from './utils';
-import { useCopy } from '@/lib/LanguageContext';
+import { useCopy, useLanguage } from '@/lib/LanguageContext';
 
 const COPY = {
   en: {
@@ -11,16 +11,23 @@ const COPY = {
     mostStarred: 'Most Starred',
     openSourceImpact: 'Open Source Impact',
     recentlyUpdated: 'Recently Updated',
+    ofRepos: (pct) => `${pct}% of repos`,
+    stars: (n) => `${n} stars`,
+    reposForks: (r, f) => `${r} repos · ${f} forks`,
   },
   id: {
     topLanguage: 'Bahasa Teratas',
     mostStarred: 'Bintang Terbanyak',
-    openSourceImpact: 'Dampak Open Source',
-    recentlyUpdated: 'Baru Diupt',
+    openSourceImpact: 'Dampak Open-Source',
+    recentlyUpdated: 'Baru Diperbarui',
+    ofRepos: (pct) => `${pct}% dari repositori`,
+    stars: (n) => `${n} bintang`,
+    reposForks: (r, f) => `${r} repo · ${f} fork`,
   },
 };
 
 export default function DevInsights({ repos, profile, isLoading, isInView, shouldReduceMotion }) {
+  const { lang } = useLanguage();
   const t = useCopy(COPY);
   const insights = useMemo(() => {
     if (!repos || repos.length === 0 || !profile) return [];
@@ -45,7 +52,7 @@ export default function DevInsights({ repos, profile, isLoading, isInView, shoul
         label: t.topLanguage,
         value: mostActiveLang ? mostActiveLang[0] : '\u2014',
         sub: mostActiveLang
-          ? `${Math.round((mostActiveLang[1] / totalLangRepos) * 100)}% of repos`
+          ? t.ofRepos(Math.round((mostActiveLang[1] / totalLangRepos) * 100))
           : '',
         accent: 'blue',
         progress: mostActiveLang
@@ -56,7 +63,7 @@ export default function DevInsights({ repos, profile, isLoading, isInView, shoul
         icon: Star,
         label: t.mostStarred,
         value: mostStarred ? mostStarred.name : '\u2014',
-        sub: mostStarred ? `${fmt(mostStarred.stars)} stars` : '',
+        sub: mostStarred ? t.stars(fmt(mostStarred.stars)) : '',
         accent: 'amber',
         link: mostStarred?.htmlUrl,
         progress: mostStarred
@@ -66,8 +73,8 @@ export default function DevInsights({ repos, profile, isLoading, isInView, shoul
       {
         icon: TrendingUp,
         label: t.openSourceImpact,
-        value: `${fmt(totalStars)} stars`,
-        sub: `${repos.length} repos \u00b7 ${fmt(totalForks)} forks`,
+        value: t.stars(fmt(totalStars)),
+        sub: t.reposForks(repos.length, fmt(totalForks)),
         accent: 'emerald',
         progress: Math.min(100, Math.round((totalStars / (totalStars + totalForks || 1)) * 100)),
       },
@@ -75,13 +82,13 @@ export default function DevInsights({ repos, profile, isLoading, isInView, shoul
         icon: GitBranch,
         label: t.recentlyUpdated,
         value: recentlyUpdated ? recentlyUpdated.name : '\u2014',
-        sub: recentlyUpdated ? timeAgo(recentlyUpdated.updatedAt) : '',
+        sub: recentlyUpdated ? timeAgo(recentlyUpdated.updatedAt, lang) : '',
         accent: 'violet',
         link: recentlyUpdated?.htmlUrl,
         progress: 100,
       },
     ];
-  }, [repos, profile, t]);
+  }, [repos, profile, t, lang]);
 
   if (isLoading) {
     return (
@@ -114,7 +121,7 @@ export default function DevInsights({ repos, profile, isLoading, isInView, shoul
             <div>
               <p className="text-xs font-medium text-zinc-400 uppercase tracking-wider mb-1">{item.label}</p>
               <p className="text-sm font-bold text-white">{item.value}</p>
-              {item.sub && <p className="text-[10px] text-zinc-500">{item.sub}</p>}
+              {item.sub && <p className="text-[10px] text-zinc-400">{item.sub}</p>}
             </div>
           </div>
         ))}

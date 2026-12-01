@@ -1,7 +1,63 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Activity, FileText, Zap, BarChart3, Gauge, Box, Code2, AlertTriangle } from 'lucide-react';
+import { FileText, Zap, BarChart3, Gauge, Box, Code2, AlertTriangle } from 'lucide-react';
 import metrics from '@/data/performance-metrics.json';
+import { useCopy } from '@/lib/LanguageContext';
+
+const PERF_COPY = {
+  en: {
+    headingA: 'Performance',
+    headingB: 'Dashboard',
+    intro: 'Build-time metrics and real-world performance indicators for this portfolio.',
+    overview: 'Project Overview',
+    sourceFiles: 'Source Files',
+    sourceSub: 'JSX, JS & CSS',
+    loc: 'Lines of Code',
+    locSub: 'Across all components',
+    components: 'JSX Components',
+    componentsSub: 'React components',
+    buildTime: 'Build Time',
+    buildSub: 'Vite production build',
+    lighthouse: 'Lighthouse Audit',
+    budgetBadge: 'Enforced by automated budget thresholds',
+    performance: 'Performance',
+    accessibility: 'Accessibility',
+    bestPractices: 'Best Practices',
+    seo: 'SEO',
+    bundleBreakdown: 'Bundle Breakdown',
+    totalJs: 'Total JS',
+    totalCss: 'Total CSS',
+    pageTotal: 'Page Total',
+    noteLead: 'Build-time metrics.',
+    noteBody: 'Bundle sizes are generated during each build. Lighthouse scores are estimated based on the current bundle structure. Run a real Lighthouse audit for accurate performance data.',
+  },
+  id: {
+    headingA: 'Dasbor',
+    headingB: 'Performa',
+    intro: 'Metrik build-time dan indikator performa nyata untuk portofolio ini.',
+    overview: 'Ringkasan Proyek',
+    sourceFiles: 'Berkas Sumber',
+    sourceSub: 'JSX, JS & CSS',
+    loc: 'Baris Kode',
+    locSub: 'Di seluruh komponen',
+    components: 'Komponen JSX',
+    componentsSub: 'Komponen React',
+    buildTime: 'Waktu Build',
+    buildSub: 'Build produksi Vite',
+    lighthouse: 'Audit Lighthouse',
+    budgetBadge: 'Dijaga oleh ambang batas anggaran otomatis',
+    performance: 'Performa',
+    accessibility: 'Aksesibilitas',
+    bestPractices: 'Praktik Terbaik',
+    seo: 'SEO',
+    bundleBreakdown: 'Rincian Bundel',
+    totalJs: 'Total JS',
+    totalCss: 'Total CSS',
+    pageTotal: 'Total Halaman',
+    noteLead: 'Metrik build-time.',
+    noteBody: 'Ukuran bundel dihitung otomatis pada setiap build. Skor Lighthouse diperkirakan berdasarkan struktur bundel saat ini. Jalankan audit Lighthouse langsung untuk data performa aktual.',
+  },
+};
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 function getScoreColor(score) {
@@ -36,10 +92,10 @@ function StatCard({ icon: Icon, label, value, sub }) {
         <div className="w-9 h-9 rounded-xl bg-accent-web/10 border border-accent-web/20 flex items-center justify-center">
           <Icon className="w-4 h-4 text-accent-web" />
         </div>
-        <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">{label}</span>
+        <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">{label}</span>
       </div>
       <div className="text-2xl font-black text-white mb-0.5">{value}</div>
-      {sub && <div className="text-[11px] text-zinc-500">{sub}</div>}
+      {sub && <div className="text-[11px] text-zinc-400">{sub}</div>}
     </div>
   );
 }
@@ -69,7 +125,7 @@ function ScoreGauge({ label, score, delay }) {
           <span className={`text-xl font-black ${getScoreColor(score)}`}>{score}</span>
         </div>
       </div>
-      <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">{label}</span>
+      <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">{label}</span>
     </div>
   );
 }
@@ -102,6 +158,7 @@ function BundleBar({ bundle, maxSize, index }) {
 
 // ── Section ─────────────────────────────────────────────────────────────────
 export default function PerformanceSection() {
+  const t = useCopy(PERF_COPY);
   const sectionRef = useRef(null);
   const isSectionInView = useInView(sectionRef, { once: true, margin: '-100px' });
   const { summary, scoresEstimated: scores, bundles } = metrics;
@@ -125,22 +182,13 @@ export default function PerformanceSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* ── Header ── */}
         <div className="text-center mb-16">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            animate={isSectionInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-            className="px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[10px] font-bold uppercase tracking-[0.2em] mb-4 inline-flex items-center gap-2"
-          >
-            <Activity className="w-3.5 h-3.5" />
-            Performance
-          </motion.span>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={isSectionInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black text-white mb-6"
+            className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-6"
           >
-            Performance <span className="text-zinc-500">Dashboard</span>
+            {t.headingA} <span className="text-zinc-500">{t.headingB}</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -148,7 +196,7 @@ export default function PerformanceSection() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-zinc-400 max-w-2xl mx-auto text-lg"
           >
-            Build-time metrics and real-world performance indicators for this portfolio.
+            {t.intro}
           </motion.p>
         </div>
 
@@ -156,13 +204,13 @@ export default function PerformanceSection() {
         <FadeIn delay={0.25}>
           <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
             <Code2 className="w-4 h-4 text-accent-web" />
-            Project Overview
+            {t.overview}
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
-            <StatCard icon={FileText} label="Source Files" value={summary.totalSourceFiles} sub="JSX, JS & CSS" />
-            <StatCard icon={Code2} label="Lines of Code" value={summary.totalLinesOfCode.toLocaleString()} sub="Across all components" />
-            <StatCard icon={Box} label="JSX Components" value={summary.jsxComponents} sub="React components" />
-            <StatCard icon={Zap} label="Build Time" value={metrics.buildTime} sub="Vite production build" />
+            <StatCard icon={FileText} label={t.sourceFiles} value={summary.totalSourceFiles} sub={t.sourceSub} />
+            <StatCard icon={Code2} label={t.loc} value={summary.totalLinesOfCode.toLocaleString()} sub={t.locSub} />
+            <StatCard icon={Box} label={t.components} value={summary.jsxComponents} sub={t.componentsSub} />
+            <StatCard icon={Zap} label={t.buildTime} value={metrics.buildTime} sub={t.buildSub} />
           </div>
         </FadeIn>
 
@@ -171,19 +219,19 @@ export default function PerformanceSection() {
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
               <Gauge className="w-4 h-4 text-emerald-400" />
-              Lighthouse Audit
+              {t.lighthouse}
             </h3>
             <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-semibold flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Enforced by automated budget thresholds
+              {t.budgetBadge}
             </span>
           </div>
           <div className="p-8 rounded-[2rem] bg-white/[0.02] border border-white/[0.06] mb-16">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-              <ScoreGauge label="Performance" score={scores.performance} delay={0.1} />
-              <ScoreGauge label="Accessibility" score={scores.accessibility} delay={0.2} />
-              <ScoreGauge label="Best Practices" score={scores.bestPractices} delay={0.3} />
-              <ScoreGauge label="SEO" score={scores.seo} delay={0.4} />
+              <ScoreGauge label={t.performance} score={scores.performance} delay={0.1} />
+              <ScoreGauge label={t.accessibility} score={scores.accessibility} delay={0.2} />
+              <ScoreGauge label={t.bestPractices} score={scores.bestPractices} delay={0.3} />
+              <ScoreGauge label={t.seo} score={scores.seo} delay={0.4} />
             </div>
           </div>
         </FadeIn>
@@ -192,21 +240,21 @@ export default function PerformanceSection() {
         <FadeIn delay={0.45}>
           <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
             <BarChart3 className="w-4 h-4 text-purple-400" />
-            Bundle Breakdown
+            {t.bundleBreakdown}
           </h3>
           <div className="p-6 md:p-8 rounded-[2rem] bg-white/[0.02] border border-white/[0.06] mb-16">
             {/* Size summary */}
             <div className="flex flex-wrap items-center gap-6 mb-8 pb-6 border-b border-white/[0.06]">
               <div>
-                <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider block mb-1">Total JS</span>
+                <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">{t.totalJs}</span>
                 <span className="text-xl font-black text-white">{summary.totalJsSizeLabel}</span>
               </div>
               <div>
-                <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider block mb-1">Total CSS</span>
+                <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">{t.totalCss}</span>
                 <span className="text-xl font-black text-white">{summary.totalCssSizeLabel}</span>
               </div>
               <div>
-                <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider block mb-1">Page Total</span>
+                <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-1">{t.pageTotal}</span>
                 <span className="text-xl font-black text-white">{summary.totalPageSizeLabel}</span>
               </div>
               <div className="flex-1">
@@ -223,7 +271,7 @@ export default function PerformanceSection() {
                 </div>
                 <div className="flex items-center gap-4 mt-2">
                   {loadBreakdown.map(item => (
-                    <span key={item.label} className="flex items-center gap-1.5 text-[9px] font-medium text-zinc-500">
+                    <span key={item.label} className="flex items-center gap-1.5 text-[9px] font-medium text-zinc-400">
                       <span className={`w-2 h-2 rounded-full ${item.color}`} style={{ opacity: 0.7 }} />
                       {item.label}
                     </span>
@@ -246,8 +294,7 @@ export default function PerformanceSection() {
           <div className="flex items-start gap-3 p-5 rounded-2xl bg-amber-500/5 border border-amber-500/10 max-w-2xl mx-auto">
             <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
             <div className="text-xs text-zinc-400 leading-relaxed">
-              <span className="font-bold text-zinc-300">Build-time metrics.</span> Bundle sizes are generated during each build.
-              Lighthouse scores are estimated based on the current bundle structure. Run a real Lighthouse audit for accurate performance data.
+              <span className="font-bold text-zinc-300">{t.noteLead}</span> {t.noteBody}
             </div>
           </div>
         </FadeIn>

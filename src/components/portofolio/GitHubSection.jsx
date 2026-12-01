@@ -19,9 +19,59 @@ import DevInsights from './github/DevInsights';
 import { ErrorState, EmptyState, StreakBadge } from './github/States';
 import { RepoSkeleton } from './github/Skeleton';
 import { fmt } from './github/utils';
+import { useLanguage } from '@/lib/LanguageContext';
+
+const GH_COPY = {
+  en: {
+    ariaLabel: 'GitHub Activity Dashboard',
+    headingA: 'GitHub',
+    headingB: 'Activity',
+    subtitle: 'Open source work, continuous learning, and real development activity.',
+    repos: 'Repositories',
+    stars: 'Stars Earned',
+    forks: 'Forks',
+    followers: 'Followers',
+    prs: 'Pull Requests',
+    following: 'Following',
+    pushes: 'Recent Pushes',
+    issues: 'Issues Created',
+    accountAge: 'Account Age',
+    yrsSuffix: '+ yrs',
+    recentProjects: 'Recent Projects',
+    showLess: 'Show less',
+    viewAll: (n) => `View all ${n}`,
+    highlights: 'Development Highlights',
+    ctaTitle: 'View Full GitHub Profile',
+    ctaSub: 'Explore all open source projects and contributions',
+  },
+  id: {
+    ariaLabel: 'Dasbor Aktivitas GitHub',
+    headingA: 'Aktivitas',
+    headingB: 'GitHub',
+    subtitle: 'Karya open-source, pembelajaran berkelanjutan, dan aktivitas pengembangan nyata.',
+    repos: 'Repositori',
+    stars: 'Bintang Diraih',
+    forks: 'Fork',
+    followers: 'Pengikut',
+    prs: 'Pull Request',
+    following: 'Mengikuti',
+    pushes: 'Push Terbaru',
+    issues: 'Issue Dibuat',
+    accountAge: 'Usia Akun',
+    yrsSuffix: '+ thn',
+    recentProjects: 'Repositori Terbaru',
+    showLess: 'Tampilkan lebih sedikit',
+    viewAll: (n) => `Lihat semua ${n}`,
+    highlights: 'Sorotan Pengembangan',
+    ctaTitle: 'Lihat Profil GitHub Lengkap',
+    ctaSub: 'Jelajahi seluruh proyek open-source dan kontribusi kode',
+  },
+};
 
 // ── Section ─────────────────────────────────────────────────────────────────
 export default function GitHubSection() {
+  const { lang } = useLanguage();
+  const t = GH_COPY[lang] || GH_COPY.en;
   const sectionRef = useRef(null);
   const isSectionInView = useInView(sectionRef, { once: true, margin: '-80px' });
   const shouldReduceMotion = useReducedMotion();
@@ -85,7 +135,7 @@ export default function GitHubSection() {
     <section
       className="py-24 md:py-32 relative overflow-hidden scroll-mt-20"
       ref={sectionRef}
-      aria-label="GitHub Activity Dashboard"
+      aria-label={t.ariaLabel}
     >
       {/* Background gradients */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_50%_0%,rgba(59,130,246,0.04),transparent_70%)] pointer-events-none" />
@@ -94,30 +144,21 @@ export default function GitHubSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* ═══ HEADER ═══ */}
         <div className="text-center mb-16">
-          <motion.span
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={isSectionInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-            className="px-4 py-1.5 rounded-full bg-accent-web/10 border border-accent-web/20 text-accent-web text-[10px] font-bold uppercase tracking-[0.2em] mb-4 inline-flex items-center gap-2"
-          >
-            <Github className="w-3.5 h-3.5" aria-hidden="true" />
-            Open Source
-          </motion.span>
           <motion.h2
             initial={shouldReduceMotion ? false : { opacity: 0, y: 20 } }
             animate={isSectionInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black text-white mb-4"
+            className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4"
           >
-            GitHub <span className="text-zinc-500">Activity</span>
+            {t.headingA} <span className="text-zinc-500">{t.headingB}</span>
           </motion.h2>
           <motion.p
             initial={shouldReduceMotion ? false : { opacity: 0, y: 20 } }
             animate={isSectionInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-zinc-500 text-sm md:text-base max-w-xl mx-auto"
+            className="text-zinc-400 text-sm md:text-base max-w-xl mx-auto"
           >
-            Open Source &#183; Continuous Learning &#183; Real Development Activity
+            {t.subtitle}
           </motion.p>
         </div>
 
@@ -144,12 +185,12 @@ export default function GitHubSection() {
               transition={{ duration: 0.5, delay: 0.25 }}
               className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 mb-8"
             >
-              <StatCard icon={FolderOpen} label="Repositories" value={profile?.publicRepos ?? '\u2014'} isLoading={isLoading} accent="blue" />
-              <StatCard icon={Star} label="Stars Earned" value={fmt(totalStars)} isLoading={isLoading} accent="amber" />
-              <StatCard icon={GitFork} label="Forks" value={fmt(totalForks)} isLoading={isLoading} accent="violet" />
-              <StatCard icon={Users} label="Followers" value={fmt(profile?.followers)} isLoading={isLoading} accent="emerald" />
-              <StatCard icon={GitBranch} label="Pull Requests" value={fmt(prCount)} isLoading={isLoading} accent="cyan" />
-              <StatCard icon={UserPlus} label="Following" value={fmt(profile?.following)} isLoading={isLoading} accent="rose" />
+              <StatCard icon={FolderOpen} label={t.repos} value={profile?.publicRepos ?? '\u2014'} isLoading={isLoading} accent="blue" />
+              <StatCard icon={Star} label={t.stars} value={fmt(totalStars)} isLoading={isLoading} accent="amber" />
+              <StatCard icon={GitFork} label={t.forks} value={fmt(totalForks)} isLoading={isLoading} accent="violet" />
+              <StatCard icon={Users} label={t.followers} value={fmt(profile?.followers)} isLoading={isLoading} accent="emerald" />
+              <StatCard icon={GitBranch} label={t.prs} value={fmt(prCount)} isLoading={isLoading} accent="cyan" />
+              <StatCard icon={UserPlus} label={t.following} value={fmt(profile?.following)} isLoading={isLoading} accent="rose" />
             </motion.div>
 
             {/* ── SECONDARY STATS ── */}
@@ -160,12 +201,12 @@ export default function GitHubSection() {
               className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8"
             >
               <StreakBadge eventsCount={pushEvents} isLoading={isLoading} />
-              <StatCard icon={Activity} label="Recent Pushes" value={fmt(pushEvents)} isLoading={isLoading} accent="emerald" />
-              <StatCard icon={MessageSquare} label="Issues Created" value={fmt(issueCount)} isLoading={isLoading} accent="violet" />
+              <StatCard icon={Activity} label={t.pushes} value={fmt(pushEvents)} isLoading={isLoading} accent="emerald" />
+              <StatCard icon={MessageSquare} label={t.issues} value={fmt(issueCount)} isLoading={isLoading} accent="violet" />
               <StatCard
                 icon={Calendar}
-                label="Account Age"
-                value={profile?.createdAt ? `${Math.floor((Date.now() - new Date(profile.createdAt).getTime()) / (365.25 * 24 * 60 * 60 * 1000))}+ yrs` : '\u2014'}
+                label={t.accountAge}
+                value={profile?.createdAt ? `${Math.floor((Date.now() - new Date(profile.createdAt).getTime()) / (365.25 * 24 * 60 * 60 * 1000))}${t.yrsSuffix}` : '\u2014'}
                 isLoading={isLoading}
                 accent="blue"
               />
@@ -201,14 +242,14 @@ export default function GitHubSection() {
                     <div className="w-8 h-8 rounded-lg bg-accent-web/10 border border-accent-web/20 flex items-center justify-center">
                       <BookOpen className="w-4 h-4 text-accent-web" aria-hidden="true" />
                     </div>
-                    <h3 className="text-sm font-bold text-white">Recent Projects</h3>
+                    <h3 className="text-sm font-bold text-white">{t.recentProjects}</h3>
                   </div>
                   {repos && repos.length > 6 && (
                     <button
                       onClick={() => setShowAll(!showAll)}
-                      className="text-[11px] font-semibold text-zinc-500 hover:text-zinc-200 transition-colors duration-200"
+                      className="text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition-colors duration-200"
                     >
-                      {showAll ? 'Show less' : `View all ${repos.length}`}
+                      {showAll ? t.showLess : t.viewAll(repos.length)}
                     </button>
                   )}
                 </motion.div>
@@ -255,7 +296,7 @@ export default function GitHubSection() {
                 <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
                   <TrendingUp className="w-4 h-4 text-amber-400" aria-hidden="true" />
                 </div>
-                <h3 className="text-sm font-bold text-white">Development Highlights</h3>
+                <h3 className="text-sm font-bold text-white">{t.highlights}</h3>
               </motion.div>
               <DevInsights
                 repos={repos}
@@ -285,10 +326,10 @@ export default function GitHubSection() {
                   <Github className="w-5 h-5 text-accent-web" aria-hidden="true" />
                   <div className="text-left">
                     <p className="text-sm font-bold text-accent-web">
-                      View Full GitHub Profile
+                      {t.ctaTitle}
                     </p>
                     <p className="text-[10px] text-accent-web/60 font-medium">
-                      Explore all open source projects and contributions
+                      {t.ctaSub}
                     </p>
                   </div>
                   <ExternalLink className="w-4 h-4 text-accent-web/60 group-hover:text-accent-web transition-colors duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />

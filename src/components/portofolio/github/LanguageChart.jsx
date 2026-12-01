@@ -3,8 +3,11 @@ import { motion } from 'framer-motion';
 import { Code2 } from 'lucide-react';
 import { SkeletonLine } from './Skeleton';
 import { computeLanguageData } from './utils';
+import { useLanguage } from '@/lib/LanguageContext';
 
 export default function LanguageChart({ repos, isLoading, isInView, shouldReduceMotion }) {
+  const { lang } = useLanguage();
+  const isId = lang === 'id';
   const langData = useMemo(() => computeLanguageData(repos), [repos]);
 
   if (isLoading) {
@@ -65,8 +68,10 @@ export default function LanguageChart({ repos, isLoading, isInView, shouldReduce
           <Code2 className="w-4 h-4 text-violet-400" aria-hidden="true" />
         </div>
         <div>
-          <h3 className="text-sm font-bold text-white">Languages</h3>
-          <p className="text-[10px] text-zinc-500 font-medium">{total} repos total</p>
+          <h3 className="text-sm font-bold text-white">{isId ? 'Bahasa Pemrograman' : 'Languages'}</h3>
+          <p className="text-[10px] text-zinc-400 font-medium">
+            {isId ? `${total} total repositori` : `${total} repos total`}
+          </p>
         </div>
       </div>
 
@@ -140,7 +145,7 @@ export default function LanguageChart({ repos, isLoading, isInView, shouldReduce
                     }}
                   />
                 </div>
-                <span className="text-[10px] font-semibold text-zinc-500 tabular-nums w-8 text-right shrink-0">
+                <span className="text-[10px] font-semibold text-zinc-400 tabular-nums w-8 text-right shrink-0">
                   {lang.percentage}%
                 </span>
               </div>
@@ -149,7 +154,7 @@ export default function LanguageChart({ repos, isLoading, isInView, shouldReduce
           {othersCount > 0 && (
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full shrink-0 bg-zinc-600" />
-              <span className="text-xs text-zinc-500 flex-1">Others</span>
+              <span className="text-xs text-zinc-400 flex-1">{isId ? 'Lainnya' : 'Others'}</span>
               <div className="flex items-center gap-2">
                 <div className="w-16 md:w-24 h-1.5 rounded-full bg-white/[0.04] overflow-hidden">
                   <div
@@ -157,7 +162,7 @@ export default function LanguageChart({ repos, isLoading, isInView, shouldReduce
                     style={{ width: `${Math.round((othersCount / total) * 100)}%` }}
                   />
                 </div>
-                <span className="text-[10px] font-semibold text-zinc-500 tabular-nums w-8 text-right">
+                <span className="text-[10px] font-semibold text-zinc-400 tabular-nums w-8 text-right">
                   {Math.round((othersCount / total) * 100)}%
                 </span>
               </div>

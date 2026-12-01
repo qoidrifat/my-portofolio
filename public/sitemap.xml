@@ -5,19 +5,23 @@
 >
   <url>
     <loc>https://qoidlab.my.id/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
 
     <!-- Profile & brand images -->
     <image:image>
       <image:loc>https://qoidlab.my.id/profile.webp</image:loc>
-      <image:title>Qoid Rif'at — Web Developer &amp; AI Enthusiast</image:title>
-      <image:caption>Profile photo of Qoid Rif'at from Surabaya, Indonesia</image:caption>
+      <image:title>Qoid Rif'at — Full-Stack Developer &amp; Applied AI</image:title>
+      <image:caption>Profile photo of Qoid Rif'at from Sumenep, East Java, Indonesia</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://qoidlab.my.id/logo.webp</image:loc>
-      <image:title>Qoid Rif'at Logo</image:title>
+      <image:loc>https://qoidlab.my.id/brand/qoidlab-primary.svg</image:loc>
+      <image:title>QoidLab — Build. Innovate. Inspire.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://qoidlab.my.id/brand/brand-preview.png</image:loc>
+      <image:title>QoidLab Brand Preview</image:title>
     </image:image>
 
     <!-- Project images -->
@@ -71,50 +75,44 @@
   <!-- Project Case Studies -->
   <url>
     <loc>https://qoidlab.my.id/projects/facial-expression-recognition</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://qoidlab.my.id/projects/agent-status</loc>
-    <lastmod>2026-11-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://qoidlab.my.id/projects/aurex</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://qoidlab.my.id/projects/cashflow</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://qoidlab.my.id/projects/payrollpro</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://qoidlab.my.id/projects/explore-bali</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://qoidlab.my.id/projects/superfood</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://qoidlab.my.id/projects/superfood-ofd-scraper</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://qoidlab.my.id/projects/jupyter-book</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://qoidlab.my.id/projects/sumenep-buku-kerja</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
   </url>
 </urlset>

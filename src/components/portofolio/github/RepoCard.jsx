@@ -2,8 +2,10 @@ import { motion } from 'framer-motion';
 import { BookOpen, Star, GitFork, ExternalLink, Clock } from 'lucide-react';
 import { LangDot, TopicBadge } from './badges';
 import { fmt, timeAgo } from './utils';
+import { useLanguage } from '@/lib/LanguageContext';
 
 export default function RepoCard({ repo, index, isInView, shouldReduceMotion }) {
+  const { lang } = useLanguage();
   return (
     <motion.a
       href={repo.htmlUrl}
@@ -59,7 +61,7 @@ export default function RepoCard({ repo, index, isInView, shouldReduceMotion }) 
           </span>
           <span className="flex items-center gap-1 text-zinc-400 ml-auto">
             <Clock className="w-3 h-3" aria-hidden="true" />
-            <span className="text-xs">{timeAgo(repo.updatedAt)}</span>
+            <span className="text-xs">{timeAgo(repo.updatedAt, lang)}</span>
           </span>
         </div>
       </div>

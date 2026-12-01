@@ -8,15 +8,42 @@ import {
 import ProjectVisual from './ProjectVisual';
 import ArchitectureViewer from './ArchitectureViewer';
 import TechGroups from './TechGroups';
+import { useLanguage } from '@/lib/LanguageContext';
+import { localizeProject } from '@/lib/projects-data-id';
 
 // ── Tab definitions ─────────────────────────────────────────────────────────
 const BASE_TABS = [
-  { id: 'overview',    label: 'Overview',    icon: Rocket },
-  { id: 'architecture', label: 'Architecture', icon: Network },
-  { id: 'tech',        label: 'Tech Stack',   icon: Layers },
-  { id: 'features',    label: 'Features',     icon: ListChecks },
-  { id: 'challenges',  label: 'Challenges',   icon: Target },
+  { id: 'overview',     label: 'Overview',     labelId: 'Ringkasan',  icon: Rocket },
+  { id: 'architecture', label: 'Architecture', labelId: 'Arsitektur', icon: Network },
+  { id: 'tech',         label: 'Tech Stack',   labelId: 'Tech Stack', icon: Layers },
+  { id: 'features',     label: 'Features',     labelId: 'Fitur',      icon: ListChecks },
+  { id: 'challenges',   label: 'Challenges',   labelId: 'Tantangan',  icon: Target },
 ];
+
+const MODAL_COPY = {
+  en: {
+    noFeatures: 'Feature list not available for this project.',
+    detailsPrefix: 'Project details:',
+    closeModal: 'Close modal',
+    prevImg: 'Previous image',
+    nextImg: 'Next image',
+    imgPrefix: 'Image',
+    fullCaseStudy: 'Full Case Study',
+    liveDemo: 'Live Demo',
+    code: 'Code',
+  },
+  id: {
+    noFeatures: 'Daftar fitur belum tersedia untuk proyek ini.',
+    detailsPrefix: 'Detail proyek:',
+    closeModal: 'Tutup modal',
+    prevImg: 'Gambar sebelumnya',
+    nextImg: 'Gambar berikutnya',
+    imgPrefix: 'Gambar',
+    fullCaseStudy: 'Studi Kasus Lengkap',
+    liveDemo: 'Demo Langsung',
+    code: 'Kode Sumber',
+  },
+};
 
 // Architecture tab only appears for projects that ship architecture data
 function getTabs(project) {
@@ -74,7 +101,10 @@ function getGalleryImages(project) {
 }
 
 // ── Component ───────────────────────────────────────────────────────────────
-const ProjectModal = ({ project, onClose }) => {
+const ProjectModal = ({ project: rawProject, onClose }) => {
+  const { lang } = useLanguage();
+  const mt = MODAL_COPY[lang] || MODAL_COPY.en;
+  const project = useMemo(() => localizeProject(rawProject, lang), [rawProject, lang]);
   const [activeTab, setActiveTab] = useState('overview');
   const [galleryIndex, setGalleryIndex] = useState(0);
 
@@ -213,7 +243,7 @@ const ProjectModal = ({ project, onClose }) => {
           return (
             <div className="flex flex-col items-center justify-center py-12 text-zinc-500">
               <ListChecks className="w-12 h-12 mb-4 opacity-30" />
-              <p className="text-sm font-medium">Feature list not available for this project.</p>
+              <p className="text-sm font-medium">{mt.noFeatures}</p>
             </div>
           );
         }
@@ -260,7 +290,7 @@ const ProjectModal = ({ project, onClose }) => {
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={`Project details: ${project?.title || ''}`}
+      aria-label={`${mt.detailsPrefix} ${project?.title || ''}`}
     >
       <motion.div
         key="modal"
@@ -277,7 +307,7 @@ const ProjectModal = ({ project, onClose }) => {
             ref={closeRef}
             onClick={onClose}
             className="absolute top-4 right-4 z-50 p-2.5 rounded-xl bg-zinc-950/60 backdrop-blur-md border border-white/10 text-zinc-400 hover:text-white hover:scale-110 transition-all duration-300"
-            aria-label="Close modal"
+            aria-label={mt.closeModal}
           >
             <X size={18} aria-hidden="true" />
           </button>
@@ -314,14 +344,14 @@ const ProjectModal = ({ project, onClose }) => {
                 <button
                   onClick={(e) => { e.stopPropagation(); prevImage(); }}
                   className="absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-xl bg-zinc-950/60 backdrop-blur-md border border-white/10 text-zinc-300 hover:text-white hover:bg-zinc-900 transition-all opacity-0 group-hover:opacity-100"
-                  aria-label="Previous image"
+                  aria-label={mt.prevImg}
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={(e) => { e.stopPropagation(); nextImage(); }}
                   className="absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-xl bg-zinc-950/60 backdrop-blur-md border border-white/10 text-zinc-300 hover:text-white hover:bg-zinc-900 transition-all opacity-0 group-hover:opacity-100"
-                  aria-label="Next image"
+                  aria-label={mt.nextImg}
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -335,7 +365,7 @@ const ProjectModal = ({ project, onClose }) => {
                       className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
                         i === galleryIndex ? 'bg-white w-4' : 'bg-white/30 hover:bg-white/50'
                       }`}
-                      aria-label={`Image ${i + 1}`}
+                      aria-label={`${mt.imgPrefix} ${i + 1}`}
                     />
                   ))}
                 </div>
@@ -379,7 +409,7 @@ const ProjectModal = ({ project, onClose }) => {
                     }`}
                   >
                     <tab.icon className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{tab.label}</span>
+                    <span>{lang === 'id' ? tab.labelId : tab.label}</span>
                     {isActive && (
                       <motion.div
                         layoutId="modalTab"
@@ -416,7 +446,7 @@ const ProjectModal = ({ project, onClose }) => {
                 className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[hsl(var(--accent-web-btn))] rounded-xl text-white text-xs font-bold hover:brightness-110 transition-all duration-300 shadow-lg shadow-accent-web/20 whitespace-nowrap"
               >
                 <BookOpen className="w-3.5 h-3.5" />
-                <span>Full Case Study</span>
+                <span>{mt.fullCaseStudy}</span>
                 <ArrowUpRight className="w-3 h-3" />
               </Link>
 
@@ -430,7 +460,7 @@ const ProjectModal = ({ project, onClose }) => {
                   className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-zinc-300 text-xs font-bold hover:bg-white/10 hover:text-white transition-all whitespace-nowrap"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
-                  <span>Live Demo</span>
+                  <span>{mt.liveDemo}</span>
                 </a>
               )}
 
@@ -444,7 +474,7 @@ const ProjectModal = ({ project, onClose }) => {
                   className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-zinc-300 text-xs font-bold hover:bg-white/10 hover:text-white transition-all whitespace-nowrap"
                 >
                   <Github className="w-3.5 h-3.5" />
-                  <span>Code</span>
+                  <span>{mt.code}</span>
                 </a>
               )}
             </div>

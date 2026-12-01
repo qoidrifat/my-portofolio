@@ -60,7 +60,7 @@ import {
 } from 'react-icons/fa';
 import {
   SiTensorflow, SiTailwindcss, SiKeras, SiOpencv, SiScikitlearn,
-  SiHuggingface, SiReact, SiSqlite, SiPostgresql, SiFlutter, SiTypescript
+  SiHuggingface, SiReact, SiNextdotjs, SiSqlite, SiPostgresql, SiFlutter, SiTypescript
 } from 'react-icons/si';
 import { VscVscode } from 'react-icons/vsc';
 import { DiMysql } from 'react-icons/di';
@@ -74,13 +74,25 @@ export const profile = {
   name: "Qoid Rif'at",
   role: 'Full-Stack Developer',
   tagline: 'Building end-to-end web applications, robust backend architectures, and intelligent digital experiences.',
-  location: 'Surabaya, Indonesia',
+  location: 'Sumenep, East Java, Indonesia',
   status: 'Open to Full-Time & Contract Opportunities',
   email: 'qoidrifat23@gmail.com',
   phone: '+62 823 3775 3394',
   photoUrl: '/profile.webp',
   resumeUrl: '/Qoid-Rifat-CV.pdf',
-  logoUrl: '/logo.webp',
+  logoUrl: '/brand/qoidlab-dark.svg',
+  brand: {
+    primary: '/brand/qoidlab-primary.svg',
+    symbol: '/brand/qoidlab-symbol.svg',
+    wordmark: '/brand/qoidlab-wordmark.svg',
+    light: '/brand/qoidlab-light.svg',
+    dark: '/brand/qoidlab-dark.svg',
+    monochrome: '/brand/qoidlab-monochrome.svg',
+    favicon: '/favicon.svg',
+    favicon32: '/favicon-32.png',
+    appleTouchIcon: '/apple-touch-icon.png',
+    preview: '/brand/brand-preview.png',
+  },
 };
 
 
@@ -161,9 +173,9 @@ export const contactChannels = [
 // -----------------------------------------------------------------------------
 
 export const contactInfo = [
-  { icon: Mail,   label: 'Email',    value: 'qoidrifat23@gmail.com',  color: 'blue' },
-  { icon: Phone,  label: 'Phone',    value: '+62 823 3775 3394',      color: 'emerald' },
-  { icon: MapPin, label: 'Location', value: 'Surabaya, Indonesia',      color: 'purple' },
+  { icon: Mail,   label: 'Email',    value: 'qoidrifat23@gmail.com',         color: 'blue' },
+  { icon: Phone,  label: 'Phone',    value: '+62 823 3775 3394',             color: 'emerald' },
+  { icon: MapPin, label: 'Location', value: 'Sumenep, East Java, Indonesia', color: 'purple' },
 ];
 
 
@@ -184,10 +196,11 @@ export const techCategories = [
     items: [
       { name: 'HTML5',      icon: FaHtml5,      experience_level: 85, years: 4, projectIds: [4, 5] },
       { name: 'CSS3',       icon: FaCss3Alt,    experience_level: 80, years: 4, projectIds: [4, 5] },
-      { name: 'JavaScript', icon: FaJsSquare,   experience_level: 78, years: 4, projectIds: [4, 5, 6] },
-      { name: 'Tailwind',   icon: SiTailwindcss,  experience_level: 72, years: 2, projectIds: [4] },
-      { name: 'React',      icon: SiReact,      experience_level: 60, years: 1.5, projectIds: [7] },
-      { name: 'TypeScript', icon: SiTypescript, experience_level: 40, years: 0.5, projectIds: [2, 7] },
+      { name: 'JavaScript', icon: FaJsSquare,   experience_level: 78, years: 4, projectIds: [4, 5] },
+      { name: 'Tailwind',   icon: SiTailwindcss,  experience_level: 72, years: 2, projectIds: [4, 6, 7] },
+      { name: 'React',      icon: SiReact,      experience_level: 68, years: 1.5, projectIds: [6, 7] },
+      { name: 'Next.js',    icon: SiNextdotjs,  experience_level: 58, years: 1, projectIds: [2] },
+      { name: 'TypeScript', icon: SiTypescript, experience_level: 65, years: 1, projectIds: [2, 6, 7] },
     ],
   },
   {
@@ -196,9 +209,9 @@ export const techCategories = [
     accent: 'web',
     icon: FaPhp,
     items: [
-      { name: 'PHP',     icon: FaPhp,     experience_level: 82, years: 3.5, projectIds: [3, 4, 5] },
-      { name: 'Laravel', icon: FaLaravel, experience_level: 78, years: 3, projectIds: [3, 4] },
-      { name: 'Python',  icon: FaPython,  experience_level: 70, years: 2.5, projectIds: [1, 3, 6, 8] },
+      { name: 'PHP',     icon: FaPhp,     experience_level: 82, years: 3.5, projectIds: [4, 5] },
+      { name: 'Laravel', icon: FaLaravel, experience_level: 78, years: 3, projectIds: [4] },
+      { name: 'Python',  icon: FaPython,  experience_level: 70, years: 2.5, projectIds: [1, 6, 8] },
       { name: 'Node.js', icon: FaNodeJs,  experience_level: 45, years: 1, projectIds: [2] },
     ],
   },
@@ -258,7 +271,7 @@ export const techCategories = [
 // ORDERING RATIONALE (professional growth narrative):
 //   1 → FER (featured) — Thesis research, highest complexity
 //   2 → Agent Status   — AI infrastructure, real-time monitoring
-//   3 → AUREX          — AI + Laravel full-stack
+//   3 → (removed: AUREX)
 //   7 → CashFlow       — AI-powered finance
 //   4 → PayrollPro     — Enterprise web app
 //   5 → Explore Bali   — Full-stack travel web app
@@ -305,9 +318,9 @@ export const journey = [
     title: 'Thesis: FER with VGG16 & SE-Block',
     organization: 'Universitas Trunojoyo Madura',
     description:
-      'Completed final-year research achieving +15.2% accuracy improvement on FER-2013, deployed on Hugging Face Spaces.',
+      'Completed undergraduate thesis research on FER-2013 facial expression recognition with VGG16 + SE-Block attention, deployed on Hugging Face Spaces.',
     details:
-      'My undergraduate thesis tackled one of the toughest challenges in computer vision — facial expression recognition in the wild. I built a VGG16-based CNN with Squeeze-and-Excitation attention blocks, achieving 66.9% validation accuracy on FER-2013 — a +15.2% improvement over the baseline. The model was deployed with Gradio on Hugging Face Spaces for real-time inference.',
+      'My undergraduate thesis tackled facial expression recognition in the wild on FER-2013 using a VGG16-based CNN with Squeeze-and-Excitation attention blocks. Thesis evaluation reported 66.9% validation accuracy (+15.2% over the baseline scenario), and the inference demo was deployed with Gradio on Hugging Face Spaces.',
     icon: 'FlaskConical',
     category: 'project',
     technologies: ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'Gradio', 'Hugging Face', 'NumPy', 'Matplotlib'],
@@ -330,7 +343,7 @@ export const journey = [
     description:
       'Built production-grade web applications (PayrollPro, Explore Bali) and launched this portfolio to showcase my work.',
     details:
-      'A period of intense hands-on engineering. I built PayrollPro — a production-grade HR, attendance & payroll platform for Indonesian companies with QR attendance, a BPJS/PPh 21 tax engine, a self-service employee portal, and a 262-test suite — and Explore Bali, a travel booking platform. Both projects sharpened my full-stack skills and taught me about authentication, role-based access, and responsive design at scale.',
+      'A period of intense hands-on engineering. I built PayrollPro — a production-grade HR, attendance & payroll platform for Indonesian companies with QR attendance, a BPJS/PPh 21 tax engine, a self-service employee portal, and a 259+ PHPUnit test suite — and Explore Bali, a travel booking platform. Both projects sharpened my full-stack skills and taught me about authentication, role-based access, and responsive design at scale.',
     technologies: ['Laravel', 'PHP', 'Inertia.js', 'React', 'Tailwind CSS', 'MySQL', 'JavaScript'],
     category: 'project',
   },
@@ -351,7 +364,7 @@ export const journey = [
     description:
       'Actively seeking roles where I can combine web development expertise with AI integration to build intelligent digital products.',
     details:
-      'I am currently open to full-time, contract, or freelance opportunities. My ideal role bridges full-stack web development with AI/ML integration — building intelligent, user-facing applications that make a real impact. Based in Surabaya, Indonesia, available for remote or hybrid positions.',
+      'I am currently open to full-time, contract, or freelance opportunities. My ideal role bridges full-stack web development with AI/ML integration — building intelligent, user-facing applications that make a real impact. Based in Sumenep, East Java, Indonesia, available for remote or hybrid positions.',
     icon: 'Target',
     category: 'milestone',
     technologies: ['React', 'Laravel', 'Python', 'TensorFlow', 'TypeScript', 'Tailwind CSS'],

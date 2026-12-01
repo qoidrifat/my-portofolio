@@ -3,9 +3,10 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import {
   ExternalLink, Github, ArrowUpRight, Star, Code2, BookOpen,
-  Search, X as XIcon, Eye, CheckCircle2,
+  Search, X as XIcon, Eye,
 } from 'lucide-react';
 import { projects } from '@/lib/projects-data';
+import { localizeProject, PROJECT_CATEGORY_ID } from '@/lib/projects-data-id';
 import ProjectModal from './ProjectModal';
 import ProjectVisual from './ProjectVisual';
 import { useLanguage } from '@/lib/LanguageContext';
@@ -32,6 +33,8 @@ const COPY = {
     githubCtaTitle: 'Inspect the Repositories',
     githubCtaDesc: 'Explore open-source architectures & commit history on GitHub →',
     underDev: 'Currently under development',
+    upcomingLabel: 'Upcoming',
+    clearSearchAria: 'Clear search',
     allCategories: 'All',
   },
   id: {
@@ -55,6 +58,8 @@ const COPY = {
     githubCtaTitle: 'Telusuri Repositori',
     githubCtaDesc: 'Jelajahi arsitektur open-source & riwayat commit di GitHub →',
     underDev: 'Sedang dalam tahap pengembangan',
+    upcomingLabel: 'Mendatang',
+    clearSearchAria: 'Hapus pencarian',
     allCategories: 'Semua',
   },
 };
@@ -89,13 +94,13 @@ const ProjectCard = React.forwardRef(({ project, index, onQuickView, t, isFeatur
 
           <div className="p-6 flex flex-col flex-1">
             <span className="text-[10px] font-mono uppercase tracking-wider text-accent-web mb-2">
-              Upcoming
+              {t.upcomingLabel}
             </span>
             <h3 className="text-lg font-bold text-white mb-2">{project.title}</h3>
             <p className="text-xs text-zinc-400 leading-relaxed mb-4 flex-1">
               {project.longDescription}
             </p>
-            <div className="pt-3 border-t border-zinc-800/60 flex items-center gap-2 text-[11px] text-zinc-500 font-medium">
+            <div className="pt-3 border-t border-zinc-800/60 flex items-center gap-2 text-[11px] text-zinc-400 font-medium">
               <span className="w-2 h-2 rounded-full bg-accent-web/60" />
               <span>{t.underDev}</span>
             </div>
@@ -181,15 +186,11 @@ const ProjectCard = React.forwardRef(({ project, index, onQuickView, t, isFeatur
               {project.description || project.longDescription?.slice(0, 160) + '...'}
             </p>
 
-            {/* Verifiable Key Outcome / Impact point */}
+            {/* Verifiable outcome, inline with the copy — no boxed row */}
             {project.impact && project.impact.length > 0 && (
-              <div className="mb-4 p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05] flex items-start gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
-                <p className="text-[11px] text-zinc-300 leading-relaxed line-clamp-2">
-                  <span className="font-semibold text-zinc-200">{t.outcomeLabel}: </span>
-                  {project.impact[0]}
-                </p>
-              </div>
+              <p className="text-[11px] text-emerald-400/90 mb-4 line-clamp-1">
+                {project.impact[0]}
+              </p>
             )}
 
             {/* Tech Stack Indicator Chips */}
@@ -312,16 +313,20 @@ export default function ProjectSection() {
 
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
-      result = result.filter(
-        (p) =>
+      result = result.filter((p) => {
+        const loc = localizeProject(p, lang);
+        return (
           p.title.toLowerCase().includes(q) ||
+          loc.title.toLowerCase().includes(q) ||
           p.technologies.some((tItem) => tItem.toLowerCase().includes(q)) ||
-          p.category.toLowerCase().includes(q)
-      );
+          p.category.toLowerCase().includes(q) ||
+          loc.category.toLowerCase().includes(q)
+        );
+      });
     }
 
     return result;
-  }, [filter, searchQuery]);
+  }, [filter, searchQuery, lang]);
 
   return (
     <section id="projects" className="py-28 md:py-40 relative overflow-hidden scroll-mt-20" ref={ref}>
@@ -333,19 +338,11 @@ export default function ProjectSection() {
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
           <div className="max-w-3xl">
-            <motion.span
-              initial={{ opacity: 0, y: 10 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5 }}
-              className="px-3.5 py-1.5 rounded-full bg-accent-web/10 border border-accent-web/20 text-accent-web text-[10px] font-mono font-bold uppercase tracking-wider mb-4 inline-block"
-            >
-              {t.eyebrow}
-            </motion.span>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-4 tracking-tight"
+              className="text-4xl sm:text-5xl font-bold text-white mb-4 tracking-tight"
             >
               {t.headingMain} <span className="text-zinc-500">{t.headingAccent}</span>
             </motion.h2>
@@ -385,7 +382,7 @@ export default function ProjectSection() {
                   />
                 )}
                 <span className="relative z-10">
-                  {cat === 'All' ? t.allCategories : cat}
+                  {cat === 'All' ? t.allCategories : (lang === 'id' ? (PROJECT_CATEGORY_ID[cat] || cat) : cat)}
                 </span>
               </button>
             ))}
@@ -393,7 +390,7 @@ export default function ProjectSection() {
 
           {/* Search Input */}
           <div className="relative w-full sm:w-72">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 pointer-events-none" aria-hidden="true" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none" aria-hidden="true" />
             <input
               type="text"
               id="project-search"
@@ -402,13 +399,13 @@ export default function ProjectSection() {
               onChange={handleSearchChange}
               placeholder={t.searchPlaceholder}
               aria-label={t.searchPlaceholder}
-              className="w-full pl-9 pr-8 py-2.5 bg-white/[0.03] border border-white/[0.08] rounded-xl text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-accent-web focus:ring-1 focus:ring-accent-web transition-all"
+              className="w-full pl-9 pr-8 py-2.5 bg-white/[0.03] border border-white/[0.08] rounded-xl text-xs text-zinc-200 placeholder:text-zinc-400 focus:outline-none focus:border-accent-web focus:ring-1 focus:ring-accent-web transition-all"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={clearSearch}
-                aria-label="Clear search"
+                aria-label={t.clearSearchAria}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-white transition-colors"
               >
                 <XIcon className="w-3.5 h-3.5" />
@@ -423,7 +420,7 @@ export default function ProjectSection() {
             {filteredProjects.map((project, index) => (
               <ProjectCard
                 key={project.id}
-                project={project}
+                project={localizeProject(project, lang)}
                 index={index}
                 onQuickView={setSelectedProject}
                 t={t}
@@ -437,10 +434,10 @@ export default function ProjectSection() {
         {filteredProjects.length === 0 && (
           <div className="text-center py-20">
             <div className="w-14 h-14 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-center mx-auto mb-4">
-              <Search className="w-5 h-5 text-zinc-500" />
+              <Search className="w-5 h-5 text-zinc-400" />
             </div>
             <p className="text-zinc-300 font-semibold mb-1">{t.emptyTitle}</p>
-            <p className="text-zinc-500 text-xs mb-4">{t.emptyDesc}</p>
+            <p className="text-zinc-400 text-xs mb-4">{t.emptyDesc}</p>
             <button
               onClick={() => {
                 setSearchQuery('');

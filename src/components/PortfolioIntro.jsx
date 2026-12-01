@@ -161,7 +161,7 @@ function preloadLogo() {
     img.onerror = () => onDone(false);
     img.onabort = () => onDone(false);
     setTimeout(() => onDone(false), ASSET_TIMEOUT);
-    img.src = '/logo.webp';
+    img.src = '/brand/qoidlab-symbol.svg';
   });
 }
 
@@ -310,9 +310,9 @@ const LogoAnimation = memo(function LogoAnimation({ active }) {
           }}
         >
           <img
-            src="/logo.webp"
-            alt=""
-            className="relative w-[76px] h-auto md:w-[92px]"
+            src="/brand/qoidlab-symbol.svg"
+            alt="QoidLab"
+            className="relative w-[84px] h-auto md:w-[100px]"
           />
         </div>
       </div>
@@ -358,7 +358,7 @@ const LogoMorph = memo(function LogoMorph() {
           className="absolute -inset-14 rounded-full"
           style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%)' }}
         />
-        <img src="/logo.webp" alt="" className="relative w-[76px] h-auto md:w-[92px]" />
+        <img src="/brand/qoidlab-symbol.svg" alt="QoidLab" className="relative w-[84px] h-auto md:w-[100px]" />
       </div>
     </div>
   );
@@ -729,8 +729,8 @@ function CinematicIntro({ onFinish, onExitStart }) {
     preloadLogo().then((loaded) => {
       if (cancelled) return;
       if (!loaded) {
-        logIntro('ASSET_FAIL', { asset: '/logo.webp' }, { prodError: true });
-        forceRecovery('logo.webp failed to load');
+        logIntro('ASSET_FAIL', { asset: '/brand/qoidlab-symbol.svg' }, { prodError: true });
+        forceRecovery('qoidlab-symbol.svg failed to load');
       }
     });
     return () => { cancelled = true; };

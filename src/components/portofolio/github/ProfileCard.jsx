@@ -3,7 +3,7 @@ import { ExternalLink, MapPin, Calendar, Link as LinkIcon } from 'lucide-react';
 import OptimizedImage from '@/components/OptimizedImage';
 import { SkeletonLine } from './Skeleton';
 import { formatDate } from './utils';
-import { useCopy } from '@/lib/LanguageContext';
+import { useCopy, useLanguage } from '@/lib/LanguageContext';
 
 const COPY = {
   en: {
@@ -17,6 +17,7 @@ const COPY = {
 };
 
 export default function ProfileCard({ profile, isLoading, isInView, shouldReduceMotion }) {
+  const { lang } = useLanguage();
   const t = useCopy(COPY);
 
   if (isLoading) {
@@ -76,7 +77,7 @@ export default function ProfileCard({ profile, isLoading, isInView, shouldReduce
             </p>
           )}
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-[11px] text-zinc-500">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-[11px] text-zinc-400">
             {profile.location && (
               <span className="flex items-center gap-1">
                 <MapPin className="w-3 h-3" aria-hidden="true" />
@@ -86,7 +87,7 @@ export default function ProfileCard({ profile, isLoading, isInView, shouldReduce
             {profile.createdAt && (
               <span className="flex items-center gap-1">
                 <Calendar className="w-3 h-3" aria-hidden="true" />
-                {t.joined} {formatDate(profile.createdAt)}
+                {t.joined} {formatDate(profile.createdAt, lang)}
               </span>
             )}
             <span className="flex items-center gap-1">

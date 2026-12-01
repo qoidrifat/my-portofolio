@@ -6,8 +6,11 @@ import {
   HEATMAP_CELL, HEATMAP_GAP, HEATMAP_RADIUS, HEATMAP_LEVELS,
   generateContributionData, getHeatmapLevel, fmt, formatDate, pluralize,
 } from './utils';
+import { useLanguage } from '@/lib/LanguageContext';
 
 export default function ContributionHeatmap({ repos, eventsCount, isLoading, isInView, shouldReduceMotion }) {
+  const { lang } = useLanguage();
+  const isId = lang === 'id';
   const heatmapData = useMemo(() => {
     if (!repos || repos.length === 0) return null;
     return generateContributionData(repos, eventsCount);
@@ -21,10 +24,10 @@ export default function ContributionHeatmap({ repos, eventsCount, isLoading, isI
     const today = new Date();
     for (let m = 11; m >= 0; m--) {
       const d = new Date(today.getFullYear(), today.getMonth() - m, 1);
-      labels.push(d.toLocaleDateString('en-US', { month: 'short' }));
+      labels.push(d.toLocaleDateString(isId ? 'id-ID' : 'en-US', { month: 'short' }));
     }
     return labels;
-  }, []);
+  }, [isId]);
 
   if (isLoading) {
     return (
@@ -56,9 +59,11 @@ export default function ContributionHeatmap({ repos, eventsCount, isLoading, isI
             <Activity className="w-4 h-4 text-emerald-400" aria-hidden="true" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-white">Contributions</h3>
-            <p className="text-[10px] text-zinc-500 font-medium">
-              {fmt(totalContributions)} contributions in the last year
+            <h3 className="text-sm font-bold text-white">{isId ? 'Kontribusi' : 'Contributions'}</h3>
+            <p className="text-[10px] text-zinc-400 font-medium">
+              {isId
+                ? `${fmt(totalContributions)} kontribusi dalam setahun terakhir`
+                : `${fmt(totalContributions)} contributions in the last year`}
             </p>
           </div>
         </div>
@@ -71,7 +76,7 @@ export default function ContributionHeatmap({ repos, eventsCount, isLoading, isI
           height={svgHeight}
           viewBox={`0 0 ${svgWidth} ${svgHeight}`}
           className="min-w-[600px]"
-          aria-label="Contribution heatmap"
+          aria-label={isId ? 'Peta panas kontribusi' : 'Contribution heatmap'}
           role="img"
         >
           {/* Month labels */}
@@ -79,7 +84,7 @@ export default function ContributionHeatmap({ repos, eventsCount, isLoading, isI
             const x = 14 + i * (cellStep * 4.4);
             return (
               <text
-                key={label}
+                key={`${label}-${i}`}
                 x={x}
                 y={12}
                 className="fill-zinc-600 text-[9px] font-medium"
@@ -90,7 +95,7 @@ export default function ContributionHeatmap({ repos, eventsCount, isLoading, isI
           })}
 
           {/* Day labels */}
-          {['Sun', 'Mon', '', 'Wed', '', 'Fri', ''].map((day, i) => (
+          {(isId ? ['Min', 'Sen', '', 'Rab', '', 'Jum', ''] : ['Sun', 'Mon', '', 'Wed', '', 'Fri', '']).map((day, i) => (
             <text
               key={day || i}
               x={2}
@@ -119,7 +124,9 @@ export default function ContributionHeatmap({ repos, eventsCount, isLoading, isI
                   ry={HEATMAP_RADIUS}
                   fill={level.fill}
                   className="transition-colors duration-200 hover:brightness-125 cursor-pointer"
-                  aria-label={`${day.count} contributions on ${formatDate(day.date)}`}
+                  aria-label={isId
+                    ? `${day.count} kontribusi pada ${formatDate(day.date, 'id')}`
+                    : `${day.count} contributions on ${formatDate(day.date, 'en')}`}
                   tabIndex={-1}
                   onMouseEnter={(e) => {
                     const rect = e.target.getBoundingClientRect();
@@ -149,20 +156,22 @@ export default function ContributionHeatmap({ repos, eventsCount, isLoading, isI
             }}
           >
             <p className="text-white text-xs font-semibold whitespace-nowrap">
-              {pluralize(tooltip.count, 'contribution')} on {formatDate(tooltip.date)}
+              {isId
+                ? `${tooltip.count} kontribusi pada ${formatDate(tooltip.date, 'id')}`
+                : `${pluralize(tooltip.count, 'contribution')} on ${formatDate(tooltip.date, 'en')}`}
             </p>
           </div>
         )}
 
         {/* Legend */}
         <div className="flex items-center gap-1.5 mt-3 justify-end">
-          <span className="text-[9px] text-zinc-600 font-medium mr-1">Less</span>
+          <span className="text-[9px] text-zinc-600 font-medium mr-1">{isId ? 'Sedikit' : 'Less'}</span>
           {HEATMAP_LEVELS.map((level, i) => (
             <svg key={i} width={12} height={12} className="rounded-sm">
               <rect width={12} height={12} rx={2} fill={level.fill} />
             </svg>
           ))}
-          <span className="text-[9px] text-zinc-600 font-medium ml-0.5">More</span>
+          <span className="text-[9px] text-zinc-600 font-medium ml-0.5">{isId ? 'Banyak' : 'More'}</span>
         </div>
       </div>
     </motion.div>

@@ -16,7 +16,7 @@ export default defineConfig({
       workbox: {
         skipWaiting: true,
         clientsClaim: true,
-        globPatterns: ['**/*.{js,css,html,svg,ico,woff2}', 'icon*.{png,webp}', 'profile.{webp,avif}', 'logo.webp'],
+        globPatterns: ['**/*.{js,css,html,svg,ico,woff2}', 'icon*.{png,webp}', 'favicon-32.png', 'apple-touch-icon.png', 'profile.{webp,avif}', 'logo.webp'],
         // Keep precache lean: screenshots, case study assets, and gallery images
         // are loaded on-demand and cached via runtimeCaching.
         globIgnores: ['gallery/**', 'projects/**', 'arsip/**', '**/*.pdf', 'fonts/inter/Inter-normal-{500,600,900}.woff2'],
@@ -69,9 +69,9 @@ export default defineConfig({
       },
       manifest: {
         id: '/',
-        name: "Qoid Rif'at — AI & Web Developer Portfolio",
-        short_name: 'Qoid Rif\'at',
-        description: "Qoid Rif'at — AI & Web Developer from Surabaya, Indonesia. Building intelligent web experiences.",
+        name: "QoidLab — Qoid Rif'at | Full-Stack Developer Portfolio",
+        short_name: 'QoidLab',
+        description: "QoidLab — Qoid Rif'at, Full-Stack Developer from Surabaya, Indonesia. Building intelligent web experiences.",
         start_url: '/',
         display: 'standalone',
         background_color: '#09090b',
@@ -107,7 +107,11 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      // motion/react is a pure `export * from 'framer-motion'` re-export;
+      // aliasing avoids bundling motion@12's nested framer-motion@12 beside root framer-motion@14.
+      'motion/react': 'framer-motion',
     },
+    dedupe: ['framer-motion', 'motion-dom', 'motion-utils'],
   },
   build: {
     rollupOptions: {
@@ -117,8 +121,8 @@ export default defineConfig({
           if (id.includes('node_modules')) {
             // @tanstack/react-query is standalone (no internal circular deps)
             if (id.includes('@tanstack')) return 'vendor-query';
-            // framer-motion is standalone
-            if (id.includes('framer-motion')) return 'vendor-framer';
+            // framer-motion + motion share one runtime since framer v14 — one chunk.
+            if (id.includes('framer-motion') || /[\\/]node_modules[\\/]motion[\\/]/.test(id)) return 'vendor-motion';
             // Icon libraries — standalone, no internal deps
             if (id.includes('lucide-react') || id.includes('react-icons')) return 'vendor-icons';
             // react-router-dom v7 pulls the whole router runtime into the entry

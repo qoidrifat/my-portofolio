@@ -20,8 +20,14 @@ const provider = createOpenAICompatible({
 });
 
 export default {
-  // Only these two files. The glob is the scope statement.
-  tests: ['tests/e2e/nara.e2e.ts', 'tests/e2e/navbar.e2e.ts'],
+  tests: [
+    'tests/e2e/nara.e2e.ts',
+    'tests/e2e/navbar.e2e.ts',
+    'tests/e2e/inset-tray-navbar.e2e.ts',
+    'tests/e2e/terminal-cli.e2e.ts',
+    'tests/e2e/session-ui.e2e.ts',
+    'tests/e2e/brand-and-i18n.e2e.ts',
+  ],
 
   // Keep run artifacts apart from the hand-rolled audit scripts.
   output: '.e2e',
