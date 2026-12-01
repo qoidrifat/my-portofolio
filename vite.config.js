@@ -13,6 +13,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: 'script-defer',
       workbox: {
         skipWaiting: true,
         clientsClaim: true,
@@ -71,7 +72,7 @@ export default defineConfig({
         id: '/',
         name: "QoidLab — Qoid Rif'at | Full-Stack Developer Portfolio",
         short_name: 'QoidLab',
-        description: "QoidLab — Qoid Rif'at, Full-Stack Developer from Surabaya, Indonesia. Building intelligent web experiences.",
+        description: "QoidLab — Qoid Rif'at, Full-Stack Developer from Sumenep, East Java, Indonesia. Building intelligent web experiences.",
         start_url: '/',
         display: 'standalone',
         background_color: '#09090b',
@@ -123,8 +124,8 @@ export default defineConfig({
             if (id.includes('@tanstack')) return 'vendor-query';
             // framer-motion + motion share one runtime since framer v14 — one chunk.
             if (id.includes('framer-motion') || /[\\/]node_modules[\\/]motion[\\/]/.test(id)) return 'vendor-motion';
-            // Icon libraries — standalone, no internal deps
-            if (id.includes('lucide-react') || id.includes('react-icons')) return 'vendor-icons';
+            // Lucide icons stay in vendor-icons; react-icons stays lazy with TechStackSection
+            if (id.includes('lucide-react')) return 'vendor-icons';
             // react-router-dom v7 pulls the whole router runtime into the entry
             // chunk when left unsplit (+26 KB raw / +9 KB gzip on the LCP path).
             if (id.includes('react-router')) return 'vendor-router';

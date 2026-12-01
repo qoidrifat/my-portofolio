@@ -1,5 +1,5 @@
 import { memo, useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { profile } from '@/lib/data';
+import { profile } from '@/lib/profile-data';
 import PortfolioTerminal, { TERMINAL_TOTAL_MS } from '@/components/PortfolioTerminal';
 
 // ═══════════════════════════════════════════════════════════════════════════════

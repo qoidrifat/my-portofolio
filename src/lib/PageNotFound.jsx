@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom';
-import { profile } from '@/lib/data';
+import { profile } from '@/lib/profile-data';
 import { useCopy } from '@/lib/LanguageContext';
 
 const COPY = {

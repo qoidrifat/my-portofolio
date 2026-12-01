@@ -124,10 +124,6 @@ export default function ContributionHeatmap({ repos, eventsCount, isLoading, isI
                   ry={HEATMAP_RADIUS}
                   fill={level.fill}
                   className="transition-colors duration-200 hover:brightness-125 cursor-pointer"
-                  aria-label={isId
-                    ? `${day.count} kontribusi pada ${formatDate(day.date, 'id')}`
-                    : `${day.count} contributions on ${formatDate(day.date, 'en')}`}
-                  tabIndex={-1}
                   onMouseEnter={(e) => {
                     const rect = e.target.getBoundingClientRect();
                     setTooltip({

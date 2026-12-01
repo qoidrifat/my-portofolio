@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Download, Briefcase, Code2, CheckCircle2, FileText } from 'lucide-react';
-import { profile } from '@/lib/data';
+import { profile } from '@/lib/profile-data';
 import { useAnimatedCounter } from '@/hooks/useAnimatedCounter';
 import HeroDeveloperPass from '@/components/portofolio/HeroDeveloperPass';
 import { useLanguage } from '@/lib/LanguageContext';
@@ -94,7 +94,7 @@ export default function HeroSection() {
         projects: { value: 8, suffix: '+', label: 'Proyek Portofolio' },
         tests: { value: 260, suffix: '+', label: 'Pengujian Otomatis' },
       },
-      previewCvAria: 'Pratinjau CV di tab baru',
+      previewCvAria: 'Lihat CV (buka di tab baru)',
       downloadCvAria: 'Unduh CV langsung',
       downloadCvTitle: 'Unduh CV (PDF)',
     },
@@ -118,7 +118,7 @@ export default function HeroSection() {
       projects: { value: 8, suffix: '+', label: 'Showcased Projects' },
       tests: { value: 260, suffix: '+', label: 'Automated Tests' },
     },
-    previewCvAria: 'Preview CV in new tab',
+    previewCvAria: 'View CV (opens in new tab)',
     downloadCvAria: 'Download CV directly',
     downloadCvTitle: 'Download CV (PDF)',
   };
@@ -165,13 +165,8 @@ export default function HeroSection() {
               <span>{t.status}</span>
             </motion.div>
 
-            {/* Primary Heading with FLIP Anchor */}
-            <motion.h1
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="text-4xl sm:text-5xl lg:text-7xl font-black leading-[1.08] tracking-tight mb-4"
-            >
+            {/* Primary Heading with FLIP Anchor — painted immediately at opacity 1 for fast LCP */}
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black leading-[1.08] tracking-tight mb-4">
               <span className="text-zinc-400 text-2xl sm:text-3xl lg:text-4xl font-bold block mb-1">
                 {t.greeting}
               </span>
@@ -179,30 +174,20 @@ export default function HeroSection() {
               <span id="hero-name" className="text-gradient">
                 {profile.name}
               </span>
-            </motion.h1>
+            </h1>
 
             {/* Role Eyebrow / Subtitle */}
-            <motion.p
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
-              className="text-xl sm:text-2xl lg:text-3xl font-semibold text-white mb-4"
-            >
+            <p className="text-xl sm:text-2xl lg:text-3xl font-semibold text-white mb-4">
               {t.role}
-            </motion.p>
+            </p>
 
-            {/* Tagline & Evidence Statement */}
-            <motion.p
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.25, ease: 'easeOut' }}
-              className="text-sm sm:text-base text-zinc-300 max-w-xl mb-6 leading-relaxed"
-            >
+            {/* Tagline & Evidence Statement (LCP text candidate — zero opacity delay) */}
+            <p className="text-sm sm:text-base text-zinc-300 max-w-xl mb-6 leading-relaxed">
               {t.tagline}{' '}
               <span className="text-zinc-400 block sm:inline mt-1 sm:mt-0 font-medium">
                 {t.location}
               </span>
-            </motion.p>
+            </p>
 
             {/* Engineering Capability Tags */}
             <motion.div
@@ -248,7 +233,7 @@ export default function HeroSection() {
                   className="group flex-1 sm:flex-initial px-5 py-3.5 bg-white/[0.04] border border-white/10 rounded-xl text-zinc-200 font-semibold flex items-center justify-center gap-2 hover:bg-white/[0.08] hover:text-white hover:border-white/20 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
                   whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
                   whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                  aria-label={t.previewCvAria || 'Preview CV in new tab'}
+                  aria-label={t.previewCvAria || 'View CV (opens in new tab)'}
                 >
                   <FileText className="w-4 h-4 text-accent-web" aria-hidden="true" />
                   <span>{t.viewCv}</span>

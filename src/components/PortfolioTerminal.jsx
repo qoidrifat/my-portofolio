@@ -1,5 +1,5 @@
 import { memo, useState, useEffect, useRef, useCallback } from 'react';
-import { profile } from '@/lib/data';
+import { profile } from '@/lib/profile-data';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // PortfolioTerminal — macOS Sonoma-style premium terminal for the intro

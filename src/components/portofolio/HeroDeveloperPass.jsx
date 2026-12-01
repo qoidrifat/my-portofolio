@@ -20,18 +20,14 @@ import {
   MapPin,
   RotateCw,
 } from 'lucide-react';
-import { profile } from '@/lib/data';
-import { projects } from '@/lib/projects-data';
+import { profile, FEATURED_DEMOS } from '@/lib/profile-data';
 import { useLanguage } from '@/lib/LanguageContext';
 
 const TILT_SPRING = { stiffness: 260, damping: 24, mass: 0.6 };
 const FLIP_SPRING = { type: /** @type {const} */ ('spring'), stiffness: 240, damping: 24 };
 
-const CASHFLOW_DEMO =
-  projects.find((p) => p.slug === 'cashflow')?.demoUrl || 'https://cashflow-live-demo.vercel.app';
-const FER_DEMO =
-  projects.find((p) => p.slug === 'facial-expression-recognition')?.demoUrl ||
-  'https://huggingface.co/spaces/qoidrifat/demo-sidang';
+const CASHFLOW_DEMO = FEATURED_DEMOS.cashflow;
+const FER_DEMO = FEATURED_DEMOS.fer;
 
 const CORE_STACK = [
   'React · TypeScript',
@@ -181,10 +177,7 @@ export default function HeroDeveloperPass() {
         };
 
   return (
-    <motion.div
-      initial={reduced ? false : { opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+    <div
       className="relative w-full max-w-[388px] mx-auto lg:mx-0 lg:ml-auto select-none"
       data-testid="hero-developer-pass"
     >
@@ -504,6 +497,6 @@ export default function HeroDeveloperPass() {
           </motion.div>
         </motion.div>
       </div>
-    </motion.div>
+    </div>
   );
 }

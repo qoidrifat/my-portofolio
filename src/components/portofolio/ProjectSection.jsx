@@ -215,7 +215,7 @@ const ProjectCard = React.forwardRef(({ project, index, onQuickView, t, isFeatur
               {/* Primary Action: Case Study */}
               <Link
                 to={`/projects/${project.slug}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-accent-web/15 border border-accent-web/40 text-accent-web rounded-xl text-xs font-bold hover:bg-accent-web hover:text-accent-web-foreground transition-all duration-200 group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-accent-web/25 border border-accent-web/50 text-white rounded-xl text-xs font-bold hover:bg-accent-web hover:text-accent-web-foreground transition-all duration-200 group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
               >
                 <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{t.caseStudy}</span>

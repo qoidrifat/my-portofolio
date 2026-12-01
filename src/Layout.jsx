@@ -1,9 +1,9 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { ArrowUp, Search as SearchIcon, TerminalSquare, Palette } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from 'framer-motion';
-import { navLinks, socials, profile } from '@/lib/data';
+import { navLinks, socials, profile } from '@/lib/profile-data';
 import OptimizedImage from '@/components/OptimizedImage';
-import CommandPalette from '@/components/CommandPalette';
+const CommandPalette = lazy(() => import('@/components/CommandPalette'));
 import { InsetTrayNavbar } from '@/components/ui/inset-tray-navbar';
 import SectionErrorBoundary from '@/components/SectionErrorBoundary';
 const TerminalEasterEgg = lazy(() => import('@/components/TerminalEasterEgg'));
@@ -21,20 +21,7 @@ export default function Layout({ children }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [contentReady, setContentReady] = useState(false);
-  // After the entrance transition ends, transform/filter must be REMOVED:
-  // a non-none transform/filter makes <main> the containing block for
-  // position:fixed descendants (project modal, gallery lightbox), pinning
-  // them to the page instead of the viewport.
-  const [entranceSettled, setEntranceSettled] = useState(false);
   const shouldReduceMotion = useReducedMotion();
-
-  // Entrance animation — hanya opacity + blur + translateY pada <main>
-  useEffect(() => {
-    const t = setTimeout(() => setContentReady(true), 50);
-    const settle = setTimeout(() => setEntranceSettled(true), 900); // 50ms + 800ms transition + margin
-    return () => { clearTimeout(t); clearTimeout(settle); };
-  }, []);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -281,18 +268,8 @@ export default function Layout({ children }) {
         }
       />
 
-      {/* Main Content — entrance animasi tanpa memengaruhi navbar.
-          Setelah settle, transform/filter dilepas agar fixed-position
-          descendants (modal, lightbox) menempel ke viewport. */}
-      <main
-        style={entranceSettled ? undefined : {
-          opacity: contentReady ? 1 : 0,
-          filter: contentReady ? 'blur(0px)' : 'blur(6px)',
-          transform: contentReady ? 'translateY(0)' : 'translateY(18px)',
-          transition: 'opacity 800ms cubic-bezier(0.22, 1, 0.36, 1), filter 800ms cubic-bezier(0.22, 1, 0.36, 1), transform 800ms cubic-bezier(0.22, 1, 0.36, 1)',
-        }}
-        className="relative"
-      >
+      {/* Main Content — renders immediately at full opacity for fast LCP and valid skip-link target */}
+      <main id="main-content" tabIndex={-1} className="relative outline-none">
         {children}
       </main>
 
@@ -317,8 +294,10 @@ export default function Layout({ children }) {
       </AnimatePresence>
 
       {/* Footer */}
-      {/* Command Palette */}
-      <CommandPalette />
+      {/* Command Palette — lazy-loaded so projects-data & cmdk stay off the LCP bundle */}
+      <Suspense fallback={null}>
+        <CommandPalette />
+      </Suspense>
 
       {/* NARA — floating portfolio guide. Lazy: the widget chunk is fetched
           only after the intro completes and the widget is actually revealed.

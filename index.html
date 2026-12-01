@@ -27,18 +27,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
     <!-- ── Preload Critical Assets ── -->
-    <!-- Intro symbol & navbar lockup (LCP brand elements) -->
-    <link rel="preload" href="/brand/qoidlab-symbol.svg" as="image" type="image/svg+xml" fetchpriority="high" />
-    <link rel="preload" href="/brand/qoidlab-dark.svg" as="image" type="image/svg+xml" fetchpriority="high" />
-    <!-- Hero section is text-only; profile.webp is not in above-fold viewport -->
-    <!-- Self-hosted Inter font — essential for first text paint (high priority) -->
+    <!-- Above-the-fold Hero & Navbar assets only (avoid contending with JS on Slow 4G) -->
+    <link rel="preload" href="/brand/qoidlab-dark.svg" as="image" type="image/svg+xml" />
+    <link rel="preload" href="/profile.webp" as="image" type="image/webp" fetchpriority="high" />
+    <!-- Self-hosted Inter font — essential for Hero LCP text paint -->
     <link rel="preload" href="/fonts/inter/Inter-normal-400.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
-    <link rel="preload" href="/fonts/inter/Inter-normal-700.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
-    <!-- Preload Inter weight 300 for the lightweight intro name display -->
-    <link rel="preload" href="/fonts/inter/Inter-normal-300.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
-
-    <!-- ── Self-hosted JetBrains Mono — terminal typography in the intro ── -->
-    <link rel="preload" href="/fonts/jetbrains-mono/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
+    <link rel="preload" href="/fonts/inter/Inter-normal-700.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- ── Critical Inline CSS for First Paint ── -->
     <!-- ── Skip-to-content link ── -->

@@ -3,12 +3,13 @@ import HeroSection from '@/components/portofolio/HeroSection';
 import LazySection from '@/components/LazySection';
 
 // Lazy-load below-the-fold sections — code is fetched on demand
-const AboutSection = lazy(() => import('@/components/portofolio/AboutSection'));
-const CareerTimelineSection = lazy(() => import('@/components/portofolio/CareerTimelineSection'));
+const loadBelowFold = () => import('@/components/portofolio/HomeBelowFold');
+const AboutSection = lazy(() => loadBelowFold().then((m) => ({ default: m.AboutSection })));
+const CareerTimelineSection = lazy(() => loadBelowFold().then((m) => ({ default: m.CareerTimelineSection })));
 const TechStackSection = lazy(() => import('@/components/portofolio/TechStackSection'));
 const ProjectSection = lazy(() => import('@/components/portofolio/ProjectSection'));
-const GallerySection = lazy(() => import('@/components/portofolio/GallerySection'));
-const ContactSection = lazy(() => import('@/components/portofolio/ContactSection'));
+const GallerySection = lazy(() => loadBelowFold().then((m) => ({ default: m.GallerySection })));
+const ContactSection = lazy(() => loadBelowFold().then((m) => ({ default: m.ContactSection })));
 const GitHubSection = lazy(() => import('@/components/portofolio/GitHubSection'));
 
 // Stable placeholder shown while waiting for code or viewport proximity.

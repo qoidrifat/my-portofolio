@@ -53,7 +53,7 @@
  * @property {boolean} [isPlaceholder]
  */
 
-import { Github, Linkedin, Instagram, Mail, MessageCircle, Copy, MapPin, Phone } from 'lucide-react';
+import { Github, Linkedin, Mail, MessageCircle, Copy, MapPin, Phone } from 'lucide-react';
 import {
   FaPhp, FaLaravel, FaPython, FaGitAlt, FaJsSquare, FaHtml5, FaCss3Alt,
   FaBrain, FaNodeJs, FaMobileAlt, FaRobot,
@@ -65,66 +65,7 @@ import {
 import { VscVscode } from 'react-icons/vsc';
 import { DiMysql } from 'react-icons/di';
 
-
-// -----------------------------------------------------------------------------
-// Profile
-// -----------------------------------------------------------------------------
-
-export const profile = {
-  name: "Qoid Rif'at",
-  role: 'Full-Stack Developer',
-  tagline: 'Building end-to-end web applications, robust backend architectures, and intelligent digital experiences.',
-  location: 'Sumenep, East Java, Indonesia',
-  status: 'Open to Full-Time & Contract Opportunities',
-  email: 'qoidrifat23@gmail.com',
-  phone: '+62 823 3775 3394',
-  photoUrl: '/profile.webp',
-  resumeUrl: '/Qoid-Rifat-CV.pdf',
-  logoUrl: '/brand/qoidlab-dark.svg',
-  brand: {
-    primary: '/brand/qoidlab-primary.svg',
-    symbol: '/brand/qoidlab-symbol.svg',
-    wordmark: '/brand/qoidlab-wordmark.svg',
-    light: '/brand/qoidlab-light.svg',
-    dark: '/brand/qoidlab-dark.svg',
-    monochrome: '/brand/qoidlab-monochrome.svg',
-    favicon: '/favicon.svg',
-    favicon32: '/favicon-32.png',
-    appleTouchIcon: '/apple-touch-icon.png',
-    preview: '/brand/brand-preview.png',
-  },
-};
-
-
-// -----------------------------------------------------------------------------
-// Navigation (6 entries — Featured stays anchor-only, not a nav item)
-// DO NOT add a "Featured" entry — Risk R1 confirmed.
-// -----------------------------------------------------------------------------
-
-export const navLinks = [
-  { name: 'Home',     href: '#hero' },
-  { name: 'About',    href: '#about' },
-  { name: 'Journey',  href: '#journey' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Skills',   href: '#skills' },
-  { name: 'Gallery',  href: '#gallery' },
-  { name: 'GitHub',   href: '#github' },
-  { name: 'Contact',  href: '#contact' },
-];
-
-
-// -----------------------------------------------------------------------------
-// Socials (used in Layout footer + Contact section)
-// icon = lucide-react component reference — consumers render via <s.icon />
-// TODO: Replace placeholder '#' hrefs with real URLs (Risk §1.10)
-// -----------------------------------------------------------------------------
-
-export const socials = [
-  { name: 'GitHub',    href: 'https://github.com/qoidrifat',       icon: Github },
-  { name: 'LinkedIn',  href: 'https://www.linkedin.com/in/qoid-rif-at-a6b9701b0/',  icon: Linkedin },
-  { name: 'Instagram', href: 'https://www.instagram.com/qoid_r.a',    icon: Instagram },
-  { name: 'Email',     href: 'mailto:qoidrifat23@gmail.com',       icon: Mail },
-];
+export { profile, navLinks, socials, FEATURED_DEMOS } from './profile-data';
 
 
 // -----------------------------------------------------------------------------
