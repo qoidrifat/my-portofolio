@@ -18,27 +18,12 @@ import { LanguageProvider } from '@/lib/LanguageContext';
 const INTRO_SESSION_KEY = 'qr-intro-played';
 const INTRO_FAILSAFE_MS = 12000;
 
-function shouldSkipIntro() {
+function hasIntroPlayed() {
   try {
-    if (sessionStorage.getItem(INTRO_SESSION_KEY) === '1') return true;
+    return sessionStorage.getItem(INTRO_SESSION_KEY) === '1';
   } catch {
-    // private browsing
+    return false;
   }
-  if (typeof window !== 'undefined') {
-    const isMobile = window.innerWidth < 768;
-    const prefersReduced =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isMobile || prefersReduced) {
-      try {
-        sessionStorage.setItem(INTRO_SESSION_KEY, '1');
-      } catch {
-        // private browsing
-      }
-      return true;
-    }
-  }
-  return false;
 }
 
 const { Pages, Layout, mainPage } = pagesConfig;
@@ -106,8 +91,8 @@ function AnimatedRoutes() {
 function App() {
   // Auto-skip: intro plays once per tab session. On revisit the app
   // renders immediately with no overlay at all.
-  const [introDone, setIntroDone] = useState(() => shouldSkipIntro());
-  const [appRevealing, setAppRevealing] = useState(() => shouldSkipIntro());
+  const [introDone, setIntroDone] = useState(() => hasIntroPlayed());
+  const [appRevealing, setAppRevealing] = useState(() => hasIntroPlayed());
   // NOTE: The wrapper div that fades in the app uses ONLY `opacity` — never
   // `transform` or `filter`. A non-none transform/filter on an ancestor makes
   // it the containing block for every position:fixed descendant (the navbar,
@@ -204,7 +189,7 @@ function App() {
       <MotionConfig reducedMotion="user">
         <ThemeProvider>
           <LanguageProvider>
-          {/* Intro overlay — lazy-loaded on desktop first visit; skipped on mobile for instant LCP */}
+          {/* Intro overlay — lazy-loaded on first visit per tab session (mobile & desktop) */}
           {!introDone && (
             <IntroErrorBoundary onError={handleIntroError}>
               <Suspense fallback={null}>

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T20:36:40.275Z",
+  "generatedAt": "2026-12-01T21:24:55.525Z",
   "buildTime": "< 10s",
   "bundles": [
     {
@@ -22,8 +22,8 @@
     },
     {
       "name": "index.js",
-      "size": 91175,
-      "sizeLabel": "89.0 KB",
+      "size": 90955,
+      "sizeLabel": "88.8 KB",
       "type": "js"
     },
     {
@@ -112,15 +112,15 @@
     }
   ],
   "summary": {
-    "totalJsSize": 900935,
-    "totalJsSizeLabel": "879.8 KB",
+    "totalJsSize": 900715,
+    "totalJsSizeLabel": "879.6 KB",
     "totalCssSize": 94593,
     "totalCssSizeLabel": "92.4 KB",
-    "totalPageSize": 1004783,
-    "totalPageSizeLabel": "981.2 KB",
+    "totalPageSize": 1004657,
+    "totalPageSizeLabel": "981.1 KB",
     "totalBundles": 18,
     "totalSourceFiles": 72,
-    "totalLinesOfCode": 15874,
+    "totalLinesOfCode": 15859,
     "jsxComponents": 51
   },
   "scoresEstimated": {
