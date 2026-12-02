@@ -8,6 +8,7 @@
 //
 // Every provider call here is mocked. No paid API is contacted.
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { execFileSync } from 'node:child_process';
 
 // ── Mocks ──────────────────────────────────────────────────────────────────
 const state = {
@@ -267,5 +268,18 @@ describe('request protection is unchanged', () => {
     await handler(req, /** @type {any} */ (res));
     expect(out.code).toBe(400);
     expect(state.providerCalls).toBe(0);
+  });
+
+  it('loads cleanly under native Node.js ESM (guards Vercel serverless imports)', () => {
+    const out = execFileSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        "import('./api/nara-chat.js').then((m) => { if (typeof m.default !== 'function') process.exit(1); console.log('ESM_OK'); })",
+      ],
+      { cwd: process.cwd(), encoding: 'utf8', timeout: 10000 }
+    );
+    expect(out.trim()).toBe('ESM_OK');
   });
 });

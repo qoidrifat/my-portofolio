@@ -65,7 +65,7 @@ import {
 import { VscVscode } from 'react-icons/vsc';
 import { DiMysql } from 'react-icons/di';
 
-export { profile, navLinks, socials, FEATURED_DEMOS } from './profile-data';
+export { profile, navLinks, socials, FEATURED_DEMOS } from './profile-data.js';
 
 
 // -----------------------------------------------------------------------------
