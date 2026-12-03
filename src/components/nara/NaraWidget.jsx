@@ -245,9 +245,9 @@ export default function NaraWidget({ activeSection = 'hero' }) {
             role="complementary"
             aria-label="NARA suggestion"
             className={
-              'fixed bottom-[6.5rem] right-4 z-[55] w-[min(19rem,calc(100vw-2rem))] ' +
+              'fixed bottom-[7.25rem] right-4 z-[55] w-[min(19rem,calc(100vw-2rem))] ' +
               'rounded-2xl border border-white/10 bg-zinc-900/95 px-4 py-3 shadow-2xl backdrop-blur-md ' +
-              'sm:bottom-[7.5rem] sm:right-6'
+              'sm:bottom-[8.5rem] sm:right-6'
             }
           >
             <button
@@ -302,7 +302,7 @@ export default function NaraWidget({ activeSection = 'hero' }) {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 6 }}
               transition={{ duration: 0.3 }}
-              className="pointer-events-none select-none rounded-full border border-white/10 bg-zinc-900/90 px-2.5 py-1 text-[11px] font-semibold text-zinc-300 shadow-lg backdrop-blur-sm"
+              className="pointer-events-none select-none rounded-full border border-white/15 bg-zinc-900/95 px-3 py-1.5 text-xs font-semibold text-zinc-200 shadow-lg backdrop-blur-sm"
             >
               {t.bubbleLabel}
             </motion.span>
@@ -319,13 +319,13 @@ export default function NaraWidget({ activeSection = 'hero' }) {
           initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.5 }}
           animate={introDone ? (reduced ? { opacity: 1 } : { opacity: 1, scale: 1 }) : { opacity: 0, scale: 0.5 }}
           className={
-            'group relative block h-16 w-16 rounded-full focus-visible:outline-none focus-visible:ring-2 ' +
-            'focus-visible:ring-accent-web focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 sm:h-20 sm:w-20'
+            'group relative block h-20 w-20 rounded-full focus-visible:outline-none focus-visible:ring-2 ' +
+            'focus-visible:ring-accent-web focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 sm:h-24 sm:w-24'
           }
         >
-          {/* Hover glow — the bubble reads as a live object, not an icon. */}
+          {/* Ambient + hover glow — makes NARA immediately noticeable in the corner. */}
           <span
-            className="pointer-events-none absolute -inset-1.5 rounded-full bg-gradient-to-br from-[hsl(var(--accent-web))]/40 to-[hsl(var(--accent-ai))]/40 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+            className="pointer-events-none absolute -inset-1.5 rounded-full bg-gradient-to-br from-[hsl(var(--accent-web))]/40 to-[hsl(var(--accent-ai))]/40 opacity-60 blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
             aria-hidden="true"
           />
           {/* The face breathes; the button around it stays still so the

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T06:03:58.999Z",
+  "generatedAt": "2026-12-03T04:34:48.155Z",
   "buildTime": "< 10s",
   "bundles": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "name": "index.css",
-      "size": 94593,
+      "size": 94595,
       "sizeLabel": "92.4 KB",
       "type": "css"
     },
@@ -94,7 +94,7 @@
     },
     {
       "name": "NaraWidget.js",
-      "size": 23848,
+      "size": 23846,
       "sizeLabel": "23.3 KB",
       "type": "js"
     },
@@ -112,9 +112,9 @@
     }
   ],
   "summary": {
-    "totalJsSize": 900715,
+    "totalJsSize": 900713,
     "totalJsSizeLabel": "879.6 KB",
-    "totalCssSize": 94593,
+    "totalCssSize": 94595,
     "totalCssSizeLabel": "92.4 KB",
     "totalPageSize": 1004657,
     "totalPageSizeLabel": "981.1 KB",

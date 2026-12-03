@@ -185,7 +185,7 @@ export default function NaraChatPanel({ open, onClose, onStateChange, seed = nul
             'fixed z-[60] flex flex-col overflow-hidden ' +
             'border border-white/10 bg-zinc-950/95 backdrop-blur-md shadow-2xl ' +
             'inset-x-0 bottom-0 h-[82dvh] rounded-t-2xl ' +
-            'sm:inset-x-auto sm:bottom-24 sm:right-6 sm:h-[560px] sm:max-h-[70vh] sm:w-[380px] sm:rounded-2xl'
+            'sm:inset-x-auto sm:bottom-32 sm:right-6 sm:h-[560px] sm:max-h-[70vh] sm:w-[380px] sm:rounded-2xl'
           }
         >
           {/* Header — NARA avatar clearly visible next to the name */}
