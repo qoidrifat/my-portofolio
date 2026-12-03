@@ -453,7 +453,9 @@ export function selectContext(question) {
       .slice(0, limit)
       .map((x) => x[key]);
 
-  let matchedProjects = top(scoredProjects, 'p', 3);
+  let matchedProjects = portfolioSlugs.length
+    ? PROJECTS.filter((p) => portfolioSlugs.includes(p.slug) && !p.isPlaceholder).slice(0, 2)
+    : top(scoredProjects, 'p', 3);
 
   // Placeholder entries ("coming soon") must never be the only project facts
   // shown.
@@ -656,22 +658,34 @@ function renderGroupedSkills() {
  * @param {number} [opts.maxChars] hard ceiling, default 3800 (~950 tokens)
  * @returns {string}
  */
+/** @param {string | null} s @param {number} max */
+function clip(s, max) {
+  if (!s) return '';
+  return s.length > max ? `${s.slice(0, max - 1)}…` : s;
+}
+
 export function renderContextForPrompt(opts = {}) {
   const { question = '', maxChars = 3800 } = opts;
   const sel = selectContext(question);
   const intent = sel.intent ?? detectIntent(question);
 
+  const activeSections =
+    Number(intent.skills) +
+    Number(intent.experience) +
+    Number(intent.projects) +
+    Number(intent.education) +
+    Number(intent.certifications) +
+    Number(intent.hiring) +
+    Number(intent.fun);
+  const compactMode = activeSections >= 2;
+
   const lines = [];
   lines.push('## PROFILE');
-  lines.push(`${PROFILE.name} — ${PROFILE.role}`);
-  lines.push(`Tagline: ${PROFILE.tagline}`);
-  lines.push(`Location: ${PROFILE.location}`);
-  lines.push(`Status: ${PROFILE.status}`);
+  lines.push(`${PROFILE.name} — ${PROFILE.role} (${PROFILE.location})`);
+  lines.push(`Status: ${PROFILE.status} | Tagline: ${PROFILE.tagline}`);
 
   if (intent.contact || intent.profile || intent.hiring) {
-    lines.push(`Email: ${PUBLIC_CONTACT.email}`);
-    lines.push(`Phone/WhatsApp: ${PUBLIC_CONTACT.phone} (${HIRING_FAQ.nextSteps.whatsapp})`);
-    lines.push(`CV: ${HIRING_FAQ.nextSteps.cv}`);
+    lines.push(`Email: ${PUBLIC_CONTACT.email} | Phone: ${PUBLIC_CONTACT.phone} | CV: ${HIRING_FAQ.nextSteps.cv}`);
   }
 
   if (intent.profile && !intent.skills) {
@@ -695,8 +709,8 @@ export function renderContextForPrompt(opts = {}) {
     );
     for (const e of [...EXPERIENCE].reverse()) {
       const org = e.organization ? ` — ${e.organization}` : '';
-      const tech = e.technologies.length ? ` [${e.technologies.slice(0, 5).join(', ')}]` : '';
-      const desc = e.description ? `: ${e.description}` : '';
+      const tech = e.technologies.length ? ` [${e.technologies.slice(0, 4).join(', ')}]` : '';
+      const desc = e.description ? `: ${clip(e.description, compactMode ? 105 : 155)}` : '';
       lines.push(`- ${e.year}: ${e.title}${org}${desc}${tech}`);
     }
   }
@@ -707,18 +721,20 @@ export function renderContextForPrompt(opts = {}) {
     lines.push('## RELEVANT PROJECTS');
 
     if (sel.deepDive) {
-      const deepPool = sel.projects.filter((p) => !p.isPlaceholder).slice(0, 2);
+      const deepPool = sel.projects.filter((p) => !p.isPlaceholder).slice(0, compactMode ? 1 : 2);
       for (const p of deepPool) {
         lines.push(`### ${p.title}${p.year ? ` (${p.year})` : ''}`);
         lines.push(`Category: ${p.category}${p.role ? ` | Role: ${p.role}` : ''}`);
-        if (p.description) lines.push(`Summary: ${p.description}`);
-        if (p.technologies.length) lines.push(`Stack: ${p.technologies.join(', ')}`);
+        if (p.description) lines.push(`Summary: ${clip(p.description, compactMode ? 160 : 240)}`);
+        if (p.technologies.length) lines.push(`Stack: ${p.technologies.slice(0, compactMode ? 8 : 14).join(', ')}`);
         if (p.metrics.length) lines.push(`Metrics: ${p.metrics.join(' | ')}`);
-        if (p.architectureSummary) lines.push(`Architecture: ${p.architectureSummary}`);
-        if (p.impact.length) lines.push(`Impact: ${p.impact.slice(0, 3).join(' | ')}`);
-        if (p.features.length && !p.architectureSummary) lines.push(`Features: ${p.features.slice(0, 4).join(' | ')}`);
-        if (p.challenges) lines.push(`Challenges: ${p.challenges}`);
-        if (p.lessons.length) lines.push(`Lessons: ${p.lessons.join(' | ')}`);
+        if (p.architectureSummary) lines.push(`Architecture: ${clip(p.architectureSummary, compactMode ? 220 : 340)}`);
+        if (p.impact.length) lines.push(`Impact: ${p.impact.slice(0, compactMode ? 2 : 3).join(' | ')}`);
+        if (!compactMode && p.features.length && !p.architectureSummary) {
+          lines.push(`Features: ${p.features.slice(0, 4).join(' | ')}`);
+        }
+        if (!compactMode && p.challenges) lines.push(`Challenges: ${clip(p.challenges, 260)}`);
+        if (!compactMode && p.lessons.length) lines.push(`Lessons: ${p.lessons.join(' | ')}`);
         if (p.demoUrl) lines.push(`Demo: ${p.demoUrl}`);
         if (p.githubUrl) lines.push(`Source: ${p.githubUrl}`);
         lines.push(`Case Study: ${p.caseStudyUrl}`);
@@ -730,17 +746,14 @@ export function renderContextForPrompt(opts = {}) {
         lines.push(`Source: ${ap.githubUrl}`);
       }
     } else {
-      // Tier 1: compact 1-2 line overview of ALL 7 portfolio projects + CV project AUREX
+      // Tier 1: compact 1-line overview of ALL 7 portfolio projects + CV project AUREX
       for (const p of realProjects) {
-        const shortDesc = p.description && p.description.length > 135 ? `${p.description.slice(0, 132)}…` : (p.description ?? '');
-        const links = [
-          p.demoUrl ? `Demo: ${p.demoUrl}` : null,
-          `Case Study: ${p.caseStudyUrl}`,
-        ].filter(Boolean).join(' | ');
-        lines.push(`- ${p.title} (${p.year ?? 'n/a'} | ${p.technologies.slice(0, 5).join(', ')}): ${shortDesc} ${links}`);
+        const shortDesc = clip(p.description, compactMode ? 80 : 105);
+        const link = p.demoUrl ? `Demo: ${p.demoUrl}` : `Case Study: ${p.caseStudyUrl}`;
+        lines.push(`- ${p.title} (${p.year ?? 'n/a'} | ${p.technologies.slice(0, 4).join(', ')}): ${shortDesc} ${link}`);
       }
       for (const ap of CV_ADDITIONAL_PROJECTS) {
-        lines.push(`- ${ap.title} (${ap.stack.join(', ')}): ${ap.summary}`);
+        lines.push(`- ${ap.title} (${ap.stack.join(', ')}): ${clip(ap.summary, 110)}`);
       }
     }
   }
@@ -750,12 +763,10 @@ export function renderContextForPrompt(opts = {}) {
     const hs = EDUCATION.highSchool;
     lines.push('');
     lines.push('## EDUCATION');
-    lines.push(`- ${u.degree}, ${u.institution} (${u.location}, ${u.period})`);
-    lines.push(`- Status: ${u.status} | GPA: ${u.gpa}`);
+    lines.push(`- ${u.degree}, ${u.institution} (${u.period}) | GPA: ${u.gpa} | Status: ${u.status}`);
     lines.push(`- Thesis: ${u.thesis}`);
-    lines.push(`- Highlights: ${u.highlights}`);
-    lines.push(`- High School: ${hs.institution} (${hs.major}, ${hs.location}, ${hs.period})`);
-    lines.push(`- Leadership: ${EDUCATION.leadership.join(' ')}`);
+    if (!compactMode) lines.push(`- Highlights: ${u.highlights}`);
+    lines.push(`- High School: ${hs.institution} (${hs.major}, ${hs.period}) | Leadership: Vice Chair Remush SMAN 1 Sumenep`);
   }
 
   if (intent.certifications) {
@@ -770,12 +781,10 @@ export function renderContextForPrompt(opts = {}) {
   if (intent.hiring) {
     lines.push('');
     lines.push('## HIRING');
-    lines.push(`- Target Roles: ${HIRING_FAQ.targetRoles.join(', ')}`);
-    lines.push(`- Availability: ${HIRING_FAQ.employmentTypes}`);
-    lines.push(`- Work Modes & Relocation: ${HIRING_FAQ.workModes}`);
-    lines.push(`- Current Base: ${HIRING_FAQ.currentBase}`);
-    lines.push(`- Core Strengths: ${HIRING_FAQ.strengths}`);
-    lines.push(`- Direct Links: CV ${HIRING_FAQ.nextSteps.cv} | GitHub ${HIRING_FAQ.nextSteps.github} | LinkedIn ${HIRING_FAQ.nextSteps.linkedin}`);
+    lines.push(`- Roles: ${HIRING_FAQ.targetRoles.join(', ')} (${HIRING_FAQ.employmentTypes})`);
+    lines.push(`- Work Modes & Relocation: ${HIRING_FAQ.workModes}. Base: Sumenep, East Java (WIB) — open to relocating outside Sumenep.`);
+    if (!compactMode) lines.push(`- Strengths: ${HIRING_FAQ.strengths}`);
+    lines.push(`- Links: CV ${HIRING_FAQ.nextSteps.cv} | WhatsApp ${HIRING_FAQ.nextSteps.whatsapp} | GitHub ${HIRING_FAQ.nextSteps.github}`);
   }
 
   // STRICT ISOLATION: FUN FACTS are ONLY emitted when the visitor explicitly

@@ -69,6 +69,7 @@ describe('enforceInputBudget', () => {
       'Ceritakan tentang project PayrollPro',
       'Bagaimana arsitektur dan keamanan SumenepBukuKerja?',
       'Qoid lulusan kampus mana dan IPK berapa?',
+      'Qoid lulusan kampus mana, IPK berapa, siap relokasi luar Sumenep gak, dan apa link demo SumenepBukuKerja?',
       'Sertifikat Cisco dan skor TEAP bahasa Inggris Qoid?',
       'Apakah Qoid siap remote, hybrid, atau relokasi luar Sumenep?',
       'Qoid punya pacar apa tidak? Pilih Davina Karamoy atau Cupi Cupita?',
@@ -76,6 +77,7 @@ describe('enforceInputBudget', () => {
     for (const q of questions) {
       const r = enforceInputBudget({ system: systemPrompt('id'), context: renderContextForPrompt({ question: q }), question: q, history: [], maxTokens: 1200 });
       expect(r.fits, `${q} → ${r.tokens} tok`).toBe(true);
+      expect(r.actions, `${q} trimmed unexpectedly`).toEqual([]);
       expect(r.tokens).toBeLessThanOrEqual(1200);
     }
   });

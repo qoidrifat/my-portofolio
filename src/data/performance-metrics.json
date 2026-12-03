@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T07:56:52.106Z",
+  "generatedAt": "2026-12-03T08:04:48.885Z",
   "buildTime": "< 10s",
   "bundles": [
     {
@@ -120,7 +120,7 @@
     "totalPageSizeLabel": "981.4 KB",
     "totalBundles": 18,
     "totalSourceFiles": 73,
-    "totalLinesOfCode": 16399,
+    "totalLinesOfCode": 16408,
     "jsxComponents": 51
   },
   "scoresEstimated": {
