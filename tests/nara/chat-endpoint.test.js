@@ -283,18 +283,20 @@ describe('request protection is unchanged', () => {
     expect(out.trim()).toBe('ESM_OK');
   }, 15000);
 
-  it('strips generic AI-slop filler openers from provider replies', async () => {
-    state.providerReply = 'Great question! Certainly — Qoid built PayrollPro and SumenepBukuKerja.';
+  it('strips generic AI-slop filler openers and em-dashes from provider replies', async () => {
+    state.providerReply = 'Great question! Certainly — Qoid built PayrollPro (Nov–Dec 2024) — full stack.';
     const r = await call({ sessionId: 's-slop-en', message: question });
     expect(r.statusCode).toBe(200);
-    expect(r.payload.message).toBe('Qoid built PayrollPro and SumenepBukuKerja.');
+    expect(r.payload.message).toBe('Qoid built PayrollPro (Nov-Dec 2024), full stack.');
+    expect(r.payload.message).not.toMatch(/[—–]/);
 
-    state.providerReply = 'Tentu saja! Pertanyaan yang bagus! Qoid lulusan Teknik Informatika UTM dengan IPK 3.20.';
+    state.providerReply = 'Tentu saja! Pertanyaan yang bagus! Qoid lulusan Teknik Informatika UTM (2021–2026) — IPK 3.20.';
     const rId = await call(
       { sessionId: 's-slop-id', message: 'Qoid lulusan kampus mana?' },
       { 'x-nara-lang': 'id' }
     );
     expect(rId.statusCode).toBe(200);
-    expect(rId.payload.message).toBe('Qoid lulusan Teknik Informatika UTM dengan IPK 3.20.');
+    expect(rId.payload.message).toBe('Qoid lulusan Teknik Informatika UTM (2021-2026), IPK 3.20.');
+    expect(rId.payload.message).not.toMatch(/[—–]/);
   });
 });

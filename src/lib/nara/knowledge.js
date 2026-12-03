@@ -681,7 +681,7 @@ export function renderContextForPrompt(opts = {}) {
 
   const lines = [];
   lines.push('## PROFILE');
-  lines.push(`${PROFILE.name} — ${PROFILE.role} (${PROFILE.location})`);
+  lines.push(`${PROFILE.name} | ${PROFILE.role} (${PROFILE.location})`);
   lines.push(`Status: ${PROFILE.status} | Tagline: ${PROFILE.tagline}`);
 
   if (intent.contact || intent.profile || intent.hiring) {
@@ -708,7 +708,7 @@ export function renderContextForPrompt(opts = {}) {
       `- Verified Internship (${INTERNSHIP_VERIFIED.period}): ${INTERNSHIP_VERIFIED.role} at ${INTERNSHIP_VERIFIED.company} (${INTERNSHIP_VERIFIED.location}). ${INTERNSHIP_VERIFIED.highlights}`
     );
     for (const e of [...EXPERIENCE].reverse()) {
-      const org = e.organization ? ` — ${e.organization}` : '';
+      const org = e.organization ? ` (${e.organization})` : '';
       const tech = e.technologies.length ? ` [${e.technologies.slice(0, 4).join(', ')}]` : '';
       const desc = e.description ? `: ${clip(e.description, compactMode ? 105 : 155)}` : '';
       lines.push(`- ${e.year}: ${e.title}${org}${desc}${tech}`);
@@ -782,7 +782,7 @@ export function renderContextForPrompt(opts = {}) {
     lines.push('');
     lines.push('## HIRING');
     lines.push(`- Roles: ${HIRING_FAQ.targetRoles.join(', ')} (${HIRING_FAQ.employmentTypes})`);
-    lines.push(`- Work Modes & Relocation: ${HIRING_FAQ.workModes}. Base: Sumenep, East Java (WIB) — open to relocating outside Sumenep.`);
+    lines.push(`- Work Modes & Relocation: ${HIRING_FAQ.workModes}. Base: Sumenep, East Java (WIB), open to relocating outside Sumenep.`);
     if (!compactMode) lines.push(`- Strengths: ${HIRING_FAQ.strengths}`);
     lines.push(`- Links: CV ${HIRING_FAQ.nextSteps.cv} | WhatsApp ${HIRING_FAQ.nextSteps.whatsapp} | GitHub ${HIRING_FAQ.nextSteps.github}`);
   }

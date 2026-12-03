@@ -156,6 +156,6 @@ export function checkTopic(question, limits = {}) {
 
 /** Fixed replies kept server-side so the client cannot drift from policy. */
 export const OUT_OF_SCOPE_REPLY = {
-  en: "That's outside my lane — I only cover Qoid's portfolio: his projects, tech stack, experience, education, and how to reach him. Ask me about any of those!",
-  id: 'Eits, itu udah di luar scope aku nih! Aku khusus bantu spill soal portfolio Qoid — mulai dari project, tech stack, pengalaman, pendidikan, sampai info kontak. Mau kepoin yang mana dulu?',
+  en: "That's outside my lane. I only cover Qoid's portfolio, like his projects, tech stack, experience, education, and how to reach him.",
+  id: 'Waduh, itu udah di luar area aku nih. Aku cuma bantu bahas soal portfolio Qoid, kayak project, tech stack, pengalaman, kuliah, atau info kontak. Mau tanya yang mana?',
 };

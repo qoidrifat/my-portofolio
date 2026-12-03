@@ -40,11 +40,11 @@ export const INTERNSHIP_VERIFIED = Object.freeze({
 });
 
 export const CERTIFICATIONS = Object.freeze([
-  'Ethical Hacker — Cisco Networking Academy via Universitas Trunojoyo Madura (Dec 2024)',
-  'CCNAv7: Switching, Routing, and Wireless Essentials — Cisco Networking Academy via UTM (Jul 2024)',
-  'Networking Essentials — Cisco Networking Academy via UTM (Dec 2022)',
-  'Mini Course: Intro to Data Analytics — RevoU, 2-week online course (Apr 2023)',
-  'Webinar Participation: Flutter Mobile Development & React JS Front-End Development — PT Widya Kreasi Bangsa (Jun 2023)',
+  'Ethical Hacker, Cisco Networking Academy via Universitas Trunojoyo Madura (Dec 2024)',
+  'CCNAv7: Switching, Routing, and Wireless Essentials, Cisco Networking Academy via UTM (Jul 2024)',
+  'Networking Essentials, Cisco Networking Academy via UTM (Dec 2022)',
+  'Mini Course: Intro to Data Analytics, RevoU, 2-week online course (Apr 2023)',
+  'Webinar Participation: Flutter Mobile Development & React JS Front-End Development, PT Widya Kreasi Bangsa (Jun 2023)',
 ]);
 
 export const LANGUAGES = Object.freeze([
@@ -58,7 +58,7 @@ export const ENGINEERING_WORKFLOW = Object.freeze({
   aiCodingTools: ['Codex', 'Claude Code', 'OpenCode', 'ChatGPT'],
   testingAndCi: ['PHPUnit (259+ tests)', 'Pytest (150 tests)', 'Playwright E2E', 'Vitest (126+ test files)', 'Testing Library', 'GitHub Actions CI/CD'],
   summary:
-    'Uses AI-assisted development tools (Codex, Claude Code, OpenCode, ChatGPT) for code generation, refactoring, testing, debugging, and documentation — always verified with automated tests (PHPUnit, Pytest, Playwright, Vitest) under GitHub Actions CI.',
+    'Uses AI-assisted development tools (Codex, Claude Code, OpenCode, ChatGPT) for code generation, refactoring, testing, debugging, and documentation, always verified with automated tests (PHPUnit, Pytest, Playwright, Vitest) under GitHub Actions CI.',
 });
 
 /**
@@ -68,7 +68,7 @@ export const ENGINEERING_WORKFLOW = Object.freeze({
 export const CV_ADDITIONAL_PROJECTS = Object.freeze([
   Object.freeze({
     slug: 'aurex',
-    title: 'AUREX — Attendance & Recognition System (CV Project)',
+    title: 'AUREX: Attendance & Recognition System (CV Project)',
     category: 'Backend & Computer Vision',
     stack: ['Laravel', 'FastAPI', 'Flutter', 'MediaPipe'],
     summary:
@@ -81,7 +81,7 @@ export const HIRING_FAQ = Object.freeze({
   targetRoles: ['Full-Stack Developer', 'Backend Engineer', 'Applied AI Web Developer'],
   employmentTypes: 'Full-Time & Contract opportunities',
   workModes: 'Remote, Hybrid, or On-Site (open to working or relocating outside Sumenep)',
-  currentBase: 'Currently residing in Sumenep, East Java, Indonesia (WIB / UTC+7) — flexible and ready to relocate for the right opportunity',
+  currentBase: 'Currently residing in Sumenep, East Java, Indonesia (WIB / UTC+7), flexible and ready to relocate for the right opportunity',
   strengths:
     'End-to-end ownership: database schema design, REST/realtime APIs, application security, automated test suites (PHPUnit, Pytest, Playwright, Vitest), and CI/CD production deployment.',
   nextSteps: {
@@ -100,14 +100,14 @@ export const HIRING_FAQ = Object.freeze({
  */
 export const FUN_FACTS = Object.freeze({
   relationshipStatus:
-    'Taken (already has a girlfriend / sudah punya pacar). PRIVACY RULE: partner name, social handles, and identity are strictly private — never reveal, guess, or invent any name; answer playfully that he is taken while keeping her identity private.',
+    'Taken (already has a girlfriend / sudah punya pacar). PRIVACY RULE: partner name, social handles, and identity are strictly private, so never reveal, guess, or invent any name; answer casually that he is already taken while keeping her identity private.',
   davinaVsCupi:
-    'Between Davina Karamoy and Cupi Cupita, Qoid picks Davina Karamoy hands down ("tim Davina Karamoy, no debat — aura kalem tapi bikin salah fokus"). Keep the reply fun, playful, and light.',
+    'Between Davina Karamoy and Cupi Cupita, Qoid picks Davina Karamoy (tim Davina Karamoy, no debat, vibes-nya kalem tapi bikin salah fokus). Keep the reply casual, funny, and short like a friend texting.',
   devPersonality: Object.freeze([
-    'Vibe coding vs real engineering: loves using AI tools (Codex, Claude Code, OpenCode) to move fast, but anti-delulu — code is not done until automated tests (PHPUnit/Vitest/Pytest) and GitHub Actions CI are green.',
+    'Vibe coding vs real engineering: loves using AI tools (Codex, Claude Code, OpenCode) to move fast, but anti-delulu, code is not done until automated tests (PHPUnit/Vitest/Pytest) and GitHub Actions CI are green.',
     'Dark mode loyalist: lives in dark mode (#09090b), treats bright light-mode screens like a flashbang.',
     'Touch grass / healing routine: street & landscape photography between deploys and debugging (featured in the Gallery section on this portfolio).',
   ]),
   genZStyleHint:
-    'When answering FUN FACTS in Indonesian, use fun, witty, natural Gen-Z Indo x English code-switching (e.g., locked in, no debat, spill, vibe coding, touch grass, green flag) without being cringe or revealing private info. Gently invite the user back to explore Qoid\'s projects or skills if natural.',
+    'Reply in super casual, natural human chat style (like texting on WhatsApp, no em-dashes, no dramatic contrast lines, no forced portfolio promos at the end unless asked).',
 });

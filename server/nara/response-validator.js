@@ -23,7 +23,7 @@ const INTERNAL_LEAKS = [
  * occasionally slips into assistant-speak. Never touches the factual body.
  */
 const SLOP_OPENER_RE =
-  /^(?:(?:great|good|excellent|awesome|fantastic|wonderful)\s+question[!.,:\s—-]+|(?:certainly|absolutely|of\s+course|sure\s+thing|sure|happy\s+to\s+help|glad\s+you\s+asked)[!.,:\s—-]+|(?:pertanyaan\s+(?:yang\s+)?(?:sangat\s+)?(?:bagus|menarik|keren)|tentu\s+saja|tentu,\s*dengan\s+senang\s+hati|dengan\s+senang\s+hati|sebagai\s+asisten\s+ai[^.!?\n]*[.!?]?)[!.,:\s—-]+)+/i;
+  /^(?:(?:great|good|excellent|awesome|fantastic|wonderful)\s+question[!.,:\s—–-]+|(?:certainly|absolutely|of\s+course|sure\s+thing|sure|happy\s+to\s+help|glad\s+you\s+asked)[!.,:\s—–-]+|(?:pertanyaan\s+(?:yang\s+)?(?:sangat\s+)?(?:bagus|menarik|keren)|tentu\s+saja|tentu,\s*dengan\s+senang\s+hati|dengan\s+senang\s+hati|sebagai\s+asisten\s+ai[^.!?\n]*[.!?]?)[!.,:\s—–-]+)+/i;
 
 /** @param {string} text */
 function stripSlopOpener(text) {
@@ -31,6 +31,28 @@ function stripSlopOpener(text) {
   if (!stripped || stripped.length < 10 || stripped === text) return text;
   // Re-capitalize first letter if stripping a comma-joined prefix left it lowercase.
   return stripped[0].toUpperCase() + stripped.slice(1);
+}
+
+/**
+ * Remove em-dashes and en-dashes so NARA never outputs the classic AI em-dash
+ * punctuation pattern. Numeric/month ranges become plain hyphens; inline clause
+ * breaks become natural commas.
+ *
+ * @param {string} text
+ */
+function stripEmDashes(text) {
+  if (!/[—–]/.test(text)) return text;
+  return text
+    .replace(/(\d)\s*[—–]\s*(\d)/g, '$1-$2')
+    .replace(
+      /\b(Jan|Feb|Mar|Apr|May|Mei|Jun|Jul|Aug|Agu|Sep|Oct|Okt|Nov|Dec|Des)\s*[—–]\s*(Jan|Feb|Mar|Apr|May|Mei|Jun|Jul|Aug|Agu|Sep|Oct|Okt|Nov|Dec|Des)\b/gi,
+      '$1-$2'
+    )
+    .replace(/([!?.,:;])\s*[—–]\s*/g, '$1 ')
+    .replace(/^\s*[—–]\s*/gm, '- ')
+    .replace(/\s*[—–]\s*/g, ', ')
+    .replace(/,\s*,+/g, ',')
+    .trim();
 }
 
 /**
@@ -55,7 +77,7 @@ export function validateResponse(raw, ctx) {
     return { status: 'refused', message: refusal(ctx.language) };
   }
 
-  // 3. Strip markdown headings/code fences & AI-slop openers — plain text only (SR-006).
+  // 3. Strip markdown headings/code fences, AI-slop openers & em-dashes (SR-006).
   const before = text;
   text = text
     .replace(/^#{1,6}\s+/gm, '')
@@ -63,6 +85,7 @@ export function validateResponse(raw, ctx) {
     .replace(/\*\*(.*?)\*\*/g, '$1')
     .trim();
   text = stripSlopOpener(text);
+  text = stripEmDashes(text);
   const sanitized = before !== text;
 
   // 4. Low-confidence lexical gate + no relevant facts provided → the model has
