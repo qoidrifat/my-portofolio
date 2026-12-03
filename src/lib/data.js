@@ -268,15 +268,15 @@ export const journey = [
   },
   {
     year: 'Late 2024',
-    title: 'Web Developer Intern',
+    title: 'Backend Developer Intern',
     organization: 'PT Maqna Tech Lab',
     description:
-      'Contributed to web development and backend engineering, building REST APIs and interactive interfaces with Laravel, React, and MySQL.',
+      'Completed a 1-month Backend Developer internship (4 Nov – 2 Dec 2024) building RESTful APIs and the core of PayrollPro with Laravel and MySQL (graded B+, defense score 85.5).',
     details:
-      'Completed an internship focusing on production web applications. Developed backend services, optimized database queries with MySQL, built REST APIs tested with Postman, and collaborated on responsive frontend modules using React and Tailwind CSS.',
+      'Completed a one-month internship (Kerja Praktek, 4 November – 2 December 2024) at PT Maqna Tech Lab in Bangkalan. Developed RESTful APIs with the company IT team and engineered the core of PayrollPro, a web-based employee payroll system. Graded B+ on the university transcript, with company field assessment scores of 89 (task completion), 85 (attitude), and 79 (discipline), and an internship defense score of 85.5.',
     icon: 'Briefcase',
     category: 'career',
-    technologies: ['Laravel', 'PHP', 'React', 'MySQL', 'REST APIs', 'Postman'],
+    technologies: ['Laravel', 'PHP', 'MySQL', 'REST APIs', 'PHPUnit', 'Postman'],
   },
   {
     year: '2025',
@@ -303,12 +303,12 @@ export const journey = [
     year: '2026',
     title: 'Open for Opportunities',
     description:
-      'Actively seeking roles where I can combine web development expertise with AI integration to build intelligent digital products.',
+      'Actively seeking Full-Time or Contract roles in Full-Stack Web Development, Backend Engineering, and Applied AI — open to Remote, Hybrid, or On-Site relocation outside Sumenep.',
     details:
-      'I am currently open to full-time, contract, or freelance opportunities. My ideal role bridges full-stack web development with AI/ML integration — building intelligent, user-facing applications that make a real impact. Based in Sumenep, East Java, Indonesia, available for remote or hybrid positions.',
+      'Currently open to full-time and contract opportunities bridging full-stack web development, backend architecture, and applied AI integration. Residing in Sumenep, East Java, Indonesia (WIB), and open to remote, hybrid, or on-site roles including relocation outside Sumenep.',
     icon: 'Target',
     category: 'milestone',
-    technologies: ['React', 'Laravel', 'Python', 'TensorFlow', 'TypeScript', 'Tailwind CSS'],
+    technologies: ['React', 'Next.js', 'TypeScript', 'Laravel', 'Node.js', 'Python'],
   },
 ];
 

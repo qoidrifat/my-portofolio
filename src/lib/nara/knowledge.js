@@ -1,17 +1,51 @@
 // @ts-check
 // NARA knowledge base — the ONLY facts the assistant is allowed to state.
 //
-// Derived mechanically from src/lib/data.js and src/lib/projects-data.js.
-// Nothing here is invented: every field is copied from published portfolio
-// content. When the portfolio data changes, this file must change with it —
-// tests/nara/knowledge.test.js fails if the two drift apart.
+// Derived mechanically from src/lib/data.js, src/lib/projects-data.js, and
+// verified CV / owner-approved facts in src/lib/nara/cv-facts.js.
+// Nothing here is fabricated: every field traces to published portfolio data,
+// public/Qoid-Rifat-CV.pdf, or explicit owner preferences.
 //
-// Deliberately excluded: phone number, email body internals beyond the public
-// address, CV file contents (never parsed at runtime), and any metric that the
-// portfolio does not itself publish.
+// All relative imports MUST keep explicit `.js` extensions for Node.js 24
+// native ESM compatibility on Vercel Serverless Functions.
 
 import { profile, techCategories, journey, contactChannels } from '../data.js';
 import { projects } from '../projects-data.js';
+import {
+  EDUCATION,
+  INTERNSHIP_VERIFIED,
+  CERTIFICATIONS,
+  LANGUAGES,
+  ENGINEERING_WORKFLOW,
+  CV_ADDITIONAL_PROJECTS,
+  HIRING_FAQ,
+  FUN_FACTS,
+} from './cv-facts.js';
+
+const SITE_ORIGIN = 'https://qoidlab.my.id';
+
+/** @param {any} p */
+function summarizeProject(p) {
+  if (typeof p.description === 'string' && p.description.trim()) {
+    return p.description.trim();
+  }
+  if (typeof p.longDescription === 'string' && p.longDescription.trim()) {
+    const firstPara = p.longDescription
+      .trim()
+      .split(/\n\s*\n/)[0]
+      .replace(/\s+/g, ' ')
+      .trim();
+    return firstPara.length > 260 ? `${firstPara.slice(0, 257)}…` : firstPara;
+  }
+  return null;
+}
+
+/** @param {unknown} challenges */
+function summarizeChallenges(challenges) {
+  if (typeof challenges !== 'string' || !challenges.trim()) return null;
+  const clean = challenges.replace(/\s+/g, ' ').trim();
+  return clean.length > 320 ? `${clean.slice(0, 317)}…` : clean;
+}
 
 /** Public contact channels only — no private data. */
 const PUBLIC_CONTACT = Object.freeze({
@@ -46,11 +80,12 @@ const EXPERIENCE = Object.freeze(
     organization: j.organization ?? null,
     category: j.category ?? null,
     description: j.description ?? null,
+    details: j.details ?? null,
     technologies: j.technologies ?? [],
   }))
 );
 
-/** Project facts, trimmed to what is safe to quote. */
+/** Project facts, trimmed to what is safe to quote, including deep-dive fields. */
 const PROJECTS = Object.freeze(
   projects.map((p) => ({
     id: p.id,
@@ -59,11 +94,28 @@ const PROJECTS = Object.freeze(
     category: p.category,
     year: p.year ?? null,
     role: p.role ?? null,
-    description: p.description ?? null,
+    description: summarizeProject(p),
     impact: Array.isArray(p.impact) ? p.impact : [],
     technologies: p.technologies ?? [],
     githubUrl: p.githubUrl && p.githubUrl !== '#' ? p.githubUrl : null,
     demoUrl: p.demoUrl && p.demoUrl !== '#' ? p.demoUrl : null,
+    caseStudyUrl: `${SITE_ORIGIN}/projects/${p.slug}`,
+    architectureSummary: p.architecture?.summary ?? null,
+    metrics: Array.isArray(p.metrics)
+      ? p.metrics
+          .slice(0, 4)
+          .map((m) => (m && typeof m === 'object' ? `${m.value} ${m.label}`.trim() : String(m)))
+      : [],
+    features: Array.isArray(p.features)
+      ? p.features.slice(0, 6).map((f) => String(f).replace(/api[-_]key/gi, 'API key'))
+      : [],
+    challenges: summarizeChallenges(p.challenges),
+    lessons: Array.isArray(p.lessons)
+      ? p.lessons
+          .map((l) => (typeof l === 'string' ? l : l?.title))
+          .filter(Boolean)
+          .slice(0, 4)
+      : [],
     isPlaceholder: Boolean(p.isPlaceholder),
   }))
 );
@@ -82,11 +134,95 @@ export const KNOWLEDGE = Object.freeze({
   skills: SKILLS,
   experience: EXPERIENCE,
   projects: PROJECTS,
+  education: EDUCATION,
+  internship: INTERNSHIP_VERIFIED,
+  certifications: CERTIFICATIONS,
+  languages: LANGUAGES,
+  workflow: ENGINEERING_WORKFLOW,
+  additionalProjects: CV_ADDITIONAL_PROJECTS,
+  hiring: HIRING_FAQ,
+});
+
+/** Stopwords excluded from lexical project/skill scoring so filler words never distort matches. */
+const STOPWORDS = new Set([
+  'about', 'tell', 'what', 'which', 'where', 'when', 'does', 'have', 'has',
+  'his', 'her', 'the', 'and', 'for', 'with', 'from', 'that', 'this', 'can',
+  'you', 'your', 'are', 'was', 'were', 'qoid', 'rifat', 'nara', 'yang', 'apa',
+  'saja', 'bisa', 'punya', 'ada', 'dari', 'untuk', 'dengan', 'tentang',
+  'bagaimana', 'gimana', 'berapa', 'siapa', 'mana', 'dia', 'nya', 'ini', 'itu',
+  'adalah', 'pernah', 'dibuat', 'buat', 'pakai', 'menggunakan', 'tolong',
+  'jelaskan', 'ceritakan', 'kasih', 'tahu', 'dong', 'nih', 'sih', 'gak', 'nggak',
+]);
+
+/** Natural-language aliases → canonical project slug (includes CV project AUREX). */
+const PROJECT_ALIASES = Object.freeze({
+  'facial-expression-recognition': [
+    'fer', 'fer-2013', 'fer2013', 'vgg16', 'se-block', 'ekspresi',
+    'ekspresi wajah', 'skripsi', 'thesis', 'huggingface', 'gradio',
+  ],
+  'agent-status': [
+    'agent status', 'agent_status', 'observability', 'mcp',
+    'model context protocol', 'coding agents',
+  ],
+  cashflow: [
+    'cashflow', 'cash flow', 'struk', 'receipt', 'gmail api',
+    'vertex ai', 'keuangan', 'expense',
+  ],
+  payrollpro: [
+    'payrollpro', 'payroll pro', 'payroll', 'gaji', 'penggajian',
+    'bpjs', 'pph', 'pph 21', 'absensi', 'payslip', 'maqna',
+  ],
+  'explore-bali': [
+    'explore bali', 'bali', 'wisata', 'tourism', 'peta wisata',
+  ],
+  'superfood-ofd-scraper': [
+    'superfood', 'ofd', 'scraper', 'scraping', 'gofood',
+    'grabfood', 'shopeefood', '4-tier', 'four-tier',
+  ],
+  'sumenep-buku-kerja': [
+    'sumenep buku kerja', 'sumenepbukukerja', 'buku kerja', 'umkm',
+    'convex', 'kasir', 'pembukuan', 'katalog', 'freebuff',
+  ],
+  aurex: [
+    'aurex', 'mediapipe', 'facelandmarker', 'face attendance', 'absensi wajah',
+  ],
+});
+
+/** Common abbreviations / tech aliases → canonical skill or workflow token. */
+const TECH_ALIASES = Object.freeze({
+  ts: 'TypeScript',
+  typescript: 'TypeScript',
+  js: 'JavaScript',
+  javascript: 'JavaScript',
+  nextjs: 'Next.js',
+  'next.js': 'Next.js',
+  reactjs: 'React',
+  'react.js': 'React',
+  vuejs: 'Vue.js',
+  'vue.js': 'Vue.js',
+  nodejs: 'Node.js',
+  'node.js': 'Node.js',
+  tailwind: 'Tailwind CSS',
+  tailwindcss: 'Tailwind CSS',
+  postgres: 'PostgreSQL',
+  postgresql: 'PostgreSQL',
+  supabase: 'PostgreSQL',
+  tf: 'TensorFlow',
+  tensorflow: 'TensorFlow',
+  opencv: 'OpenCV',
+  convex: 'Convex',
+  turso: 'Turso',
+  libsql: 'Turso',
+  phpunit: 'PHPUnit',
+  pytest: 'Pytest',
+  playwright: 'Playwright',
+  vitest: 'Vitest',
+  mediapipe: 'MediaPipe',
+  gemini: 'Gemini API',
 });
 
 /**
- * Render the knowledge base as compact, deterministic text for the model.
- * Facts are labelled so the model can quote without inventing.
+ * Render the full knowledge base as compact, deterministic text.
  *
  * @param {object} [opts]
  * @param {number} [opts.maxProjects] cap to keep the prompt inside the token budget
@@ -108,7 +244,7 @@ export function renderKnowledgeForPrompt(opts = {}) {
   lines.push(`Email: ${PUBLIC_CONTACT.email}`);
   lines.push(`Phone: ${PUBLIC_CONTACT.phone}`);
   lines.push(`Location: ${PUBLIC_CONTACT.location}`);
-  lines.push(`CV: ${PUBLIC_CONTACT.resumePath}`);
+  lines.push(`CV: ${SITE_ORIGIN}${PUBLIC_CONTACT.resumePath}`);
 
   lines.push('');
   lines.push('## SKILLS');
@@ -119,9 +255,10 @@ export function renderKnowledgeForPrompt(opts = {}) {
 
   lines.push('');
   lines.push('## EXPERIENCE');
-  for (const e of EXPERIENCE) {
+  for (const e of [...EXPERIENCE].reverse()) {
     const org = e.organization ? ` — ${e.organization}` : '';
-    lines.push(`- ${e.year}: ${e.title}${org}`);
+    const desc = e.description ? `: ${e.description}` : '';
+    lines.push(`- ${e.year}: ${e.title}${org}${desc}`);
   }
 
   lines.push('');
@@ -136,6 +273,7 @@ export function renderKnowledgeForPrompt(opts = {}) {
     if (p.impact.length) lines.push(`Impact: ${p.impact.join(' | ')}`);
     if (p.githubUrl) lines.push(`Source: ${p.githubUrl}`);
     if (p.demoUrl) lines.push(`Demo: ${p.demoUrl}`);
+    lines.push(`Case Study: ${p.caseStudyUrl}`);
     if (p.isPlaceholder) lines.push('Note: upcoming project, no details published yet.');
   }
 
@@ -156,6 +294,27 @@ export const VOCABULARY = Object.freeze(
     ...PROJECTS.map((p) => p.slug),
     ...PROJECTS.map((p) => p.category),
     ...PROJECTS.flatMap((p) => p.technologies),
+    // Verified CV facts, aliases, hiring & approved fun-fact keywords
+    EDUCATION.university.institution,
+    EDUCATION.university.degree,
+    EDUCATION.highSchool.institution,
+    'utm', 'trunojoyo', 'sumenep', 'bangkalan', 'ipk', 'gpa', 'yudisium', 'skripsi', 'remush',
+    INTERNSHIP_VERIFIED.company,
+    INTERNSHIP_VERIFIED.role,
+    'maqna', 'magang', 'internship',
+    ...CERTIFICATIONS,
+    ...LANGUAGES,
+    'cisco', 'ccna', 'revou', 'teap',
+    ...ENGINEERING_WORKFLOW.databasesExtra,
+    ...ENGINEERING_WORKFLOW.aiExtra,
+    ...ENGINEERING_WORKFLOW.aiCodingTools,
+    ...ENGINEERING_WORKFLOW.testingAndCi,
+    ...CV_ADDITIONAL_PROJECTS.flatMap((p) => [p.slug, p.title, ...p.stack]),
+    ...HIRING_FAQ.targetRoles,
+    'remote', 'hybrid', 'relokasi', 'relocate', 'onsite', 'fulltime', 'contract',
+    ...Object.values(PROJECT_ALIASES).flat(),
+    ...Object.keys(TECH_ALIASES),
+    'pacar', 'davina', 'karamoy', 'cupi', 'cupita', 'taken', 'jomblo',
   ]
     .filter(Boolean)
     .join(' ')
@@ -163,24 +322,80 @@ export const VOCABULARY = Object.freeze(
 );
 
 /**
+ * Check whether flat text contains a phrase on word boundaries.
+ * @param {string} flat space-padded normalized lowercase string
+ * @param {string} phrase
+ */
+function hasPhrase(flat, phrase) {
+  const clean = phrase.toLowerCase().replace(/[^a-z0-9\s+#.-]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!clean) return false;
+  return flat.includes(` ${clean} `);
+}
+
+/**
+ * Find project slugs explicitly referenced by title, slug, or alias.
+ * @param {string} flat
+ * @returns {{ portfolioSlugs: string[], additionalSlugs: string[] }}
+ */
+function findExplicitProjects(flat) {
+  /** @type {Set<string>} */
+  const portfolioSlugs = new Set();
+  /** @type {Set<string>} */
+  const additionalSlugs = new Set();
+
+  for (const p of PROJECTS) {
+    if (hasPhrase(flat, p.slug) || hasPhrase(flat, p.slug.replace(/-/g, ' ')) || hasPhrase(flat, p.title)) {
+      portfolioSlugs.add(p.slug);
+    }
+  }
+  for (const [slug, aliases] of Object.entries(PROJECT_ALIASES)) {
+    if (aliases.some((a) => hasPhrase(flat, a))) {
+      if (PROJECTS.some((p) => p.slug === slug)) {
+        portfolioSlugs.add(slug);
+      } else if (CV_ADDITIONAL_PROJECTS.some((p) => p.slug === slug)) {
+        additionalSlugs.add(slug);
+      }
+    }
+  }
+
+  return { portfolioSlugs: [...portfolioSlugs], additionalSlugs: [...additionalSlugs] };
+}
+
+/**
  * Deterministic relevance scoring — FR-KB-002.
  *
- * The full dataset is ~7k chars, well over the 1000-token input cap, so the
- * server sends only the facts the question actually touches. Scoring is plain
- * token overlap: no model call, no randomness, fully unit-testable.
+ * Uses alias resolution + stopword filtering so project/skill scoring is not
+ * distorted by generic words ("about", "qoid", "yang", "apa"). Distinguishes
+ * specific project matches (`deepDive: true`) from broad overview questions.
  *
  * @param {string} question
  * @returns {{
  *   projects: typeof PROJECTS,
+ *   additionalProjects: typeof CV_ADDITIONAL_PROJECTS,
  *   skills: typeof SKILLS,
  *   experience: typeof EXPERIENCE,
  *   focused: boolean,
+ *   deepDive: boolean,
  *   intent: ReturnType<typeof detectIntent>,
  * }}
  */
 export function selectContext(question) {
-  const q = String(question || '').toLowerCase();
-  const words = q.split(/[^a-z0-9+#.]+/i).filter((w) => w.length > 2);
+  const raw = String(question || '').toLowerCase();
+  const rawWords = raw
+    .split(/[^a-z0-9+#.-]+/i)
+    .map((w) => w.replace(/^[.-]+|[.-]+$/g, ''))
+    .filter((w) => w.length > 1);
+  const flat = ` ${rawWords.join(' ')} `;
+  const intent = detectIntent(question);
+
+  const words = rawWords.filter((w) => w.length > 2 && !STOPWORDS.has(w));
+  const aliasMatchedTechs = new Set(
+    rawWords
+      .map((w) => TECH_ALIASES[w])
+      .filter(Boolean)
+      .map((name) => name.toLowerCase())
+  );
+  const { portfolioSlugs, additionalSlugs } = findExplicitProjects(flat);
 
   /** @param {string} haystack */
   const score = (haystack) => {
@@ -190,27 +405,45 @@ export function selectContext(question) {
     return n;
   };
 
-  const scoredProjects = PROJECTS.map((p) => ({
-    p,
-    s: score([p.title, p.slug, p.category, p.description, p.technologies.join(' ')].filter(Boolean).join(' ')),
-  }));
-  const scoredSkills = SKILLS.map((k) => ({ k, s: score(`${k.name} ${k.category}`) }));
+  const scoredProjects = PROJECTS.map((p) => {
+    let s = score([p.title, p.slug, p.category, p.description, p.technologies.join(' '), p.architectureSummary].filter(Boolean).join(' '));
+    if (portfolioSlugs.includes(p.slug)) s += 5;
+    return { p, s };
+  });
+
+  const scoredSkills = SKILLS.map((k) => {
+    let s = score(`${k.name} ${k.category}`);
+    if (aliasMatchedTechs.has(k.name.toLowerCase())) s += 4;
+    return { k, s };
+  });
+
   const scoredExp = EXPERIENCE.map((e) => ({
     e,
-    s: score([e.title, e.organization, e.description, e.technologies.join(' ')].filter(Boolean).join(' ')),
+    s: score([e.title, e.organization, e.description, e.details, e.technologies.join(' ')].filter(Boolean).join(' ')),
   }));
+
+  const matchedAdditional = CV_ADDITIONAL_PROJECTS.filter((p) => additionalSlugs.includes(p.slug));
 
   const best = Math.max(
     ...scoredProjects.map((x) => x.s),
     ...scoredSkills.map((x) => x.s),
     ...scoredExp.map((x) => x.s),
+    matchedAdditional.length ? 5 : 0,
     0
   );
 
-  // No lexical overlap at all: fall back to the compact overview rather than
+  // No lexical overlap at all: fall back to compact overview rather than
   // shipping the whole dataset.
-  if (best === 0) {
-    return { projects: [], skills: [], experience: [], focused: false, intent: detectIntent(question) };
+  if (best === 0 && !intent.projects) {
+    return {
+      projects: [],
+      additionalProjects: [],
+      skills: [],
+      experience: [],
+      focused: false,
+      deepDive: false,
+      intent,
+    };
   }
 
   const top = (arr, key, limit) =>
@@ -220,53 +453,92 @@ export function selectContext(question) {
       .slice(0, limit)
       .map((x) => x[key]);
 
-  let projects = top(scoredProjects, 'p', 3);
+  let matchedProjects = top(scoredProjects, 'p', 3);
 
   // Placeholder entries ("coming soon") must never be the only project facts
-  // shown: a question like "what projects has Qoid built?" otherwise matches
-  // the placeholder's description hardest and the model answers with nothing
-  // real. If every selected project is a placeholder, widen to all non-
-  // placeholder projects.
-  if (projects.length && projects.every((p) => p.isPlaceholder)) {
-    projects = PROJECTS.filter((p) => !p.isPlaceholder).slice(0, 3);
+  // shown.
+  if (matchedProjects.length && matchedProjects.every((p) => p.isPlaceholder)) {
+    matchedProjects = PROJECTS.filter((p) => !p.isPlaceholder).slice(0, 3);
   }
 
+  // A general "what projects has Qoid built?" query still returns real projects
+  // in sel.projects (contract tested by knowledge.test.js), while keeping
+  // deepDive=false so the renderer emits the Tier 1 overview of all 7 projects.
+  if (!matchedProjects.length && intent.projects && !matchedAdditional.length) {
+    matchedProjects = PROJECTS.filter((p) => !p.isPlaceholder).slice(0, 3);
+  }
+
+  const deepDive =
+    portfolioSlugs.length > 0 ||
+    matchedAdditional.length > 0 ||
+    scoredProjects.some((x) => x.s >= 2 && !x.p.isPlaceholder);
+
   return {
-    projects,
+    projects: matchedProjects,
+    additionalProjects: matchedAdditional,
     skills: top(scoredSkills, 'k', 8),
     experience: top(scoredExp, 'e', 3),
-    focused: true,
-    intent: detectIntent(question),
+    focused: best > 0 || matchedProjects.length > 0,
+    deepDive,
+    intent,
   };
 }
 
 /**
- * Intent buckets — Phase C.
- *
- * The previous selector returned one shape (projects + 8 skills + 3 experience)
- * for every question, so "how do I contact Qoid?" shipped 12 skill rows and 5
- * timeline entries the answer never used. These buckets let the renderer send
- * only the sections an answer can actually draw from.
- *
- * Deterministic keyword matching, no model call: an extra classifier request
- * would cost more than the tokens it saves.
+ * Intent buckets — deterministic keyword matching, zero model calls.
  */
 const INTENT_KEYWORDS = Object.freeze({
-  contact: ['contact', 'kontak', 'hubung', 'hubungi', 'email', 'phone', 'telepon', 'wa', 'whatsapp', 'reach', 'linkedin', 'github', 'hire', 'recruit', 'rekrut', 'collaborate', 'kolaborasi', 'freelance', 'cv', 'resume'],
-  skills: ['skill', 'skills', 'keahlian', 'kemampuan', 'tech', 'technology', 'technologies', 'teknologi', 'stack', 'tools', 'framework', 'expertise', 'menguasai', 'mampu'],
-  experience: ['experience', 'pengalaman', 'career', 'karier', 'journey', 'timeline', 'riwayat', 'kerja', 'worked', 'work', 'job', 'posisi', 'role', 'peran'],
-  projects: ['project', 'projects', 'proyek', 'portfolio', 'portofolio', 'built', 'membuat', 'karya', 'showcase', 'case study', 'studi kasus'],
-  profile: ['who', 'siapa', 'about', 'tentang', 'profile', 'profil', 'bio', 'background', 'latar', 'summary', 'ringkasan', 'qoid'],
+  contact: [
+    'contact', 'kontak', 'hubung', 'hubungi', 'email', 'phone', 'telepon',
+    'wa', 'whatsapp', 'reach', 'linkedin', 'github', 'collaborate', 'kolaborasi',
+    'cv', 'resume',
+  ],
+  skills: [
+    'skill', 'skills', 'keahlian', 'kemampuan', 'tech', 'technology', 'technologies',
+    'teknologi', 'stack', 'tools', 'framework', 'expertise', 'menguasai', 'mampu',
+    'testing', 'phpunit', 'pytest', 'vitest', 'playwright', 'ai tools',
+    'codex', 'claude code', 'opencode',
+  ],
+  experience: [
+    'experience', 'pengalaman', 'career', 'karier', 'journey', 'timeline', 'riwayat',
+    'kerja', 'worked', 'work', 'job', 'posisi', 'role', 'peran', 'magang',
+    'internship', 'intern', 'kerja praktek', 'maqna',
+  ],
+  projects: [
+    'project', 'projects', 'proyek', 'portfolio', 'portofolio', 'built', 'membuat',
+    'karya', 'showcase', 'case study', 'studi kasus', 'demo', 'arsitektur',
+    'architecture', 'keamanan', 'security', 'fitur', 'feature', 'repo',
+    'repository', 'repositories',
+  ],
+  profile: [
+    'who', 'siapa', 'about', 'tentang', 'profile', 'profil', 'bio', 'background',
+    'latar', 'summary', 'ringkasan', 'qoid',
+  ],
+  education: [
+    'education', 'pendidikan', 'kuliah', 'kampus', 'universitas', 'jurusan',
+    'ipk', 'gpa', 'lulus', 'lulusan', 'yudisium', 'skripsi', 'thesis', 'utm',
+    'trunojoyo', 'sma', 'sman', 'remush', 'organisasi', 'sks', 'ijazah',
+  ],
+  certifications: [
+    'certification', 'certifications', 'certificate', 'sertifikat', 'sertifikasi',
+    'cisco', 'ccna', 'ethical hacker', 'revou', 'kursus', 'pelatihan', 'webinar',
+    'bahasa', 'language', 'languages', 'english', 'inggris', 'teap',
+  ],
+  hiring: [
+    'hire', 'hiring', 'recruit', 'recruiter', 'rekrut', 'rekruter', 'hr',
+    'remote', 'hybrid', 'onsite', 'on-site', 'relokasi', 'relocate', 'domisili',
+    'lokasi', 'location', 'available', 'availability', 'siap kerja', 'lowongan',
+    'fulltime', 'full-time', 'contract', 'kontrak', 'freelance', 'open to work',
+    'sumenep',
+  ],
+  fun: [
+    'pacar', 'girlfriend', 'pasangan', 'taken', 'jomblo', 'single', 'status hubungan',
+    'davina', 'karamoy', 'cupi', 'cupita', 'fun fact', 'fun facts', 'fakta unik',
+    'hobi', 'hobby', 'dark mode', 'light mode', 'vibe coding', 'touch grass',
+    'healing', 'fotografi', 'photography', 'kepribadian',
+  ],
 });
 
-/**
- * Indonesian affixes that leave the stem's meaning intact. Applied so
- * "menghubungi", "dihubungi", and "kontaknya" all reach their keyword.
- *
- * Deliberately a fixed list rather than a real stemmer: a dependency-free
- * prefix strip is enough for a keyword gate, and a wrong stem can only add a
- * section (never remove a fact), so the failure direction is safe.
- */
 const ID_PREFIX = /^(me|mem|men|meng|meny|ber|ter|di|ke|pe|per)ng?/;
 const ID_SUFFIX = /(nya|kan|lah|kah|an|i)$/;
 
@@ -289,53 +561,95 @@ function stemVariants(word) {
  * Which sections a question can be answered from.
  *
  * @param {string} question
- * @returns {{ contact: boolean, skills: boolean, experience: boolean, projects: boolean, profile: boolean }}
+ * @returns {{
+ *   contact: boolean,
+ *   skills: boolean,
+ *   experience: boolean,
+ *   projects: boolean,
+ *   profile: boolean,
+ *   education: boolean,
+ *   certifications: boolean,
+ *   hiring: boolean,
+ *   fun: boolean,
+ * }}
  */
 export function detectIntent(question) {
   const q = String(question ?? '').toLowerCase().replace(/[^a-z0-9\s+#.-]/g, ' ');
-  const words = q.split(/\s+/).filter(Boolean);
-  // Every stem candidate the question contains, used for keyword lookup.
+  const words = q
+    .split(/\s+/)
+    .map((w) => w.replace(/^[.-]+|[.-]+$/g, ''))
+    .filter(Boolean);
   const stems = new Set(words.flatMap(stemVariants));
-  const flat = ` ${q.replace(/\s+/g, ' ').trim()} `;
+  const flat = ` ${words.join(' ')} `;
 
-  // Named project or named technology is the strongest signal there is: the
-  // answer must carry that project's facts whatever the verb was.
-  const namedProject = PROJECTS.some((p) => flat.includes(p.slug.replace(/-/g, ' ')) || flat.includes(p.title.toLowerCase()));
-  const namedTech = SKILLS.some((s) => s.name.length > 2 && flat.includes(s.name.toLowerCase()));
+  const { portfolioSlugs, additionalSlugs } = findExplicitProjects(flat);
+  const namedProject = portfolioSlugs.length > 0 || additionalSlugs.length > 0;
+  const namedTech =
+    SKILLS.some((s) => s.name.length > 2 && hasPhrase(flat, s.name)) ||
+    words.some((w) => Boolean(TECH_ALIASES[w]));
 
-  /** Multi-word keywords are matched against the flat string; single words
-   *  against affix-stripped stems so "menghubungi" matches "hubungi". */
+  /** @param {keyof typeof INTENT_KEYWORDS} bucket */
   const hit = (bucket) =>
     INTENT_KEYWORDS[bucket].some((k) =>
       k.includes(' ') ? flat.includes(` ${k} `) : stems.has(k) || stems.has(k.replace(/s$/, ''))
     );
 
   const contact = hit('contact');
-  // Naming a technology always makes the skills section relevant — that is
-  // where its years and category live. "Pengalaman pakai React?" needs both.
   const skills = hit('skills') || namedTech;
   const experience = hit('experience');
   const projects = hit('projects') || namedProject;
   const profile = hit('profile');
+  const education = hit('education');
+  const certifications = hit('certifications');
+  const hiring = hit('hiring');
+  const fun = hit('fun');
 
-  // A named project/tech with no other signal still needs a section to render.
-  if (!contact && !skills && !experience && !projects && !profile) {
-    if (namedProject) return { contact: false, skills: false, experience: false, projects: true, profile: true };
-    if (namedTech) return { contact: false, skills: true, experience: false, projects: false, profile: true };
-    // Nothing recognised: profile + contact is the cheapest honest overview.
-    return { contact: true, skills: false, experience: false, projects: false, profile: true };
+  if (!contact && !skills && !experience && !projects && !profile && !education && !certifications && !hiring && !fun) {
+    return {
+      contact: true,
+      skills: false,
+      experience: false,
+      projects: false,
+      profile: true,
+      education: false,
+      certifications: false,
+      hiring: false,
+      fun: false,
+    };
   }
 
-  return { contact, skills, experience, projects, profile };
+  return { contact, skills, experience, projects, profile, education, certifications, hiring, fun };
+}
+
+/** Group all 23 skills by category in 1 compact line per category. */
+function renderGroupedSkills() {
+  /** @type {Map<string, string[]>} */
+  const grouped = new Map();
+  for (const s of SKILLS) {
+    const label = `${s.name}${s.years != null ? ` (${s.years}y)` : ''}`;
+    if (!grouped.has(s.category)) grouped.set(s.category, []);
+    grouped.get(s.category)?.push(label);
+  }
+  const lines = [];
+  for (const [category, items] of grouped.entries()) {
+    lines.push(`- ${category}: ${items.join(', ')}`);
+  }
+  lines.push(`- Extra Databases & AI/APIs (CV): ${ENGINEERING_WORKFLOW.databasesExtra.join(', ')}, ${ENGINEERING_WORKFLOW.aiExtra.join(', ')}`);
+  lines.push(`- Testing & CI: ${ENGINEERING_WORKFLOW.testingAndCi.join(', ')}`);
+  lines.push(`- AI-Assisted Workflow: ${ENGINEERING_WORKFLOW.summary}`);
+  return lines;
 }
 
 /**
  * Render only what the question needs, inside the input budget.
  *
- * Each section is emitted only when the detected intent can draw from it, so a
- * contact question no longer carries 12 skill rows and a five-entry timeline.
- * PROFILE is always present: it is the sourcing anchor (name, role, location)
- * every answer rests on, and it is only ~40 tokens.
+ * - Skills: grouped compactly so ALL 23 skills + CV workflow fit without slicing.
+ * - Experience: reverse-chronological with descriptions + verified internship.
+ * - Projects: 2-tier — Tier 1 lists all 7 projects + AUREX on broad queries;
+ *   Tier 2 emits technical deep-dive (architecture, metrics, challenges, demo,
+ *   caseStudyUrl) for the top 1-2 matched projects.
+ * - Fun Facts: STRICTLY isolated to `intent.fun === true` — never injected on
+ *   recruiter/technical questions.
  *
  * @param {object} [opts]
  * @param {string} [opts.question] visitor question used for context selection
@@ -354,54 +668,127 @@ export function renderContextForPrompt(opts = {}) {
   lines.push(`Location: ${PROFILE.location}`);
   lines.push(`Status: ${PROFILE.status}`);
 
-  // Contact facts are the answer itself for contact questions, and a needed
-  // next step for profile questions. Other intents do not carry them.
-  if (intent.contact || intent.profile) {
+  if (intent.contact || intent.profile || intent.hiring) {
     lines.push(`Email: ${PUBLIC_CONTACT.email}`);
-    lines.push(`Phone: ${PUBLIC_CONTACT.phone}`);
+    lines.push(`Phone/WhatsApp: ${PUBLIC_CONTACT.phone} (${HIRING_FAQ.nextSteps.whatsapp})`);
+    lines.push(`CV: ${HIRING_FAQ.nextSteps.cv}`);
   }
 
-  // "Who is Qoid?" is answerable from name/role/tagline alone, but the answer
-  // reads hollow without saying what he actually works with. One compact line
-  // (~15 tokens) instead of the full 12-row section.
   if (intent.profile && !intent.skills) {
     lines.push(`Core stack: ${SKILLS.slice(0, 8).map((s) => s.name).join(', ')}`);
   }
 
   if (intent.skills) {
-    // Named technologies narrow the list; a general skills question gets the
-    // rows the question actually matched, else the leading rows only.
-    const skillPool = sel.skills.length ? sel.skills : SKILLS.slice(0, 12);
     lines.push('');
     lines.push('## SKILLS');
-    for (const s of skillPool) {
-      lines.push(`- ${s.name} (${s.category}${s.years != null ? `, ${s.years}y` : ''})`);
+    if (sel.skills.length) {
+      lines.push(`Matched: ${sel.skills.map((s) => `${s.name} (${s.category}${s.years != null ? `, ${s.years}y` : ''})`).join('; ')}`);
     }
+    lines.push(...renderGroupedSkills());
   }
 
   if (intent.experience) {
-    const expPool = sel.experience.length ? sel.experience : EXPERIENCE.slice(0, 5);
     lines.push('');
     lines.push('## EXPERIENCE');
-    for (const e of expPool) {
-      lines.push(`- ${e.year}: ${e.title}${e.organization ? ` — ${e.organization}` : ''}`);
+    lines.push(
+      `- Verified Internship (${INTERNSHIP_VERIFIED.period}): ${INTERNSHIP_VERIFIED.role} at ${INTERNSHIP_VERIFIED.company} (${INTERNSHIP_VERIFIED.location}). ${INTERNSHIP_VERIFIED.highlights}`
+    );
+    for (const e of [...EXPERIENCE].reverse()) {
+      const org = e.organization ? ` — ${e.organization}` : '';
+      const tech = e.technologies.length ? ` [${e.technologies.slice(0, 5).join(', ')}]` : '';
+      const desc = e.description ? `: ${e.description}` : '';
+      lines.push(`- ${e.year}: ${e.title}${org}${desc}${tech}`);
     }
   }
 
   if (intent.projects) {
-    const projPool = sel.projects.length ? sel.projects : PROJECTS.filter((p) => !p.isPlaceholder).slice(0, 3);
-    if (projPool.length) {
-      lines.push('');
-      lines.push('## RELEVANT PROJECTS');
-      for (const p of projPool) {
-        lines.push(`### ${p.title}`);
-        lines.push(`Category: ${p.category}${p.year ? ` | Year: ${p.year}` : ''}`);
+    const realProjects = PROJECTS.filter((p) => !p.isPlaceholder);
+    lines.push('');
+    lines.push('## RELEVANT PROJECTS');
+
+    if (sel.deepDive) {
+      const deepPool = sel.projects.filter((p) => !p.isPlaceholder).slice(0, 2);
+      for (const p of deepPool) {
+        lines.push(`### ${p.title}${p.year ? ` (${p.year})` : ''}`);
+        lines.push(`Category: ${p.category}${p.role ? ` | Role: ${p.role}` : ''}`);
         if (p.description) lines.push(`Summary: ${p.description}`);
         if (p.technologies.length) lines.push(`Stack: ${p.technologies.join(', ')}`);
+        if (p.metrics.length) lines.push(`Metrics: ${p.metrics.join(' | ')}`);
+        if (p.architectureSummary) lines.push(`Architecture: ${p.architectureSummary}`);
         if (p.impact.length) lines.push(`Impact: ${p.impact.slice(0, 3).join(' | ')}`);
+        if (p.features.length && !p.architectureSummary) lines.push(`Features: ${p.features.slice(0, 4).join(' | ')}`);
+        if (p.challenges) lines.push(`Challenges: ${p.challenges}`);
+        if (p.lessons.length) lines.push(`Lessons: ${p.lessons.join(' | ')}`);
+        if (p.demoUrl) lines.push(`Demo: ${p.demoUrl}`);
         if (p.githubUrl) lines.push(`Source: ${p.githubUrl}`);
+        lines.push(`Case Study: ${p.caseStudyUrl}`);
+      }
+      for (const ap of sel.additionalProjects) {
+        lines.push(`### ${ap.title}`);
+        lines.push(`Category: ${ap.category} | Stack: ${ap.stack.join(', ')}`);
+        lines.push(`Summary: ${ap.summary}`);
+        lines.push(`Source: ${ap.githubUrl}`);
+      }
+    } else {
+      // Tier 1: compact 1-2 line overview of ALL 7 portfolio projects + CV project AUREX
+      for (const p of realProjects) {
+        const shortDesc = p.description && p.description.length > 135 ? `${p.description.slice(0, 132)}…` : (p.description ?? '');
+        const links = [
+          p.demoUrl ? `Demo: ${p.demoUrl}` : null,
+          `Case Study: ${p.caseStudyUrl}`,
+        ].filter(Boolean).join(' | ');
+        lines.push(`- ${p.title} (${p.year ?? 'n/a'} | ${p.technologies.slice(0, 5).join(', ')}): ${shortDesc} ${links}`);
+      }
+      for (const ap of CV_ADDITIONAL_PROJECTS) {
+        lines.push(`- ${ap.title} (${ap.stack.join(', ')}): ${ap.summary}`);
       }
     }
+  }
+
+  if (intent.education) {
+    const u = EDUCATION.university;
+    const hs = EDUCATION.highSchool;
+    lines.push('');
+    lines.push('## EDUCATION');
+    lines.push(`- ${u.degree}, ${u.institution} (${u.location}, ${u.period})`);
+    lines.push(`- Status: ${u.status} | GPA: ${u.gpa}`);
+    lines.push(`- Thesis: ${u.thesis}`);
+    lines.push(`- Highlights: ${u.highlights}`);
+    lines.push(`- High School: ${hs.institution} (${hs.major}, ${hs.location}, ${hs.period})`);
+    lines.push(`- Leadership: ${EDUCATION.leadership.join(' ')}`);
+  }
+
+  if (intent.certifications) {
+    lines.push('');
+    lines.push('## CERTIFICATIONS');
+    for (const c of CERTIFICATIONS) {
+      lines.push(`- ${c}`);
+    }
+    lines.push(`- Languages: ${LANGUAGES.join(' | ')}`);
+  }
+
+  if (intent.hiring) {
+    lines.push('');
+    lines.push('## HIRING');
+    lines.push(`- Target Roles: ${HIRING_FAQ.targetRoles.join(', ')}`);
+    lines.push(`- Availability: ${HIRING_FAQ.employmentTypes}`);
+    lines.push(`- Work Modes & Relocation: ${HIRING_FAQ.workModes}`);
+    lines.push(`- Current Base: ${HIRING_FAQ.currentBase}`);
+    lines.push(`- Core Strengths: ${HIRING_FAQ.strengths}`);
+    lines.push(`- Direct Links: CV ${HIRING_FAQ.nextSteps.cv} | GitHub ${HIRING_FAQ.nextSteps.github} | LinkedIn ${HIRING_FAQ.nextSteps.linkedin}`);
+  }
+
+  // STRICT ISOLATION: FUN FACTS are ONLY emitted when the visitor explicitly
+  // asks a fun/personal-vibe question. Never injected on recruiter/tech queries.
+  if (intent.fun) {
+    lines.push('');
+    lines.push('## FUN FACTS');
+    lines.push(`- Relationship Status: ${FUN_FACTS.relationshipStatus}`);
+    lines.push(`- Davina Karamoy vs Cupi Cupita: ${FUN_FACTS.davinaVsCupi}`);
+    for (const vibe of FUN_FACTS.devPersonality) {
+      lines.push(`- Dev Vibe: ${vibe}`);
+    }
+    lines.push(`- Style Note: ${FUN_FACTS.genZStyleHint}`);
   }
 
   let text = lines.join('\n');
@@ -411,23 +798,30 @@ export function renderContextForPrompt(opts = {}) {
 
 /**
  * Fingerprint of every fact NARA may state. Part of the response cache key, so
- * editing data.js / projects-data.js retires cached answers without a purge.
+ * editing data.js / projects-data.js / cv-facts.js retires cached answers
+ * automatically without a manual Redis purge.
  *
- * Cheap on purpose: it hashes the derived dataset, not the rendered prompt, so
- * a change in section ordering or formatting does not invalidate the cache.
- *
- * @returns {string} 16 hex chars
+ * @returns {string} 8 hex chars
  */
 export function knowledgeFingerprint() {
   const material = JSON.stringify({
     profile: PROFILE,
     contact: PUBLIC_CONTACT,
     skills: SKILLS.map((s) => [s.name, s.category, s.years]),
-    experience: EXPERIENCE.map((e) => [e.year, e.title, e.organization]),
-    projects: PROJECTS.map((p) => [p.slug, p.title, p.category, p.year, p.description, p.technologies, p.impact]),
+    experience: EXPERIENCE.map((e) => [e.year, e.title, e.organization, e.description]),
+    projects: PROJECTS.map((p) => [
+      p.slug, p.title, p.category, p.year, p.description, p.technologies,
+      p.impact, p.demoUrl, p.architectureSummary, p.metrics,
+    ]),
+    education: EDUCATION,
+    internship: INTERNSHIP_VERIFIED,
+    certifications: CERTIFICATIONS,
+    languages: LANGUAGES,
+    workflow: ENGINEERING_WORKFLOW,
+    additionalProjects: CV_ADDITIONAL_PROJECTS,
+    hiring: HIRING_FAQ,
+    funFacts: FUN_FACTS,
   });
-  // FNV-1a: a small, dependency-free fingerprint. Not cryptographic — it only
-  // needs to change when the facts change.
   let h = 0x811c9dc5;
   for (let i = 0; i < material.length; i += 1) {
     h ^= material.charCodeAt(i);

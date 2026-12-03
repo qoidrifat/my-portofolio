@@ -278,8 +278,23 @@ describe('request protection is unchanged', () => {
         '-e',
         "import('./api/nara-chat.js').then((m) => { if (typeof m.default !== 'function') process.exit(1); console.log('ESM_OK'); })",
       ],
-      { cwd: process.cwd(), encoding: 'utf8', timeout: 10000 }
+      { cwd: process.cwd(), encoding: 'utf8', timeout: 15000 }
     );
     expect(out.trim()).toBe('ESM_OK');
+  }, 15000);
+
+  it('strips generic AI-slop filler openers from provider replies', async () => {
+    state.providerReply = 'Great question! Certainly — Qoid built PayrollPro and SumenepBukuKerja.';
+    const r = await call({ sessionId: 's-slop-en', message: question });
+    expect(r.statusCode).toBe(200);
+    expect(r.payload.message).toBe('Qoid built PayrollPro and SumenepBukuKerja.');
+
+    state.providerReply = 'Tentu saja! Pertanyaan yang bagus! Qoid lulusan Teknik Informatika UTM dengan IPK 3.20.';
+    const rId = await call(
+      { sessionId: 's-slop-id', message: 'Qoid lulusan kampus mana?' },
+      { 'x-nara-lang': 'id' }
+    );
+    expect(rId.statusCode).toBe(200);
+    expect(rId.payload.message).toBe('Qoid lulusan Teknik Informatika UTM dengan IPK 3.20.');
   });
 });

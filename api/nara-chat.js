@@ -10,7 +10,7 @@
 
 import { renderContextForPrompt, knowledgeFingerprint } from '../src/lib/nara/knowledge.js';
 import { createHash } from 'node:crypto';
-import { checkTopic } from '../src/lib/nara/topic-guard.js';
+import { checkTopic, OUT_OF_SCOPE_REPLY } from '../src/lib/nara/topic-guard.js';
 import { systemPrompt, PROMPT_VERSION } from '../server/nara/prompt-policy.js';
 import { validateResponse } from '../server/nara/response-validator.js';
 import { chatCompletion, modelId, generationSignature } from '../server/nara/deploy-provider.js';
@@ -107,9 +107,7 @@ export default async function handler(req, res) {
   }
   if (!gate.allowed) {
     // Zero provider cost for out-of-scope questions.
-    const reply = language === 'id'
-      ? 'Maaf, aku dirancang khusus untuk membantu menjelaskan informasi yang tersedia di portfolio ini. Aku belum dapat menjawab pertanyaan di luar profil, proyek, keahlian, dan informasi kontak yang ditampilkan di sini.'
-      : "Thanks for your question! I'm designed specifically to introduce Qoid's professional background, technical skills, and portfolio projects. I can't assist with topics outside this portfolio, but I'd be happy to help you explore his work.";
+    const reply = language === 'id' ? OUT_OF_SCOPE_REPLY.id : OUT_OF_SCOPE_REPLY.en;
     return res.status(200).json({ ok: true, status: 'out_of_scope', scope: 'refusal', message: reply });
   }
 
@@ -140,7 +138,7 @@ export default async function handler(req, res) {
 
   // FR-KB-002: only facts relevant to the question.
   const context = renderContextForPrompt({ question: message });
-  const factsProvided = /## RELEVANT PROJECTS/.test(context);
+  const factsProvided = /## (RELEVANT PROJECTS|SKILLS|EXPERIENCE|EDUCATION|CERTIFICATIONS|HIRING|FUN FACTS)/.test(context);
 
   // ── Phase A + D: cache lookup and enforced input budget ──
   //

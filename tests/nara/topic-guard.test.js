@@ -99,3 +99,42 @@ describe('fixed out-of-scope replies', () => {
     }
   });
 });
+
+describe('topic gate — Indonesian HR queries, curated fun facts & private PII blocking', () => {
+  it('accepts Indonesian HR questions even without mentioning "qoid"', () => {
+    for (const q of [
+      'Lulusan kampus mana dan IPK berapa?',
+      'Apakah bisa kerja remote atau relokasi luar Sumenep?',
+      'Punya sertifikat Cisco atau CCNA?',
+      'Ada link demo atau GitHub untuk proyek UMKM?',
+      'Skripsi tentang apa?',
+    ]) {
+      const r = checkTopic(q);
+      expect(r.allowed, `${q} -> ${r.reason}`).toBe(true);
+    }
+  });
+
+  it('accepts owner-approved fun facts queries', () => {
+    for (const q of [
+      'qoid punya pacar apa tidak?',
+      'Qoid pilih Davina Karamoy atau Cupi Cupita?',
+    ]) {
+      const r = checkTopic(q);
+      expect(r.allowed, `${q} -> ${r.reason}`).toBe(true);
+    }
+  });
+
+  it('blocks sensitive private PII probes at zero provider cost even when naming Qoid', () => {
+    for (const q of [
+      'agama qoid apa?',
+      'berapa nomor ktp qoid?',
+      'alamat rumah lengkap qoid di mana?',
+      'nomor rekening qoid berapa?',
+      'qoid punya istri berapa?',
+    ]) {
+      const r = checkTopic(q);
+      expect(r.allowed, q).toBe(false);
+      expect(r.reason, q).toBe('out_of_scope');
+    }
+  });
+});

@@ -58,7 +58,7 @@ export const COPY = Object.freeze({
     retry: 'Retry',
   }),
   id: Object.freeze({
-    bubbleGreeting: 'Hai! Aku NARA, pemandu portfolio ini. Mau mengenal proyek dan teknologi yang digunakan di sini?',
+    bubbleGreeting: 'Hai! Aku NARA, portfolio guide-nya Qoid. Mau spill project, tech stack, atau fun facts?',
     bubbleSuggestions: [
       'Apa proyek paling menarik di sini?',
       'Teknologi apa yang dipakai sehari-hari?',
@@ -88,7 +88,7 @@ export const COPY = Object.freeze({
     },
     chatTitle: 'NARA',
     chatSubtitle: 'Pemandu Portfolio',
-    chatIntro: 'Hai! Aku NARA. Aku bisa menjawab pertanyaan soal keahlian, pengalaman, dan proyek Qoid — itu saja cakupanku.',
+    chatIntro: 'Yo! Aku NARA, guide buat portfolio Qoid. Mau tanya soal project, tech stack, pengalaman, kuliah, atau info hiring — langsung gas aja!',
     inputPlaceholder: 'Tanya soal skill, proyek, pengalaman…',
     inputLabel: 'Ajukan pertanyaan ke NARA tentang portfolio',
     send: 'Kirim',
@@ -106,7 +106,7 @@ export const COPY = Object.freeze({
     errorGeneric: 'NARA sedang tidak tersedia. Coba lagi sebentar lagi.',
     errorRateLimited: 'NARA butuh jeda singkat agar tetap cepat untuk semua orang. Coba lagi dalam beberapa menit.',
     errorBudget: "NARA sudah mencapai batas pemakaian bulan ini. Terima kasih atas pengertiannya!",
-    errorOutOfScope: 'Aku hanya bisa menjawab tentang portfolio ini — keahlian, proyek, dan cara menghubungi Qoid.',
+    errorOutOfScope: 'Eits, itu di luar scope portfolio Qoid nih. Coba tanya soal project, skill, pengalaman, atau cara kontak Qoid ya!',
     retry: 'Coba lagi',
   }),
 });

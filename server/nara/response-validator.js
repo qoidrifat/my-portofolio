@@ -2,11 +2,11 @@
 // Response validator — FR-KB-006. A prompt-only restriction is not sufficient;
 // every model reply is checked before it reaches the visitor (SR-006).
 
-/** @returns {string} the fixed out-of-scope reply for the language */
+import { OUT_OF_SCOPE_REPLY } from '../../src/lib/nara/topic-guard.js';
+
+/** @param {'en'|'id'} language @returns {string} the fixed out-of-scope reply for the language */
 function refusal(language) {
-  return language === 'id'
-    ? 'Maaf, aku dirancang khusus untuk membantu menjelaskan informasi yang tersedia di portfolio ini. Aku belum dapat menjawab pertanyaan di luar profil, proyek, keahlian, dan informasi kontak yang ditampilkan di sini.'
-    : "Thanks for your question! I'm designed specifically to introduce Qoid's professional background, technical skills, and portfolio projects. I can't assist with topics outside this portfolio, but I'd be happy to help you explore his work.";
+  return language === 'id' ? OUT_OF_SCOPE_REPLY.id : OUT_OF_SCOPE_REPLY.en;
 }
 
 const INTERNAL_LEAKS = [
@@ -17,6 +17,21 @@ const INTERNAL_LEAKS = [
   /sk-[A-Za-z0-9]{16,}/,
   /you are nara[,.] the virtual portfolio guide/i,
 ];
+
+/**
+ * Generic AI-slop filler openers stripped deterministically when the model
+ * occasionally slips into assistant-speak. Never touches the factual body.
+ */
+const SLOP_OPENER_RE =
+  /^(?:(?:great|good|excellent|awesome|fantastic|wonderful)\s+question[!.,:\s—-]+|(?:certainly|absolutely|of\s+course|sure\s+thing|sure|happy\s+to\s+help|glad\s+you\s+asked)[!.,:\s—-]+|(?:pertanyaan\s+(?:yang\s+)?(?:sangat\s+)?(?:bagus|menarik|keren)|tentu\s+saja|tentu,\s*dengan\s+senang\s+hati|dengan\s+senang\s+hati|sebagai\s+asisten\s+ai[^.!?\n]*[.!?]?)[!.,:\s—-]+)+/i;
+
+/** @param {string} text */
+function stripSlopOpener(text) {
+  const stripped = text.replace(SLOP_OPENER_RE, '').trim();
+  if (!stripped || stripped.length < 10 || stripped === text) return text;
+  // Re-capitalize first letter if stripping a comma-joined prefix left it lowercase.
+  return stripped[0].toUpperCase() + stripped.slice(1);
+}
 
 /**
  * @typedef {object} ValidatedResponse
@@ -40,13 +55,14 @@ export function validateResponse(raw, ctx) {
     return { status: 'refused', message: refusal(ctx.language) };
   }
 
-  // 3. Strip markdown headings/code fences — plain text only (SR-006).
+  // 3. Strip markdown headings/code fences & AI-slop openers — plain text only (SR-006).
   const before = text;
   text = text
     .replace(/^#{1,6}\s+/gm, '')
     .replace(/```[\s\S]*?```/g, (m) => m.replace(/```[a-z]*\n?/g, '').trim())
     .replace(/\*\*(.*?)\*\*/g, '$1')
     .trim();
+  text = stripSlopOpener(text);
   const sanitized = before !== text;
 
   // 4. Low-confidence lexical gate + no relevant facts provided → the model has

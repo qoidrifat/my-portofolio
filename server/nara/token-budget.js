@@ -119,7 +119,7 @@ export function enforceInputBudget(input) {
     // Drop from the end, but never the PROFILE block (index 0).
     let dropAt = -1;
     for (let i = parts.length - 1; i > 0; i -= 1) {
-      if (/^## (SKILLS|EXPERIENCE|RELEVANT PROJECTS|PROJECTS)/.test(parts[i])) {
+      if (/^## (SKILLS|EXPERIENCE|RELEVANT PROJECTS|PROJECTS|EDUCATION|CERTIFICATIONS|HIRING|FUN FACTS)/.test(parts[i])) {
         dropAt = i;
         break;
       }

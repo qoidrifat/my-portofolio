@@ -101,3 +101,46 @@ describe('placeholder projects never dominate the context', () => {
     }
   });
 });
+
+describe('upgraded knowledge coverage — 2-tier projects, grouped skills, full experience', () => {
+  it('lists all 7 portfolio projects plus AUREX on a general projects question', () => {
+    const text = renderContextForPrompt({ question: 'Apa saja proyek yang pernah Qoid buat?' });
+    for (const expected of [
+      'Facial Expression Recognition',
+      'Agent Status',
+      'CashFlow',
+      'PayrollPro',
+      'Explore Bali',
+      'SuperFood',
+      'SumenepBukuKerja',
+      'AUREX',
+    ]) {
+      expect(text, expected).toContain(expected);
+    }
+    expect(text).toContain('https://sumenepbukukerja.freebuff.app');
+    expect(text).toContain('https://qoidlab.my.id/projects/sumenep-buku-kerja');
+  });
+
+  it('activates technical deep-dive mode with architecture & demo URL on specific project queries', () => {
+    const text = renderContextForPrompt({ question: 'Bagaimana arsitektur dan keamanan SumenepBukuKerja?' });
+    expect(text).toContain('Architecture:');
+    expect(text).toContain('https://sumenepbukukerja.freebuff.app');
+    expect(text).toContain('https://qoidlab.my.id/projects/sumenep-buku-kerja');
+    expect(text.length).toBeLessThanOrEqual(3800);
+  });
+
+  it('includes tail skills (TensorFlow, PostgreSQL, Flutter) and CV extra tools without slicing', () => {
+    const text = renderContextForPrompt({ question: 'Skill Qoid apa saja?' });
+    for (const skill of ['React', 'Next.js', 'TypeScript', 'TensorFlow', 'PostgreSQL', 'Flutter', 'Convex', 'PHPUnit']) {
+      expect(text, skill).toContain(skill);
+    }
+  });
+
+  it('includes reverse-chronological 2025-2026 entries and PT Maqna Tech Lab internship details', () => {
+    const text = renderContextForPrompt({ question: "Tell me about Qoid's experience." });
+    expect(text).toContain('PT Maqna Tech Lab');
+    expect(text).toContain('4 November 2024');
+    expect(text).toContain('2026');
+    expect(text).toContain('PayrollPro');
+  });
+});

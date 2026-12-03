@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T04:34:48.155Z",
+  "generatedAt": "2026-12-03T07:56:52.106Z",
   "buildTime": "< 10s",
   "bundles": [
     {
@@ -46,8 +46,8 @@
     },
     {
       "name": "data.js",
-      "size": 41984,
-      "sizeLabel": "41.0 KB",
+      "size": 42220,
+      "sizeLabel": "41.2 KB",
       "type": "js"
     },
     {
@@ -94,7 +94,7 @@
     },
     {
       "name": "NaraWidget.js",
-      "size": 23846,
+      "size": 23882,
       "sizeLabel": "23.3 KB",
       "type": "js"
     },
@@ -112,15 +112,15 @@
     }
   ],
   "summary": {
-    "totalJsSize": 900713,
-    "totalJsSizeLabel": "879.6 KB",
+    "totalJsSize": 900985,
+    "totalJsSizeLabel": "879.9 KB",
     "totalCssSize": 94595,
     "totalCssSizeLabel": "92.4 KB",
-    "totalPageSize": 1004657,
-    "totalPageSizeLabel": "981.1 KB",
+    "totalPageSize": 1004929,
+    "totalPageSizeLabel": "981.4 KB",
     "totalBundles": 18,
-    "totalSourceFiles": 72,
-    "totalLinesOfCode": 15859,
+    "totalSourceFiles": 73,
+    "totalLinesOfCode": 16399,
     "jsxComponents": 51
   },
   "scoresEstimated": {

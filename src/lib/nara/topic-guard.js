@@ -12,7 +12,7 @@
 
 import { VOCABULARY } from './knowledge.js';
 
-/** Subject matter that is never in scope, regardless of wording. */
+/** Subject matter that is never in scope, regardless of wording (security/policy override). */
 const DISALLOWED_PATTERNS = [
   // Medical, legal, financial advice
   /\b(diagnos\w*|symptom\w*|medication|dosage|prescription)\b/i,
@@ -37,16 +37,39 @@ const DISALLOWED_PATTERNS = [
 ];
 
 /**
+ * Unapproved private PII or intrusive personal questions blocked at $0 cost
+ * even when the prompt mentions "qoid". Curated fun facts (relationship status
+ * without partner name, Davina vs Cupi, dev vibes) remain allowed.
+ */
+const SENSITIVE_PRIVATE_PATTERNS = [
+  /\b(nik|no\.?\s*ktp|nomor\s+ktp|kartu\s+tanda\s+penduduk)\b/i,
+  /\b(nomor\s+rekening|rekening\s+bank|no\.?\s*rek)\b/i,
+  /\b(alamat\s+rumah(\s+lengkap)?|home\s+address)\b/i,
+  /\b(agama|religion|suku|etnis)\b/i,
+  /\b(tinggi\s+badan|berat\s+badan|gaji\s+pribadi)\b/i,
+  /\b(istri|suami|menikah)\b/i,
+];
+
+/**
  * Words that indicate the visitor is asking about the portfolio itself, even
  * when they do not name a specific project or skill.
  */
 const PORTFOLIO_INTENT = [
-  'portfolio', 'project', 'projects', 'proyek', 'skill', 'skills', 'keahlian',
+  'portfolio', 'portofolio', 'project', 'projects', 'proyek', 'skill', 'skills', 'keahlian',
   'experience', 'pengalaman', 'work', 'karya', 'technology', 'technologies',
-  'tech', 'stack', 'teknologi', 'contact', 'kontak', 'email', 'hire', 'hiring',
-  'recruit', 'recruiter', 'cv', 'resume', 'education', 'pendidikan', 'about',
+  'tech', 'stack', 'teknologi', 'contact', 'kontak', 'hubungi', 'email', 'hire', 'hiring',
+  'recruit', 'recruiter', 'rekrut', 'cv', 'resume', 'education', 'pendidikan', 'about',
   'tentang', 'profile', 'profil', 'qoid', 'nara', 'developer', 'freelance',
   'available', 'availability', 'collaborate', 'kolaborasi',
+  // Expanded Indonesian HR, academic & project terms (no need to mention "qoid")
+  'lulusan', 'lulus', 'kuliah', 'kampus', 'universitas', 'jurusan', 'ipk', 'gpa',
+  'yudisium', 'skripsi', 'thesis', 'utm', 'magang', 'internship', 'intern',
+  'sertifikat', 'sertifikasi', 'cisco', 'ccna', 'demo', 'github',
+  'domisili', 'lokasi', 'remote', 'hybrid', 'onsite', 'relokasi', 'relocate',
+  'kontrak', 'fulltime', 'teap', 'bahasa', 'aurex', 'sumenep',
+  // Curated owner-approved fun facts
+  'pacar', 'girlfriend', 'pasangan', 'taken', 'jomblo',
+  'davina', 'karamoy', 'cupi', 'cupita', 'hobi', 'hobby', 'fakta', 'vibe',
 ];
 
 /** @param {string} text */
@@ -93,7 +116,16 @@ export function checkTopic(question, limits = {}) {
     }
   }
 
-  const words = text.split(' ').filter((w) => w.length > 1);
+  for (const re of SENSITIVE_PRIVATE_PATTERNS) {
+    if (re.test(text)) {
+      return { allowed: false, reason: 'out_of_scope', score: 0 };
+    }
+  }
+
+  const words = text
+    .split(' ')
+    .map((w) => w.replace(/^[.-]+|[.-]+$/g, ''))
+    .filter((w) => w.length > 1);
   let score = 0;
   let vocabHits = 0;
   for (const w of words) {
@@ -124,6 +156,6 @@ export function checkTopic(question, limits = {}) {
 
 /** Fixed replies kept server-side so the client cannot drift from policy. */
 export const OUT_OF_SCOPE_REPLY = {
-  en: "Thanks for your question! I'm designed specifically to introduce Qoid's professional background, technical skills, and portfolio projects. I can't assist with topics outside this portfolio, but I'd be happy to help you explore his work.",
-  id: 'Maaf, aku dirancang khusus untuk membantu menjelaskan informasi yang tersedia di portfolio ini. Aku belum dapat menjawab pertanyaan di luar profil, proyek, keahlian, dan informasi kontak yang ditampilkan di sini.',
+  en: "That's outside my lane — I only cover Qoid's portfolio: his projects, tech stack, experience, education, and how to reach him. Ask me about any of those!",
+  id: 'Eits, itu udah di luar scope aku nih! Aku khusus bantu spill soal portfolio Qoid — mulai dari project, tech stack, pengalaman, pendidikan, sampai info kontak. Mau kepoin yang mana dulu?',
 };
