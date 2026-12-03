@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-03T08:04:48.885Z",
+  "generatedAt": "2026-12-03T08:29:33.667Z",
   "buildTime": "< 10s",
   "bundles": [
     {
       "name": "vendor-router.js",
-      "size": 174191,
-      "sizeLabel": "170.1 KB",
+      "size": 174376,
+      "sizeLabel": "170.3 KB",
       "type": "js"
     },
     {
@@ -112,12 +112,12 @@
     }
   ],
   "summary": {
-    "totalJsSize": 900985,
-    "totalJsSizeLabel": "879.9 KB",
+    "totalJsSize": 901170,
+    "totalJsSizeLabel": "880.0 KB",
     "totalCssSize": 94595,
     "totalCssSizeLabel": "92.4 KB",
-    "totalPageSize": 1004929,
-    "totalPageSizeLabel": "981.4 KB",
+    "totalPageSize": 1005114,
+    "totalPageSizeLabel": "981.6 KB",
     "totalBundles": 18,
     "totalSourceFiles": 73,
     "totalLinesOfCode": 16408,
