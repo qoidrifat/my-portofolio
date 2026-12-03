@@ -85,7 +85,7 @@ const ProjectCard = React.forwardRef(({ project, index, onQuickView, t, isFeatur
     >
       {project.isPlaceholder ? (
         /* ── Minimalist Coming Soon Placeholder ── */
-        <div className="relative bg-zinc-900/60 border border-zinc-800/80 rounded-3xl overflow-hidden flex flex-col group/card h-full transition-all duration-300 hover:border-zinc-700">
+        <div className="lg-card relative bg-zinc-900/60 border border-zinc-800/80 rounded-3xl overflow-hidden flex flex-col group/card h-full transition-all duration-300 hover:border-zinc-700">
           <div className="relative h-48 md:h-56 overflow-hidden bg-zinc-950/80 flex items-center justify-center">
             <div className="w-16 h-16 rounded-2xl bg-zinc-800/60 border border-zinc-700/50 flex items-center justify-center">
               <project.icon className="w-8 h-8 text-zinc-400" />
@@ -125,6 +125,7 @@ const ProjectCard = React.forwardRef(({ project, index, onQuickView, t, isFeatur
 
           {/* Visual Presentation Area */}
           <div
+            data-liquid-scene="dark"
             className={`relative overflow-hidden bg-zinc-950 shrink-0 ${
               isFeaturedHighlight
                 ? 'h-64 sm:h-72 lg:h-auto lg:w-5/12'

@@ -325,7 +325,7 @@ export default function NaraWidget({ activeSection = 'hero' }) {
         >
           {/* Ambient + hover glow — makes NARA immediately noticeable in the corner. */}
           <span
-            className="pointer-events-none absolute -inset-1.5 rounded-full bg-gradient-to-br from-[hsl(var(--accent-web))]/40 to-[hsl(var(--accent-ai))]/40 opacity-60 blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+            className="lg-hide-neon pointer-events-none absolute -inset-1.5 rounded-full bg-gradient-to-br from-[hsl(var(--accent-web))]/40 to-[hsl(var(--accent-ai))]/40 opacity-60 blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
             aria-hidden="true"
           />
           {/* The face breathes; the button around it stays still so the

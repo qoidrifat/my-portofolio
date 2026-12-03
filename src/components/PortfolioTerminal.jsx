@@ -517,6 +517,7 @@ const PortfolioTerminal = memo(function PortfolioTerminal({
 
   return (
     <div
+      data-liquid-scene="dark"
       className="lg-sheet relative overflow-hidden w-full"
       aria-hidden="true"
       style={{

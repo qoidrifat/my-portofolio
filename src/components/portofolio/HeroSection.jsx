@@ -139,9 +139,9 @@ export default function HeroSection() {
     >
       {/* Background — Atmospheric glow & subtle grid */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="absolute top-1/4 -left-32 w-[520px] h-[520px] bg-accent-web/8 rounded-full blur-[140px]" />
-        <div className="absolute bottom-1/4 -right-32 w-[520px] h-[520px] bg-accent-ai/8 rounded-full blur-[140px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_45%,#000_65%,transparent_100%)]" />
+        <div className="lg-hide-neon absolute top-1/4 -left-32 w-[520px] h-[520px] bg-accent-web/8 rounded-full blur-[140px]" />
+        <div className="lg-hide-neon absolute bottom-1/4 -right-32 w-[520px] h-[520px] bg-accent-ai/8 rounded-full blur-[140px]" />
+        <div className="lg-hide-neon absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_45%,#000_65%,transparent_100%)]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">

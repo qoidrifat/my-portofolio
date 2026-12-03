@@ -224,12 +224,13 @@ export default function HeroDeveloperPass() {
             {/* FRONT FACE — Developer ID Pass                                */}
             {/* ══════════════════════════════════════════════════════════════ */}
             <div
+              data-liquid-scene="dark"
               aria-hidden={flipped}
               style={{
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
               }}
-              className={`lg-sheet col-start-1 row-start-1 relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0c0d11] p-5 sm:p-6 shadow-[0_24px_70px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col justify-between min-h-[452px] transition-opacity duration-200 ${
+              className={`lg-scene col-start-1 row-start-1 relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0c0d11] p-5 sm:p-6 shadow-[0_24px_70px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col justify-between min-h-[452px] transition-opacity duration-200 ${
                 flipped ? 'pointer-events-none' : 'pointer-events-auto'
               } ${reduced && flipped ? 'opacity-0' : 'opacity-100'}`}
             >
@@ -369,13 +370,14 @@ export default function HeroDeveloperPass() {
             {/* BACK FACE — Recruiter Quick-Sheet                             */}
             {/* ══════════════════════════════════════════════════════════════ */}
             <div
+              data-liquid-scene="dark"
               aria-hidden={!flipped}
               style={{
                 transform: reduced ? undefined : 'rotateY(180deg)',
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
               }}
-              className={`lg-sheet col-start-1 row-start-1 relative overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0c0d11] p-5 sm:p-6 shadow-[0_24px_70px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col justify-between min-h-[452px] transition-opacity duration-200 ${
+              className={`lg-scene col-start-1 row-start-1 relative overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0c0d11] p-5 sm:p-6 shadow-[0_24px_70px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col justify-between min-h-[452px] transition-opacity duration-200 ${
                 flipped ? 'pointer-events-auto' : 'pointer-events-none'
               } ${reduced && !flipped ? 'opacity-0' : 'opacity-100'}`}
             >

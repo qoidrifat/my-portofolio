@@ -251,7 +251,10 @@ export default function NaraChatPanel({ open, onClose, onStateChange, seed = nul
                   <div key={i} className="flex justify-end">
                     <div
                       className="lg-pill max-w-[85%] rounded-[10px] rounded-br-[4px] border border-transparent px-2.5 py-1.5 text-[12px] font-medium leading-[1.4]"
-                      style={{ background: 'var(--nara-user-bubble, #1C1C20)', color: SURFACE.userBubbleText }}
+                      style={{
+                        background: 'var(--nara-user-bubble, #1C1C20)',
+                        color: `var(--nara-user-bubble-text, ${SURFACE.userBubbleText})`,
+                      }}
                     >
                       {m.content}
                     </div>
@@ -273,7 +276,7 @@ export default function NaraChatPanel({ open, onClose, onStateChange, seed = nul
                 <div key={i} className="flex justify-start">
                   <div
                     className="max-w-[92%] text-[12.5px] font-medium leading-[1.45]"
-                    style={{ color: SURFACE.answerText }}
+                    style={{ color: `var(--nara-answer-text, ${SURFACE.answerText})` }}
                   >
                     {isFresh && (
                       <ThoughtFor

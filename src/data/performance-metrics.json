@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T11:31:46.397Z",
+  "generatedAt": "2026-12-03T11:57:14.227Z",
   "buildTime": "< 10s",
   "bundles": [
     {
@@ -15,20 +15,20 @@
       "type": "js"
     },
     {
+      "name": "index.css",
+      "size": 102649,
+      "sizeLabel": "100.2 KB",
+      "type": "css"
+    },
+    {
       "name": "index.js",
-      "size": 97789,
+      "size": 97800,
       "sizeLabel": "95.5 KB",
       "type": "js"
     },
     {
-      "name": "index.css",
-      "size": 97416,
-      "sizeLabel": "95.1 KB",
-      "type": "css"
-    },
-    {
       "name": "CommandPalette.js",
-      "size": 54968,
+      "size": 54977,
       "sizeLabel": "53.7 KB",
       "type": "js"
     },
@@ -52,7 +52,7 @@
     },
     {
       "name": "HomeBelowFold.js",
-      "size": 41026,
+      "size": 41080,
       "sizeLabel": "40.1 KB",
       "type": "js"
     },
@@ -76,26 +76,26 @@
     },
     {
       "name": "ProjectCaseStudy.js",
-      "size": 27730,
-      "sizeLabel": "27.1 KB",
+      "size": 27815,
+      "sizeLabel": "27.2 KB",
       "type": "js"
     },
     {
       "name": "PortfolioIntro.js",
-      "size": 27110,
+      "size": 27137,
       "sizeLabel": "26.5 KB",
       "type": "js"
     },
     {
       "name": "ProjectSection.js",
-      "size": 26385,
+      "size": 26447,
       "sizeLabel": "25.8 KB",
       "type": "js"
     },
     {
       "name": "NaraWidget.js",
-      "size": 23963,
-      "sizeLabel": "23.4 KB",
+      "size": 24041,
+      "sizeLabel": "23.5 KB",
       "type": "js"
     },
     {
@@ -106,21 +106,21 @@
     },
     {
       "name": "TerminalEasterEgg.js",
-      "size": 7337,
+      "size": 7364,
       "sizeLabel": "7.2 KB",
       "type": "js"
     }
   ],
   "summary": {
-    "totalJsSize": 910363,
-    "totalJsSizeLabel": "889.0 KB",
-    "totalCssSize": 97416,
-    "totalCssSizeLabel": "95.1 KB",
-    "totalPageSize": 1017128,
-    "totalPageSizeLabel": "993.3 KB",
+    "totalJsSize": 910716,
+    "totalJsSizeLabel": "889.4 KB",
+    "totalCssSize": 102649,
+    "totalCssSizeLabel": "100.2 KB",
+    "totalPageSize": 1022714,
+    "totalPageSizeLabel": "998.7 KB",
     "totalBundles": 18,
     "totalSourceFiles": 73,
-    "totalLinesOfCode": 16779,
+    "totalLinesOfCode": 16884,
     "jsxComponents": 51
   },
   "scoresEstimated": {

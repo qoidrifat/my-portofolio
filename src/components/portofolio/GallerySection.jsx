@@ -242,7 +242,7 @@ export default function GallerySection() {
               <div className="absolute inset-0 bg-zinc-950/20 group-hover:bg-zinc-950/40 transition-colors duration-500" />
               
               {/* Floating label */}
-              <div className="absolute bottom-6 left-6 right-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 z-20">
+              <div data-liquid-scene="dark" className="absolute bottom-6 left-6 right-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 z-20">
                 <div className="lg-control px-4 py-3 bg-white/10 backdrop-blur-xl border border-white/10 rounded-2xl flex items-center justify-between">
                   <span className="text-xs font-bold text-white uppercase tracking-wider">{getAlt(photo)}</span>
                   <ZoomIn className="w-4 h-4 text-white/50" aria-hidden="true" />
@@ -279,6 +279,7 @@ export default function GallerySection() {
         {selectedImage && (
           <motion.div
             ref={lightboxRef}
+            data-liquid-scene="dark"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

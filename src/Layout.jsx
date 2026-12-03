@@ -11,29 +11,6 @@ const NaraWidget = lazy(() => import('@/components/nara/NaraWidget'));
 import { useTheme, THEMES, MATERIALS } from '@/lib/ThemeContext';
 import { useLanguage } from '@/lib/LanguageContext';
 
-/**
- * Progressive SVG displacement filter for Chromium desktop Liquid Glass lensing.
- * Rendered only when Liquid Glass is active and reduced-motion is off.
- */
-function LiquidGlassFilter() {
-  return (
-    <svg
-      width="0"
-      height="0"
-      aria-hidden="true"
-      className="pointer-events-none fixed opacity-0"
-    >
-      <defs>
-        <filter id="lg-refract" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.012" numOctaves="2" seed="3" result="noise" />
-          <feGaussianBlur in="noise" stdDeviation="2.5" result="softNoise" />
-          <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="10" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </defs>
-    </svg>
-  );
-}
-
 const NAV_TRANSLATIONS = {
   en: { Home: 'Home', About: 'About', Journey: 'Journey', Projects: 'Projects', Skills: 'Skills', Gallery: 'Gallery', GitHub: 'GitHub', Contact: 'Contact' },
   id: { Home: 'Beranda', About: 'Tentang', Journey: 'Jejak', Projects: 'Proyek', Skills: 'Keahlian', Gallery: 'Galeri', GitHub: 'GitHub', Contact: 'Kontak' },
@@ -95,44 +72,18 @@ export default function Layout({ children }) {
 
   return (
     <div className="lg-canvas min-h-screen bg-zinc-950 text-white font-inter">
-      {/* Chromium desktop progressive SVG refraction filter (Liquid Glass only) */}
-      {isLiquidGlass && !shouldReduceMotion && <LiquidGlassFilter />}
-
-      {/* Background gradient mesh — elevated luminous aurora in Liquid Glass mode */}
+      {/* Background — Warm Paper contour canvas + Deep Sea horizon accent in Liquid Glass; dark orbs in Standard */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
         {isLiquidGlass ? (
-          <>
-            <div
-              className="absolute -top-24 left-1/4 rounded-full opacity-25"
-              style={{
-                width: '36rem',
-                height: '36rem',
-                filter: 'blur(120px)',
-                background: 'radial-gradient(circle, hsl(var(--accent-web)) 0%, transparent 70%)',
-                animation: shouldReduceMotion ? 'none' : 'bgBreathe2 14s ease-in-out infinite',
-              }}
-            />
-            <div
-              className="absolute bottom-1/4 rounded-full opacity-20"
-              style={{
-                right: '20%',
-                width: '34rem',
-                height: '34rem',
-                filter: 'blur(130px)',
-                background: 'radial-gradient(circle, hsl(var(--accent-ai)) 0%, transparent 70%)',
-                animation: shouldReduceMotion ? 'none' : 'bgBreathe3 18s ease-in-out infinite',
-              }}
-            />
-            <div
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-15"
-              style={{
-                width: '42rem',
-                height: '28rem',
-                filter: 'blur(140px)',
-                background: 'radial-gradient(ellipse, rgba(186,230,253,0.45) 0%, hsl(var(--accent-web) / 0.25) 45%, transparent 75%)',
-              }}
-            />
-          </>
+          <div
+            className="lg-scene absolute top-0 left-0 right-0"
+            style={{
+              height: '18rem',
+              opacity: 0.14,
+              WebkitMaskImage: 'linear-gradient(180deg, #000 0%, transparent 100%)',
+              maskImage: 'linear-gradient(180deg, #000 0%, transparent 100%)',
+            }}
+          />
         ) : (
           <>
             <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent-web/10 rounded-full blur-3xl" />
@@ -154,27 +105,27 @@ export default function Layout({ children }) {
           paddingTop: 'env(safe-area-inset-top, 0px)',
           background: isScrolled
             ? isLiquidGlass
-              ? 'linear-gradient(180deg, rgba(15, 23, 42, 0.56) 0%, rgba(7, 11, 24, 0.42) 100%)'
+              ? 'rgba(243, 242, 237, 0.78)'
               : 'rgba(9, 9, 11, 0.82)'
             : 'transparent',
           backdropFilter: isScrolled
             ? isLiquidGlass
-              ? 'blur(24px) saturate(200%) brightness(1.05)'
+              ? 'blur(10px)'
               : 'blur(16px) saturate(180%)'
             : 'none',
           WebkitBackdropFilter: isScrolled
             ? isLiquidGlass
-              ? 'blur(24px) saturate(200%) brightness(1.05)'
+              ? 'blur(10px)'
               : 'blur(16px) saturate(180%)'
             : 'none',
           borderBottom: isScrolled
             ? isLiquidGlass
-              ? '1px solid rgba(255,255,255,0.16)'
+              ? '1px solid rgba(32, 41, 41, 0.12)'
               : '1px solid rgba(255,255,255,0.06)'
             : '1px solid transparent',
           boxShadow: isScrolled
             ? isLiquidGlass
-              ? 'inset 0 -1px 0 rgba(255,255,255,0.08), 0 8px 36px rgba(2,6,23,0.45)'
+              ? 'inset 0 1px 0 rgba(255,255,255,0.78), 0 8px 24px rgba(19, 37, 41, 0.08)'
               : '0 1px 40px rgba(0,0,0,0.3)'
             : 'none',
         }}
@@ -192,8 +143,8 @@ export default function Layout({ children }) {
             whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
           >
             <div className="relative">
-              <div className="absolute -inset-1 bg-gradient-to-r from-accent-web to-accent-ai rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
-              <OptimizedImage src={profile.brand.dark} alt="QoidLab Logo" loading="eager" className="relative h-8 sm:h-9 w-auto" />
+              <div className="lg-hide-neon absolute -inset-1 bg-gradient-to-r from-accent-web to-accent-ai rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+              <OptimizedImage src={isLiquidGlass ? profile.brand.light : profile.brand.dark} alt="QoidLab Logo" loading="eager" className="relative h-8 sm:h-9 w-auto" />
             </div>
           </motion.a>
         }
