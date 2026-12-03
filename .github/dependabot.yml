@@ -21,7 +21,7 @@ updates:
         dependency-type: production
         update-types:
           - patch
-    # Hold major upgrades that break plugin peerDeps or diverge from Node 24 runtime.
+    # Hold breaking major upgrades that require planned migrations or break peerDeps.
     ignore:
       - dependency-name: vite
         update-types:
@@ -30,6 +30,24 @@ updates:
         versions:
           - ">= 25.0.0"
       - dependency-name: "@testing-library/jest-dom"
+        update-types:
+          - version-update:semver-major
+      - dependency-name: react
+        update-types:
+          - version-update:semver-major
+      - dependency-name: react-dom
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "@types/react"
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "@types/react-dom"
+        update-types:
+          - version-update:semver-major
+      - dependency-name: lucide-react
+        update-types:
+          - version-update:semver-major
+      - dependency-name: tailwindcss
         update-types:
           - version-update:semver-major
 
