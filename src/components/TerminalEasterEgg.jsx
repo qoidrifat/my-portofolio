@@ -247,6 +247,7 @@ export default function TerminalEasterEgg() {
           {/* Terminal — a real emulator pane, not an app window */}
           { }
           <motion.div
+            data-liquid-scene="dark"
             initial={reduced ? false : { opacity: 0, y: 14, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.99 }}

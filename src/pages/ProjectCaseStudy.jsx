@@ -132,7 +132,7 @@ export default function ProjectCaseStudy() {
       <div className="lg-canvas min-h-screen flex items-center justify-center bg-zinc-950 px-6">
         <div className="lg-sheet rounded-3xl p-8 text-center max-w-md w-full">
           <div className="flex justify-center mb-6">
-            <img src={profile.brand.dark} alt="QoidLab" className="h-9 w-auto" />
+            <img src={isLiquidGlass ? profile.brand.light : profile.brand.dark} alt="QoidLab" className="h-9 w-auto" />
           </div>
           <div className="text-8xl font-black text-zinc-800 mb-6">404</div>
           <h1 className="text-2xl font-bold text-white mb-3">{t.notFoundTitle}</h1>
@@ -164,7 +164,7 @@ export default function ProjectCaseStudy() {
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-4">
               <Link to="/" aria-label="QoidLab Home" className="shrink-0">
-                <img src={profile.brand.dark} alt="QoidLab Logo" className="h-7 w-auto" />
+                <img src={isLiquidGlass ? profile.brand.light : profile.brand.dark} alt="QoidLab Logo" className="h-7 w-auto" />
               </Link>
               <span className="h-4 w-px bg-white/10 hidden sm:block" aria-hidden="true" />
               <Link
@@ -222,8 +222,8 @@ export default function ProjectCaseStudy() {
       {/* ── Hero ── */}
       <section className="relative pt-16">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 -left-32 w-[600px] h-[600px] bg-accent-web/8 rounded-full blur-[180px]" />
-          <div className="absolute bottom-0 -right-32 w-[500px] h-[500px] bg-purple-500/8 rounded-full blur-[150px]" />
+          <div className="lg-hide-neon absolute top-1/4 -left-32 w-[600px] h-[600px] bg-accent-web/8 rounded-full blur-[180px]" />
+          <div className="lg-hide-neon absolute bottom-0 -right-32 w-[500px] h-[500px] bg-purple-500/8 rounded-full blur-[150px]" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 md:pt-20 pb-0 relative">
@@ -531,7 +531,7 @@ export default function ProjectCaseStudy() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {project.screenshots.map((shot) => (
-                    <div key={shot.src} className="lg-card group relative rounded-2xl overflow-hidden border border-white/[0.06] bg-zinc-950">
+                    <div key={shot.src} data-liquid-scene="dark" className="lg-card group relative rounded-2xl overflow-hidden border border-white/[0.06] bg-zinc-950">
                       <img
                         src={shot.src}
                         alt={shot.label}

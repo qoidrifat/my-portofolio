@@ -270,11 +270,15 @@ export default function CommandPalette() {
                 aria-modal="true"
                 aria-label={t.ariaLabel}
                 className="lg-sheet relative overflow-hidden rounded-2xl border border-white/[0.08] shadow-2xl"
-                style={{
-                  background: 'rgba(9, 9, 11, 0.92)',
-                  backdropFilter: 'blur(32px) saturate(180%)',
-                  WebkitBackdropFilter: 'blur(32px) saturate(180%)',
-                }}
+                style={
+                  isLiquidGlass
+                    ? undefined
+                    : {
+                        background: 'rgba(9, 9, 11, 0.92)',
+                        backdropFilter: 'blur(32px) saturate(180%)',
+                        WebkitBackdropFilter: 'blur(32px) saturate(180%)',
+                      }
+                }
               >
                 <CommandPrimitive className="bg-transparent">
                   <div className="flex items-center border-b border-white/[0.06] px-4">

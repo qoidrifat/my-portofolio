@@ -313,7 +313,7 @@ const ProjectModal = ({ project: rawProject, onClose }) => {
           </button>
 
           {/* ── Left: Gallery / Visual ── */}
-          <div className="relative w-full md:w-[45%] h-56 md:h-auto overflow-hidden bg-zinc-950 shrink-0 group">
+          <div data-liquid-scene="dark" className="relative w-full md:w-[45%] h-56 md:h-auto overflow-hidden bg-zinc-950 shrink-0 group">
             {/* Image display */}
             <AnimatePresence mode="wait">
               <motion.div

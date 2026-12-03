@@ -35,6 +35,97 @@ const MATERIAL_STORAGE_KEY = 'portfolio-surface-material';
 const DEFAULT_THEME = 'blue';
 const DEFAULT_MATERIAL = 'standard';
 
+/**
+ * Generates an analytic Snell curved-rim displacement map (PNG data URL) for
+ * Chromium SVG backdrop refraction (#lg-refract):
+ * - Neutral rgb(128, 128, 0) flat center (undistorted foreground & content)
+ * - Smooth Snell refraction profile across the outer rounded-capsule rim
+ * Runs once lazily when Liquid Glass is active; zero external assets, CSP-safe.
+ */
+let cachedSnellMapUrl = null;
+function getSnellDisplacementMapUrl() {
+  if (cachedSnellMapUrl) return cachedSnellMapUrl;
+  if (typeof document === 'undefined' || (typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent))) {
+    return '';
+  }
+  try {
+    const w = 128;
+    const h = 64;
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return '';
+    const img = ctx.createImageData(w, h);
+    const data = img.data;
+    const r = h * 0.5; // full capsule endcap radius
+    const rim = 14;    // optical bevel width in map pixels
+    const halfW = w * 0.5;
+    const halfH = h * 0.5;
+    const innerHalfW = halfW - r;
+
+    for (let y = 0; y < h; y++) {
+      const py = y + 0.5 - halfH;
+      for (let x = 0; x < w; x++) {
+        const px = x + 0.5 - halfW;
+        // Rounded-capsule signed distance & analytic inward normal
+        const qx = Math.max(Math.abs(px) - innerHalfW, 0);
+        const qy = Math.abs(py);
+        const len = Math.hypot(qx, qy);
+        const distFromEdge = r - len; // > 0 inside capsule
+
+        let dx = 0;
+        let dy = 0;
+        if (distFromEdge > 0 && distFromEdge < rim && len > 0.0001) {
+          // Smooth convex Snell rim profile: 0 at inner rim boundary -> peak near outer bevel
+          const t = 1 - distFromEdge / rim;
+          const profile = Math.sin(t * Math.PI * 0.5) * (1 - 0.18 * t * t);
+          const nx = (qx / len) * (px < 0 ? -1 : 1);
+          const ny = (qy / len) * (py < 0 ? -1 : 1);
+          dx = -nx * profile;
+          dy = -ny * profile;
+        }
+
+        const idx = (y * w + x) * 4;
+        data[idx] = Math.round(128 + dx * 120);     // R: X displacement
+        data[idx + 1] = Math.round(128 + dy * 120); // G: Y displacement
+        data[idx + 2] = 128;
+        data[idx + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    cachedSnellMapUrl = canvas.toDataURL('image/png');
+    return cachedSnellMapUrl;
+  } catch {
+    return '';
+  }
+}
+
+function LiquidGlassOptics() {
+  const [mapUrl, setMapUrl] = useState('');
+  useEffect(() => {
+    const url = getSnellDisplacementMapUrl();
+    if (url) setMapUrl(url);
+  }, []);
+  if (!mapUrl) return null;
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      width="0"
+      height="0"
+      style={{ position: 'fixed', width: 0, height: 0, pointerEvents: 'none', overflow: 'hidden' }}
+    >
+      <defs>
+        <filter id="lg-refract" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+          <feImage href={mapUrl} x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="lensMap" />
+          <feDisplacementMap in="SourceGraphic" in2="lensMap" scale="16" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+  );
+}
+
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
@@ -105,7 +196,7 @@ export function ThemeProvider({ children }) {
     document.documentElement.setAttribute('data-material', materialId);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', materialId === 'liquid-glass' ? '#050814' : '#09090b');
+      metaTheme.setAttribute('content', materialId === 'liquid-glass' ? '#f3f2ed' : '#09090b');
     }
     try {
       localStorage.setItem(MATERIAL_STORAGE_KEY, materialId);
@@ -120,10 +211,10 @@ export function ThemeProvider({ children }) {
         title: (
           <span className="flex items-center gap-2">
             <span
-              className="inline-block w-3.5 h-3.5 rounded-full border border-white/40"
+              className="inline-block w-3.5 h-3.5 rounded-full border border-white/60"
               style={{
                 background: isGlass
-                  ? 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), hsl(var(--accent-web) / 0.7) 55%, hsl(var(--accent-ai) / 0.85))'
+                  ? 'radial-gradient(circle at 30% 30%, #ffffff, #e4efeb 52%, #25414a)'
                   : '#27272a',
               }}
             />
@@ -200,6 +291,7 @@ export function ThemeProvider({ children }) {
 
   return (
     <ThemeContext.Provider value={value}>
+      {isLiquidGlass && <LiquidGlassOptics />}
       {children}
     </ThemeContext.Provider>
   );

@@ -29,9 +29,9 @@
     },
     {
       "resource": "total-css",
-      "budget": 100000,
+      "budget": 108000,
       "unit": "bytes",
-      "description": "Total CSS shipped. Raised 2026-12-03 from 95000 to 100000 (matching largest-css-chunk) after adding the orthogonal [data-material=\"liquid-glass\"] optical surface system (~2.8 KB raw / ~0.5 KB gzip) with WCAG prefers-reduced-transparency fallbacks."
+      "description": "Total CSS shipped. Raised 2026-12-03 from 100000 to 108000 (~17.3 KB gzip) after adopting StyleKit's mixed-theme Liquid Glass system (Warm Paper #F3F2ED + Deep Sea #25414A + Solid #FCFCFA reading cards + full dark-to-light contrast adaptation + Snell SVG refraction + WCAG fallbacks)."
     },
     {
       "resource": "largest-js-chunk",
@@ -41,9 +41,9 @@
     },
     {
       "resource": "largest-css-chunk",
-      "budget": 100000,
+      "budget": 108000,
       "unit": "bytes",
-      "description": "Largest CSS chunk. Baseline 85 KB + 17% margin. Single CSS file is acceptable for the design system scope."
+      "description": "Largest CSS chunk. Aligned with total-css (108000 bytes / ~17.3 KB gzip) for the dual Standard + StyleKit Liquid Glass design system."
     },
     {
       "resource": "bundle-count",
