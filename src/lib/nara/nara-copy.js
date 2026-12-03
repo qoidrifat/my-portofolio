@@ -14,7 +14,7 @@ export const COPY = Object.freeze({
     // Proactive nudges, one per section, shown at most a few times a session.
     sectionPrompts: {
       journey: {
-        text: "I can walk you through the timeline — roles, years, and what changed.",
+        text: 'I can walk you through the timeline: roles, years, and what changed.',
         question: "What is Qoid's experience timeline?",
       },
       projects: {
@@ -36,7 +36,7 @@ export const COPY = Object.freeze({
     },
     chatTitle: 'NARA',
     chatSubtitle: 'Portfolio Guide',
-    chatIntro: "Hi! I'm NARA. I can answer questions about Qoid's skills, experience, and projects — that's my whole scope.",
+    chatIntro: "Hey, I'm NARA. Ask me anything about Qoid's skills, experience, or projects.",
     inputPlaceholder: 'Ask about skills, projects, experience…',
     inputLabel: 'Ask NARA a question about the portfolio',
     send: 'Send',
@@ -54,11 +54,11 @@ export const COPY = Object.freeze({
     errorGeneric: 'NARA is unavailable right now. Please try again in a moment.',
     errorRateLimited: 'NARA is taking a short break to stay fast for everyone. Please try again in a few minutes.',
     errorBudget: "NARA has reached this month's usage limit. Thank you for understanding!",
-    errorOutOfScope: "I can only answer questions about this portfolio — skills, projects, and how to reach Qoid.",
+    errorOutOfScope: "I only cover Qoid's portfolio, like his skills, projects, and how to reach him.",
     retry: 'Retry',
   }),
   id: Object.freeze({
-    bubbleGreeting: 'Hai! Aku NARA, portfolio guide-nya Qoid. Mau spill project, tech stack, atau fun facts?',
+    bubbleGreeting: 'Hai, aku NARA, guide portfolio Qoid. Mau tanya soal project, tech stack, atau fun facts?',
     bubbleSuggestions: [
       'Apa proyek paling menarik di sini?',
       'Teknologi apa yang dipakai sehari-hari?',
@@ -66,7 +66,7 @@ export const COPY = Object.freeze({
     bubbleLabel: 'Tanya NARA',
     sectionPrompts: {
       journey: {
-        text: 'Aku bisa jelaskan garis waktu kariernya — peran, tahun, dan perubahannya.',
+        text: 'Aku bisa jelasin timeline kariernya, mulai dari peran, tahun, sampai perubahannya.',
         question: 'Bagaimana garis waktu pengalaman Qoid?',
       },
       projects: {
@@ -88,7 +88,7 @@ export const COPY = Object.freeze({
     },
     chatTitle: 'NARA',
     chatSubtitle: 'Pemandu Portfolio',
-    chatIntro: 'Yo! Aku NARA, guide buat portfolio Qoid. Mau tanya soal project, tech stack, pengalaman, kuliah, atau info hiring — langsung gas aja!',
+    chatIntro: 'Yo, aku NARA! Mau tanya soal project, tech stack, pengalaman, kuliah, atau info hiring Qoid, langsung chat aja.',
     inputPlaceholder: 'Tanya soal skill, proyek, pengalaman…',
     inputLabel: 'Ajukan pertanyaan ke NARA tentang portfolio',
     send: 'Kirim',
