@@ -89,7 +89,7 @@ export default function AboutSection() {
           >
             <div className="relative aspect-[4/5] max-w-md mx-auto">
               {/* Main Profile Card */}
-              <div className="relative h-full bg-zinc-900/40 backdrop-blur-2xl border border-white/5 rounded-3xl p-10 overflow-hidden group shadow-2xl">
+              <div className="lg-card relative h-full bg-zinc-900/40 backdrop-blur-2xl border border-white/5 rounded-3xl p-10 overflow-hidden group shadow-2xl">
                 {/* Profile picture frame */}
                 <div className="relative w-48 h-48 mx-auto mb-10 group-hover:scale-[1.02] transition-transform duration-500">
                   <div className="absolute -inset-2 rounded-[2.5rem] bg-accent-web/15 blur-xl" aria-hidden="true" />
@@ -114,7 +114,7 @@ export default function AboutSection() {
 
                 {/* Status indicator */}
                 <div className="mt-10 flex justify-center">
-                  <div className="px-6 py-3 rounded-2xl bg-white/5 border border-white/5 backdrop-blur-sm">
+                  <div className="lg-pill px-6 py-3 rounded-2xl bg-white/5 border border-white/5 backdrop-blur-sm">
                     <div className="flex items-center gap-3">
                       <span className="relative flex h-3 w-3">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -171,7 +171,7 @@ export default function AboutSection() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.5, delay: 0.3 + index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                    className={`group p-6 rounded-2xl bg-white/[0.03] border border-white/[0.06] ${iconRing[iconColor]} transition-all duration-300 hover:border-white/[0.12]`}
+                    className={`lg-card group p-6 rounded-2xl bg-white/[0.03] border border-white/[0.06] ${iconRing[iconColor]} transition-all duration-300 hover:border-white/[0.12]`}
                   >
                     <div className={`w-10 h-10 rounded-xl ${iconBg[iconColor]} flex items-center justify-center mb-4`}>
                       <item.icon className="w-5 h-5" />
@@ -191,7 +191,7 @@ export default function AboutSection() {
               <a
                 href={profile.resumeUrl}
                 download
-                className="group relative inline-flex px-8 py-4 bg-white/5 border border-white/10 rounded-2xl text-white font-bold items-center gap-3 hover:bg-white/10 transition-all overflow-hidden"
+                className="lg-control group relative inline-flex px-8 py-4 bg-white/5 border border-white/10 rounded-2xl text-white font-bold items-center gap-3 hover:bg-white/10 transition-all overflow-hidden"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-accent-web/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 <span>{t.download}</span>

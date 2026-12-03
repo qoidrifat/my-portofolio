@@ -16,7 +16,7 @@ export default function RepoCard({ repo, index, isInView, shouldReduceMotion }) 
       transition={{ duration: 0.4, delay: 0.05 + index * 0.04, ease: [0.16, 1, 0.3, 1] }}
       className="block group outline-none"
     >
-      <div className="p-5 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-accent-web/30 hover:shadow-lg hover:shadow-accent-web/5 transition-all duration-300 h-full relative overflow-hidden group-focus-visible:ring-2 group-focus-visible:ring-accent-web/50">
+      <div className="lg-card p-5 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-accent-web/30 hover:shadow-lg hover:shadow-accent-web/5 transition-all duration-300 h-full relative overflow-hidden group-focus-visible:ring-2 group-focus-visible:ring-accent-web/50">
         {/* Hover accent bar */}
         <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-accent-web/0 via-accent-web/0 to-accent-web/0 group-hover:via-accent-web/40 group-hover:to-transparent transition-all duration-500" />
 

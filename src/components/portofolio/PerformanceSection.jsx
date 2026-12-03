@@ -87,7 +87,7 @@ function FadeIn({ children, delay = 0, className = '' }) {
 // ── Stat card ───────────────────────────────────────────────────────────────
 function StatCard({ icon: Icon, label, value, sub }) {
   return (
-    <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-accent-web/20 hover:bg-white/[0.04] transition-all duration-300">
+    <div className="lg-card p-5 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-accent-web/20 hover:bg-white/[0.04] transition-all duration-300">
       <div className="flex items-center gap-3 mb-3">
         <div className="w-9 h-9 rounded-xl bg-accent-web/10 border border-accent-web/20 flex items-center justify-center">
           <Icon className="w-4 h-4 text-accent-web" />
@@ -226,7 +226,7 @@ export default function PerformanceSection() {
               {t.budgetBadge}
             </span>
           </div>
-          <div className="p-8 rounded-[2rem] bg-white/[0.02] border border-white/[0.06] mb-16">
+          <div className="lg-card p-8 rounded-[2rem] bg-white/[0.02] border border-white/[0.06] mb-16">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <ScoreGauge label={t.performance} score={scores.performance} delay={0.1} />
               <ScoreGauge label={t.accessibility} score={scores.accessibility} delay={0.2} />
@@ -242,7 +242,7 @@ export default function PerformanceSection() {
             <BarChart3 className="w-4 h-4 text-purple-400" />
             {t.bundleBreakdown}
           </h3>
-          <div className="p-6 md:p-8 rounded-[2rem] bg-white/[0.02] border border-white/[0.06] mb-16">
+          <div className="lg-card p-6 md:p-8 rounded-[2rem] bg-white/[0.02] border border-white/[0.06] mb-16">
             {/* Size summary */}
             <div className="flex flex-wrap items-center gap-6 mb-8 pb-6 border-b border-white/[0.06]">
               <div>

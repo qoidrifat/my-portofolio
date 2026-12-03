@@ -29,9 +29,9 @@
     },
     {
       "resource": "total-css",
-      "budget": 95000,
+      "budget": 100000,
       "unit": "bytes",
-      "description": "Total CSS shipped. Baseline 85 KB + 12% margin (~10 KB)."
+      "description": "Total CSS shipped. Raised 2026-12-03 from 95000 to 100000 (matching largest-css-chunk) after adding the orthogonal [data-material=\"liquid-glass\"] optical surface system (~2.8 KB raw / ~0.5 KB gzip) with WCAG prefers-reduced-transparency fallbacks."
     },
     {
       "resource": "largest-js-chunk",

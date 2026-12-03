@@ -245,7 +245,7 @@ export default function NaraWidget({ activeSection = 'hero' }) {
             role="complementary"
             aria-label="NARA suggestion"
             className={
-              'fixed bottom-[7.25rem] right-4 z-[55] w-[min(19rem,calc(100vw-2rem))] ' +
+              'lg-sheet fixed bottom-[7.25rem] right-4 z-[55] w-[min(19rem,calc(100vw-2rem))] ' +
               'rounded-2xl border border-white/10 bg-zinc-900/95 px-4 py-3 shadow-2xl backdrop-blur-md ' +
               'sm:bottom-[8.5rem] sm:right-6'
             }
@@ -277,7 +277,7 @@ export default function NaraWidget({ activeSection = 'hero' }) {
                     key={q}
                     type="button"
                     onClick={() => askQuestion(q)}
-                    className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-left text-[11.5px] leading-snug text-zinc-300 transition-colors hover:border-accent-ai/40 hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
+                    className="lg-pill flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-left text-[11.5px] leading-snug text-zinc-300 transition-colors hover:border-accent-ai/40 hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
                   >
                     <Sparkles className="h-3 w-3 shrink-0 text-accent-ai" aria-hidden="true" />
                     {q}
@@ -302,7 +302,7 @@ export default function NaraWidget({ activeSection = 'hero' }) {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 6 }}
               transition={{ duration: 0.3 }}
-              className="pointer-events-none select-none rounded-full border border-white/15 bg-zinc-900/95 px-3 py-1.5 text-xs font-semibold text-zinc-200 shadow-lg backdrop-blur-sm"
+              className="lg-control pointer-events-none select-none rounded-full border border-white/15 bg-zinc-900/95 px-3 py-1.5 text-xs font-semibold text-zinc-200 shadow-lg backdrop-blur-sm"
             >
               {t.bubbleLabel}
             </motion.span>
@@ -330,7 +330,7 @@ export default function NaraWidget({ activeSection = 'hero' }) {
           />
           {/* The face breathes; the button around it stays still so the
               click target never moves under the pointer. */}
-          <motion.span animate={bob} className="absolute inset-0 block rounded-full">
+          <motion.span animate={bob} className="lg-control lg-refract absolute inset-0 block rounded-full">
             <span className="absolute inset-0 rounded-full bg-gradient-to-br from-[hsl(var(--accent-web))] to-[hsl(var(--accent-ai))]" aria-hidden="true" />
             <span className="absolute inset-[3px] overflow-hidden rounded-full bg-zinc-900">
               <NaraAvatar className="h-full w-full" />

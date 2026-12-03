@@ -13,10 +13,13 @@ import {
   Linkedin,
   MessageCircle,
   Brain,
+  Sparkles,
+  Palette,
 } from 'lucide-react';
 import { profile, navLinks, socials } from '@/lib/profile-data';
 import { projects } from '@/lib/projects-data';
 import { useLanguage } from '@/lib/LanguageContext';
+import { useTheme } from '@/lib/ThemeContext';
 
 const SECTION_LABELS = {
   en: { Home: 'Home', About: 'About', Journey: 'Journey', Projects: 'Projects', Skills: 'Skills', Gallery: 'Gallery', GitHub: 'GitHub', Contact: 'Contact' },
@@ -49,6 +52,10 @@ const PALETTE_COPY = {
     openLinkedinDesc: 'Connect on LinkedIn',
     contactWhatsapp: 'Contact via WhatsApp',
     contactWhatsappDesc: 'Send a message directly',
+    toggleGlass: (isGlass) => (isGlass ? 'Switch to Standard Surface' : 'Enable Liquid Glass Surface'),
+    toggleGlassDesc: 'Toggle Apple-inspired optical glass mode (Ctrl+Shift+G)',
+    cycleAccent: 'Cycle Accent Theme',
+    cycleAccentDesc: 'Switch between Ocean, Royal, Sunset, Forest & Bloom (Ctrl+Shift+T)',
     navHint: 'Navigate',
     openHint: 'Open',
     closeHint: 'Close',
@@ -69,6 +76,10 @@ const PALETTE_COPY = {
     openLinkedinDesc: 'Terhubung di LinkedIn',
     contactWhatsapp: 'Hubungi via WhatsApp',
     contactWhatsappDesc: 'Kirim pesan secara langsung',
+    toggleGlass: (isGlass) => (isGlass ? 'Ganti ke Tampilan Standard' : 'Aktifkan Mode Liquid Glass'),
+    toggleGlassDesc: 'Ganti efek permukaan kaca optik (Ctrl+Shift+G)',
+    cycleAccent: 'Ganti Tema Aksen',
+    cycleAccentDesc: 'Pilih antara Ocean, Royal, Sunset, Forest & Bloom (Ctrl+Shift+T)',
     navHint: 'Navigasi',
     openHint: 'Buka',
     closeHint: 'Tutup',
@@ -77,6 +88,7 @@ const PALETTE_COPY = {
 
 export default function CommandPalette() {
   const { lang } = useLanguage();
+  const { isLiquidGlass, toggleMaterial, cycleTheme } = useTheme();
   const t = PALETTE_COPY[lang] || PALETTE_COPY.en;
   const labels = SECTION_LABELS[lang] || SECTION_LABELS.en;
   const [open, setOpen] = useState(false);
@@ -94,6 +106,20 @@ export default function CommandPalette() {
   });
 
   const quickActions = [
+    {
+      id: 'toggle-liquid-glass',
+      label: t.toggleGlass(isLiquidGlass),
+      description: t.toggleGlassDesc,
+      icon: Sparkles,
+      action: 'toggle-material',
+    },
+    {
+      id: 'cycle-accent-theme',
+      label: t.cycleAccent,
+      description: t.cycleAccentDesc,
+      icon: Palette,
+      action: 'cycle-theme',
+    },
     {
       id: 'download-resume',
       label: t.downloadResume,
@@ -172,6 +198,14 @@ export default function CommandPalette() {
   const handleSelect = useCallback((item) => {
     setOpen(false);
 
+    if (item.action === 'toggle-material') {
+      toggleMaterial();
+      return;
+    }
+    if (item.action === 'cycle-theme') {
+      cycleTheme();
+      return;
+    }
     if (item.action === 'scroll' && item.href) {
       const element = document.querySelector(item.href);
       if (element) {
@@ -203,7 +237,7 @@ export default function CommandPalette() {
         }, 600);
       }
     }
-  }, []);
+  }, [toggleMaterial, cycleTheme]);
 
   return (
     <>
@@ -235,7 +269,7 @@ export default function CommandPalette() {
                 role="dialog"
                 aria-modal="true"
                 aria-label={t.ariaLabel}
-                className="relative overflow-hidden rounded-2xl border border-white/[0.08] shadow-2xl"
+                className="lg-sheet relative overflow-hidden rounded-2xl border border-white/[0.08] shadow-2xl"
                 style={{
                   background: 'rgba(9, 9, 11, 0.92)',
                   backdropFilter: 'blur(32px) saturate(180%)',

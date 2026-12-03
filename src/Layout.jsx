@@ -1,5 +1,5 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
-import { ArrowUp, Search as SearchIcon, TerminalSquare, Palette } from 'lucide-react';
+import { ArrowUp, Search as SearchIcon, TerminalSquare, Palette, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 import { navLinks, socials, profile } from '@/lib/profile-data';
 import OptimizedImage from '@/components/OptimizedImage';
@@ -8,15 +8,38 @@ import { InsetTrayNavbar } from '@/components/ui/inset-tray-navbar';
 import SectionErrorBoundary from '@/components/SectionErrorBoundary';
 const TerminalEasterEgg = lazy(() => import('@/components/TerminalEasterEgg'));
 const NaraWidget = lazy(() => import('@/components/nara/NaraWidget'));
-import { useTheme, THEMES } from '@/lib/ThemeContext';
+import { useTheme, THEMES, MATERIALS } from '@/lib/ThemeContext';
 import { useLanguage } from '@/lib/LanguageContext';
+
+/**
+ * Progressive SVG displacement filter for Chromium desktop Liquid Glass lensing.
+ * Rendered only when Liquid Glass is active and reduced-motion is off.
+ */
+function LiquidGlassFilter() {
+  return (
+    <svg
+      width="0"
+      height="0"
+      aria-hidden="true"
+      className="pointer-events-none fixed opacity-0"
+    >
+      <defs>
+        <filter id="lg-refract" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.012" numOctaves="2" seed="3" result="noise" />
+          <feGaussianBlur in="noise" stdDeviation="2.5" result="softNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="10" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+  );
+}
 
 const NAV_TRANSLATIONS = {
   en: { Home: 'Home', About: 'About', Journey: 'Journey', Projects: 'Projects', Skills: 'Skills', Gallery: 'Gallery', GitHub: 'GitHub', Contact: 'Contact' },
   id: { Home: 'Beranda', About: 'Tentang', Journey: 'Jejak', Projects: 'Proyek', Skills: 'Keahlian', Gallery: 'Galeri', GitHub: 'GitHub', Contact: 'Kontak' },
 };
 export default function Layout({ children }) {
-  const { cycleTheme, setTheme, currentTheme } = useTheme();
+  const { cycleTheme, setTheme, currentTheme, material, isLiquidGlass, setMaterial, toggleMaterial } = useTheme();
   const { lang, setLang } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -71,11 +94,51 @@ export default function Layout({ children }) {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white font-inter">
-      {/* Background gradient mesh — dual-accent system */}
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent-web/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent-ai/5 rounded-full blur-3xl" />
+    <div className="lg-canvas min-h-screen bg-zinc-950 text-white font-inter">
+      {/* Chromium desktop progressive SVG refraction filter (Liquid Glass only) */}
+      {isLiquidGlass && !shouldReduceMotion && <LiquidGlassFilter />}
+
+      {/* Background gradient mesh — elevated luminous aurora in Liquid Glass mode */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        {isLiquidGlass ? (
+          <>
+            <div
+              className="absolute -top-24 left-1/4 rounded-full opacity-25"
+              style={{
+                width: '36rem',
+                height: '36rem',
+                filter: 'blur(120px)',
+                background: 'radial-gradient(circle, hsl(var(--accent-web)) 0%, transparent 70%)',
+                animation: shouldReduceMotion ? 'none' : 'bgBreathe2 14s ease-in-out infinite',
+              }}
+            />
+            <div
+              className="absolute bottom-1/4 rounded-full opacity-20"
+              style={{
+                right: '20%',
+                width: '34rem',
+                height: '34rem',
+                filter: 'blur(130px)',
+                background: 'radial-gradient(circle, hsl(var(--accent-ai)) 0%, transparent 70%)',
+                animation: shouldReduceMotion ? 'none' : 'bgBreathe3 18s ease-in-out infinite',
+              }}
+            />
+            <div
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-15"
+              style={{
+                width: '42rem',
+                height: '28rem',
+                filter: 'blur(140px)',
+                background: 'radial-gradient(ellipse, rgba(186,230,253,0.45) 0%, hsl(var(--accent-web) / 0.25) 45%, transparent 75%)',
+              }}
+            />
+          </>
+        ) : (
+          <>
+            <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent-web/10 rounded-full blur-3xl" />
+            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent-ai/5 rounded-full blur-3xl" />
+          </>
+        )}
       </div>
 
       {/* Navbar — Inset-Tray Navbar with smooth sliding raised pill & mobile tray drawer */}
@@ -83,16 +146,37 @@ export default function Layout({ children }) {
         align="center"
         maxWidth={1280}
         height={isScrolled ? 56 : 64}
+        className={isScrolled ? 'lg-scroll-edge' : ''}
         menuLabel={lang === 'id' ? 'Menu navigasi' : 'Navigation menu'}
         closeMenuLabel={lang === 'id' ? 'Tutup menu navigasi' : 'Close navigation menu'}
         navStyle={{
           transition: 'background 400ms cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 400ms cubic-bezier(0.22, 1, 0.36, 1), border-color 400ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 400ms cubic-bezier(0.22, 1, 0.36, 1), padding 400ms cubic-bezier(0.22, 1, 0.36, 1)',
           paddingTop: 'env(safe-area-inset-top, 0px)',
-          background: isScrolled ? 'rgba(9, 9, 11, 0.82)' : 'transparent',
-          backdropFilter: isScrolled ? 'blur(16px) saturate(180%)' : 'none',
-          WebkitBackdropFilter: isScrolled ? 'blur(16px) saturate(180%)' : 'none',
-          borderBottom: isScrolled ? '1px solid rgba(255,255,255,0.06)' : '1px solid transparent',
-          boxShadow: isScrolled ? '0 1px 40px rgba(0,0,0,0.3)' : 'none',
+          background: isScrolled
+            ? isLiquidGlass
+              ? 'linear-gradient(180deg, rgba(15, 23, 42, 0.56) 0%, rgba(7, 11, 24, 0.42) 100%)'
+              : 'rgba(9, 9, 11, 0.82)'
+            : 'transparent',
+          backdropFilter: isScrolled
+            ? isLiquidGlass
+              ? 'blur(24px) saturate(200%) brightness(1.05)'
+              : 'blur(16px) saturate(180%)'
+            : 'none',
+          WebkitBackdropFilter: isScrolled
+            ? isLiquidGlass
+              ? 'blur(24px) saturate(200%) brightness(1.05)'
+              : 'blur(16px) saturate(180%)'
+            : 'none',
+          borderBottom: isScrolled
+            ? isLiquidGlass
+              ? '1px solid rgba(255,255,255,0.16)'
+              : '1px solid rgba(255,255,255,0.06)'
+            : '1px solid transparent',
+          boxShadow: isScrolled
+            ? isLiquidGlass
+              ? 'inset 0 -1px 0 rgba(255,255,255,0.08), 0 8px 36px rgba(2,6,23,0.45)'
+              : '0 1px 40px rgba(0,0,0,0.3)'
+            : 'none',
         }}
         topSlot={
           <motion.div
@@ -123,7 +207,7 @@ export default function Layout({ children }) {
         rightSlot={
           <div className="hidden lg:flex items-center gap-2">
             {/* Language Selector */}
-            <div className="flex items-center p-0.5 rounded-full bg-white/5 border border-border-soft text-xs font-mono">
+            <div className="lg-control flex items-center p-0.5 rounded-full bg-white/5 border border-border-soft text-xs font-mono">
               <button
                 type="button"
                 onClick={() => setLang('en')}
@@ -150,10 +234,10 @@ export default function Layout({ children }) {
               </button>
             </div>
 
-            {/* Theme Toggle */}
+            {/* Theme Accent Toggle */}
             <motion.button
               onClick={cycleTheme}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/5 border border-border-soft text-text-muted hover:text-white hover:bg-white/10 transition-colors group relative"
+              className="lg-control flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/5 border border-border-soft text-text-muted hover:text-white hover:bg-white/10 transition-colors group relative"
               whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
               whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
               aria-label={lang === 'id' ? `Tema aktif: ${currentTheme.label}. Klik untuk mengganti.` : `Current theme: ${currentTheme.label}. Click to cycle.`}
@@ -171,9 +255,35 @@ export default function Layout({ children }) {
               </div>
             </motion.button>
 
+            {/* Surface Material Toggle — Standard ↔ Liquid Glass */}
+            <motion.button
+              type="button"
+              onClick={toggleMaterial}
+              aria-pressed={isLiquidGlass}
+              className={`lg-control flex items-center justify-center p-2 rounded-full border transition-colors ${
+                isLiquidGlass
+                  ? 'border-white/30 text-white bg-white/15'
+                  : 'bg-white/5 border-border-soft text-text-muted hover:text-white hover:bg-white/10'
+              }`}
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+              aria-label={
+                lang === 'id'
+                  ? `Mode tampilan: ${isLiquidGlass ? 'Liquid Glass' : 'Standard'}. Klik untuk mengganti.`
+                  : `Surface mode: ${isLiquidGlass ? 'Liquid Glass' : 'Standard'}. Click to toggle.`
+              }
+              title={
+                lang === 'id'
+                  ? `Tampilan: ${isLiquidGlass ? 'Liquid Glass' : 'Standard'} (Ctrl+Shift+G)`
+                  : `Surface: ${isLiquidGlass ? 'Liquid Glass' : 'Standard'} (Ctrl+Shift+G)`
+              }
+            >
+              <Sparkles className={`w-4 h-4 ${isLiquidGlass ? 'text-accent-web' : ''}`} aria-hidden="true" />
+            </motion.button>
+
             <motion.button
               onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/5 border border-border-soft text-text-muted text-xs font-medium hover:bg-white/10 hover:text-white transition-colors"
+              className="lg-control flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/5 border border-border-soft text-text-muted text-xs font-medium hover:bg-white/10 hover:text-white transition-colors"
               whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
               whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
               aria-label={lang === 'id' ? 'Buka palet perintah' : 'Open command palette'}
@@ -186,7 +296,7 @@ export default function Layout({ children }) {
             <motion.a
               href="#contact"
               onClick={(e) => { e.preventDefault(); scrollToSection('#contact'); }}
-              className="relative inline-flex items-center justify-center px-5 py-2 overflow-hidden text-xs font-semibold text-white transition-all duration-300 bg-[hsl(var(--accent-web-btn))] rounded-full hover:brightness-110 group whitespace-nowrap"
+              className="lg-cta relative inline-flex items-center justify-center px-5 py-2 overflow-hidden text-xs font-semibold text-white transition-all duration-300 bg-[hsl(var(--accent-web-btn))] rounded-full hover:brightness-110 group whitespace-nowrap"
               whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
               whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
             >
@@ -224,12 +334,37 @@ export default function Layout({ children }) {
               </div>
             </div>
 
+            {/* Surface material toggle — mobile drawer */}
+            <div className="flex items-center justify-between px-3 py-1.5 border-t border-white/5">
+              <div className="flex items-center gap-2 text-zinc-400 text-xs font-medium">
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{lang === 'id' ? 'Tampilan' : 'Surface'}</span>
+              </div>
+              <div className="lg-control flex items-center p-0.5 rounded-full bg-white/5 border border-border-soft text-[11px] font-medium">
+                {MATERIALS.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setMaterial(m.id)}
+                    aria-pressed={material === m.id}
+                    className={`px-2.5 py-1 rounded-full transition-all ${
+                      material === m.id
+                        ? 'lg-pill bg-accent-web text-accent-web-foreground font-semibold'
+                        : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* Language switcher — mobile drawer */}
             <div className="flex items-center justify-between px-3 py-1.5 border-t border-white/5">
               <span className="text-zinc-400 text-xs font-medium">
                 {lang === 'id' ? 'Bahasa' : 'Language'}
               </span>
-              <div className="flex items-center p-0.5 rounded-full bg-white/5 border border-border-soft text-xs font-mono">
+              <div className="lg-control flex items-center p-0.5 rounded-full bg-white/5 border border-border-soft text-xs font-mono">
                 <button
                   type="button"
                   onClick={() => setLang('en')}
@@ -260,7 +395,7 @@ export default function Layout({ children }) {
               href="#contact"
               data-close-drawer=""
               onClick={(e) => { e.preventDefault(); scrollToSection('#contact'); }}
-              className="block mt-1 px-4 py-2.5 bg-[hsl(var(--accent-web-btn))] hover:brightness-110 rounded-xl text-sm font-semibold text-center text-white transition-all"
+              className="lg-cta block mt-1 px-4 py-2.5 bg-[hsl(var(--accent-web-btn))] hover:brightness-110 rounded-xl text-sm font-semibold text-center text-white transition-all"
             >
               {lang === 'id' ? 'Mari Bicara' : "Let's Talk"}
             </a>
@@ -283,7 +418,7 @@ export default function Layout({ children }) {
             onClick={() => window.scrollTo({ top: 0, behavior: shouldReduceMotion ? 'auto' : 'smooth' })}
             // Positioned above the NARA avatar bubble (bottom-5/6, h-20/24) so
             // the two never overlap on mobile or desktop — the avatar sits at the same corner.
-            className="fixed bottom-[8.5rem] right-4 z-40 p-4 rounded-2xl bg-accent-web text-white shadow-glow-web hover:brightness-110 transition-colors group sm:bottom-36 sm:right-7"
+            className="lg-control lg-refract fixed bottom-[8.5rem] right-4 z-40 p-4 rounded-2xl bg-accent-web text-white shadow-glow-web hover:brightness-110 transition-colors group sm:bottom-36 sm:right-7"
             aria-label={lang === 'id' ? 'Kembali ke atas' : 'Scroll to top'}
             whileHover={shouldReduceMotion ? undefined : { y: -5 }}
             whileTap={shouldReduceMotion ? undefined : { scale: 0.9 }}
@@ -312,7 +447,7 @@ export default function Layout({ children }) {
       <Suspense fallback={null}>
         <TerminalEasterEgg />
       </Suspense>
-      <footer className="relative border-t border-border-soft bg-zinc-950">
+      <footer className="lg-sheet relative border-t border-border-soft bg-zinc-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-center text-center md:text-left">
             <div className="space-y-4">
@@ -353,7 +488,7 @@ export default function Layout({ children }) {
                     aria-label={social.name}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-white/5 border border-border-soft text-text-muted hover:text-white hover:border-border-soft-strong transition-all"
+                    className="lg-pill p-3 rounded-xl bg-white/5 border border-border-soft text-text-muted hover:text-white hover:border-border-soft-strong transition-all"
                     whileHover={shouldReduceMotion ? undefined : { scale: 1.1, y: -2 }}
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.9 }}
                   >
@@ -364,7 +499,7 @@ export default function Layout({ children }) {
                   onClick={() => window.dispatchEvent(new CustomEvent('open-terminal'))}
                   aria-label={lang === 'id' ? 'Buka terminal interaktif (Ctrl+`)' : 'Open interactive terminal (Ctrl+`)'}
                   title={lang === 'id' ? 'Terminal interaktif — Ctrl+`' : 'Interactive terminal — Ctrl+`'}
-                  className="p-3 rounded-xl bg-white/5 border border-border-soft text-text-muted hover:text-white hover:border-border-soft-strong transition-all"
+                  className="lg-pill p-3 rounded-xl bg-white/5 border border-border-soft text-text-muted hover:text-white hover:border-border-soft-strong transition-all"
                   whileHover={shouldReduceMotion ? undefined : { scale: 1.1, y: -2 }}
                   whileTap={shouldReduceMotion ? undefined : { scale: 0.9 }}
                 >
@@ -411,6 +546,31 @@ export default function Layout({ children }) {
                   <span className="text-[9px] font-medium text-text-muted">
                     {currentTheme.label}
                   </span>
+
+                  {/* Surface material toggle — footer */}
+                  <div className="pt-2 flex flex-col items-center md:items-end gap-1.5">
+                    <span className="text-[10px] font-bold text-text-muted uppercase tracking-[0.15em]">
+                      {lang === 'id' ? 'Mode Permukaan' : 'Surface Mode'}
+                    </span>
+                    <div className="lg-control inline-flex items-center p-1 rounded-full bg-white/5 border border-border-soft text-[11px] font-medium">
+                      {MATERIALS.map((m) => (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => setMaterial(m.id)}
+                          aria-pressed={material === m.id}
+                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full transition-all ${
+                            material === m.id
+                              ? 'lg-pill bg-accent-web text-accent-web-foreground font-semibold'
+                              : 'text-zinc-400 hover:text-white'
+                          }`}
+                        >
+                          {m.id === 'liquid-glass' && <Sparkles className="w-3 h-3" aria-hidden="true" />}
+                          <span>{m.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

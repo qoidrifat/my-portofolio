@@ -84,7 +84,7 @@ export function InsetTrayNavbar({
       <div
         aria-label="Primary Navigation"
         onMouseLeave={() => setHovered(null)}
-        className="hidden lg:inline-flex relative items-center p-1 rounded-full bg-zinc-900/95 border border-zinc-800/90 shadow-[inset_0_1px_2px_rgba(0,0,0,0.65)]"
+        className="lg-control lg-refract hidden lg:inline-flex relative items-center p-1 rounded-full bg-zinc-900/95 border border-zinc-800/90 shadow-[inset_0_1px_2px_rgba(0,0,0,0.65)]"
       >
         {items.map((item) => {
           const isSelected = selected === item.name;
@@ -124,7 +124,7 @@ export function InsetTrayNavbar({
                   data-nara-indicator=""
                   aria-hidden="true"
                   transition={reduced ? { duration: 0 } : SPRING}
-                  className="pointer-events-none absolute inset-0 z-[1] rounded-full bg-zinc-800 border border-zinc-700/80 shadow-[0_1px_3px_rgba(0,0,0,0.5),0_1px_0_rgba(255,255,255,0.06)_inset]"
+                  className="lg-pill pointer-events-none absolute inset-0 z-[1] rounded-full bg-zinc-800 border border-zinc-700/80 shadow-[0_1px_3px_rgba(0,0,0,0.5),0_1px_0_rgba(255,255,255,0.06)_inset]"
                 />
               )}
 
@@ -144,7 +144,7 @@ export function InsetTrayNavbar({
       aria-controls={drawerId}
       aria-haspopup="menu"
       onClick={() => setMobileOpen((prev) => !prev)}
-      className="inline-flex lg:hidden items-center justify-center w-10 h-10 rounded-full border border-zinc-800 bg-[#09090b] text-zinc-200 hover:bg-zinc-800/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
+      className="lg-control inline-flex lg:hidden items-center justify-center w-10 h-10 rounded-full border border-zinc-800 bg-[#09090b] text-zinc-200 hover:bg-zinc-800/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
     >
       <span aria-hidden="true" className="relative w-4 h-4 flex items-center justify-center">
         <motion.span
@@ -234,7 +234,7 @@ export function InsetTrayNavbar({
             transition={reduced ? { duration: 0.1 } : DRAWER_SPRING}
             className="lg:hidden px-4 pb-4 pt-1 origin-top"
           >
-            <div className="rounded-2xl p-2 border border-zinc-800 bg-[#09090b] shadow-2xl">
+            <div className="lg-sheet rounded-2xl p-2 border border-zinc-800 bg-[#09090b] shadow-2xl">
               <LayoutGroup id="mobile-inset-tray">
                 <div role="menu" aria-label={menuLabel} className="flex flex-col gap-1">
                   {items.map((item) => {

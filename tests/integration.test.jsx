@@ -3,7 +3,7 @@ import { render, screen, fireEvent, act } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClientInstance } from '@/lib/query-clients';
-import { ThemeProvider, THEMES, useTheme } from '@/lib/ThemeContext';
+import { ThemeProvider, THEMES, MATERIALS, useTheme } from '@/lib/ThemeContext';
 import { LanguageProvider } from '@/lib/LanguageContext';
 import ProjectCaseStudy from '@/pages/ProjectCaseStudy';
 import ProjectVisual from '@/components/portofolio/ProjectVisual';
@@ -102,6 +102,7 @@ describe('theme and navigation', () => {
   beforeEach(() => {
     try { localStorage.clear(); } catch {}
     document.documentElement.removeAttribute('data-accent');
+    document.documentElement.removeAttribute('data-material');
   });
 
   it('ThemeProvider renders without crash and sets data-accent', () => {
@@ -156,6 +157,65 @@ describe('theme and navigation', () => {
       result.current.setTheme('not-a-real-theme');
     });
     expect(result.current.theme).toBe(before);
+  });
+
+  it('defaults surface material to standard and supports orthogonal Liquid Glass switching', () => {
+    const wrapper = ({ children }) => (
+      <QueryClientProvider client={queryClientInstance}>
+        <ThemeProvider>{children}</ThemeProvider>
+      </QueryClientProvider>
+    );
+    const { result } = renderHook(() => useTheme(), { wrapper });
+
+    expect(MATERIALS.map((m) => m.id)).toEqual(['standard', 'liquid-glass']);
+    expect(result.current.material).toBe('standard');
+    expect(result.current.isLiquidGlass).toBe(false);
+    expect(document.documentElement.getAttribute('data-material')).toBe('standard');
+
+    // Switch accent independently and enable Liquid Glass
+    act(() => {
+      result.current.setTheme('rose');
+      result.current.setMaterial('liquid-glass');
+    });
+    expect(document.documentElement.getAttribute('data-accent')).toBe('rose');
+    expect(document.documentElement.getAttribute('data-material')).toBe('liquid-glass');
+    expect(result.current.isLiquidGlass).toBe(true);
+    expect(localStorage.getItem('portfolio-surface-material')).toBe('liquid-glass');
+
+    // Unknown material ids are ignored
+    act(() => {
+      result.current.setMaterial('frosted-invalid');
+    });
+    expect(result.current.material).toBe('liquid-glass');
+
+    // toggleMaterial flips back to standard while preserving rose accent
+    act(() => {
+      result.current.toggleMaterial();
+    });
+    expect(result.current.material).toBe('standard');
+    expect(document.documentElement.getAttribute('data-material')).toBe('standard');
+    expect(document.documentElement.getAttribute('data-accent')).toBe('rose');
+  });
+
+  it('Ctrl+Shift+G keyboard shortcut toggles Liquid Glass surface material', () => {
+    const wrapper = ({ children }) => (
+      <QueryClientProvider client={queryClientInstance}>
+        <ThemeProvider>{children}</ThemeProvider>
+      </QueryClientProvider>
+    );
+    const { result } = renderHook(() => useTheme(), { wrapper });
+    expect(result.current.material).toBe('standard');
+
+    act(() => {
+      fireEvent.keyDown(window, { key: 'G', ctrlKey: true, shiftKey: true });
+    });
+    expect(result.current.material).toBe('liquid-glass');
+    expect(document.documentElement.getAttribute('data-material')).toBe('liquid-glass');
+
+    act(() => {
+      fireEvent.keyDown(window, { key: 'G', ctrlKey: true, shiftKey: true });
+    });
+    expect(result.current.material).toBe('standard');
   });
 
   it('project slugs are stable for routing', () => {

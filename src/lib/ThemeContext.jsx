@@ -2,18 +2,19 @@ import { createContext, useContext, useState, useEffect, useCallback, useMemo, u
 import { toast } from '@/components/ui/use-toast';
 
 /**
- * ThemeContext — provides accent color theming for the portfolio.
+ * ThemeContext — orthogonal Accent Color + Surface Material theming.
  *
- * Available themes:
+ * Accent themes ([data-accent]):
  *   blue    → Ocean (blue/emerald) — default
  *   purple  → Royal (purple/pink)
  *   amber   → Sunset (amber/red)
  *   emerald → Forest (emerald/blue)
  *   rose    → Bloom (rose/purple)
  *
- * Each theme sets CSS custom properties via [data-accent] on <html>,
- * which the CSS in index.css uses to override accent-web, accent-ai,
- * glow-web, and glow-ai values.
+ * Surface materials ([data-material]):
+ *   standard     → Classic obsidian matte surfaces — default
+ *   liquid-glass → Apple-inspired optical Liquid Glass (refraction, specular rims,
+ *                  vibrant backdrop blur, adaptive accent aurora)
  */
 
 export const THEMES = [
@@ -24,29 +25,54 @@ export const THEMES = [
   { id: 'rose',    label: 'Bloom',   primary: '#f43f5e', secondary: '#a855f7' },
 ];
 
+export const MATERIALS = [
+  { id: 'standard',     label: 'Standard' },
+  { id: 'liquid-glass', label: 'Liquid Glass' },
+];
+
 const THEME_STORAGE_KEY = 'portfolio-accent-theme';
+const MATERIAL_STORAGE_KEY = 'portfolio-surface-material';
 const DEFAULT_THEME = 'blue';
+const DEFAULT_MATERIAL = 'standard';
 
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
   const [themeId, setThemeId] = useState(() => {
     try {
-      return localStorage.getItem(THEME_STORAGE_KEY) || DEFAULT_THEME;
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      return THEMES.some((t) => t.id === saved) ? saved : DEFAULT_THEME;
     } catch {
       return DEFAULT_THEME;
     }
   });
 
+  const [materialId, setMaterialId] = useState(() => {
+    try {
+      const saved = localStorage.getItem(MATERIAL_STORAGE_KEY);
+      return MATERIALS.some((m) => m.id === saved) ? saved : DEFAULT_MATERIAL;
+    } catch {
+      return DEFAULT_MATERIAL;
+    }
+  });
+
   const currentTheme = useMemo(
-    () => THEMES.find(t => t.id === themeId) || THEMES[0],
+    () => THEMES.find((t) => t.id === themeId) || THEMES[0],
     [themeId],
   );
 
-  // ── Track previous theme — only show toast on actual changes, not initial mount ──
-  const prevThemeRef = useRef(themeId);
+  const currentMaterial = useMemo(
+    () => MATERIALS.find((m) => m.id === materialId) || MATERIALS[0],
+    [materialId],
+  );
 
-  // Apply data attribute to <html> whenever theme changes
+  const isLiquidGlass = materialId === 'liquid-glass';
+
+  // Track previous values — only show toast on actual user-driven changes
+  const prevThemeRef = useRef(themeId);
+  const prevMaterialRef = useRef(materialId);
+
+  // Apply data-accent to <html> whenever accent theme changes
   useEffect(() => {
     document.documentElement.setAttribute('data-accent', themeId);
     try {
@@ -55,7 +81,6 @@ export function ThemeProvider({ children }) {
       /* private browsing */
     }
 
-    // Show toast only when theme actually changes (not on initial mount)
     if (prevThemeRef.current !== themeId) {
       const theme = currentTheme;
       toast({
@@ -66,7 +91,7 @@ export function ThemeProvider({ children }) {
               style={{ backgroundColor: theme.primary }}
             />
             <span>{theme.label}</span>
-            <span className="text-zinc-500 font-normal">theme</span>
+            <span className="text-zinc-400 font-normal">theme</span>
           </span>
         ),
         duration: 2500,
@@ -75,30 +100,81 @@ export function ThemeProvider({ children }) {
     prevThemeRef.current = themeId;
   }, [themeId, currentTheme]);
 
+  // Apply data-material to <html> & sync theme-color meta whenever material changes
+  useEffect(() => {
+    document.documentElement.setAttribute('data-material', materialId);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', materialId === 'liquid-glass' ? '#050814' : '#09090b');
+    }
+    try {
+      localStorage.setItem(MATERIAL_STORAGE_KEY, materialId);
+    } catch {
+      /* private browsing */
+    }
+
+    if (prevMaterialRef.current !== materialId) {
+      const mat = currentMaterial;
+      const isGlass = mat.id === 'liquid-glass';
+      toast({
+        title: (
+          <span className="flex items-center gap-2">
+            <span
+              className="inline-block w-3.5 h-3.5 rounded-full border border-white/40"
+              style={{
+                background: isGlass
+                  ? 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), hsl(var(--accent-web) / 0.7) 55%, hsl(var(--accent-ai) / 0.85))'
+                  : '#27272a',
+              }}
+            />
+            <span>{mat.label}</span>
+            <span className="text-zinc-400 font-normal">surface</span>
+          </span>
+        ),
+        duration: 2500,
+      });
+    }
+    prevMaterialRef.current = materialId;
+  }, [materialId, currentMaterial]);
+
   const setTheme = useCallback((id) => {
-    if (THEMES.find(t => t.id === id)) {
+    if (THEMES.some((t) => t.id === id)) {
       setThemeId(id);
     }
   }, []);
 
   const cycleTheme = useCallback(() => {
     setThemeId((prev) => {
-      const idx = THEMES.findIndex(t => t.id === prev);
+      const idx = THEMES.findIndex((t) => t.id === prev);
       return THEMES[(idx + 1) % THEMES.length].id;
     });
   }, []);
 
-  // ── Keyboard shortcut: Ctrl+Shift+T / Cmd+Shift+T ──
+  const setMaterial = useCallback((id) => {
+    if (MATERIALS.some((m) => m.id === id)) {
+      setMaterialId(id);
+    }
+  }, []);
+
+  const toggleMaterial = useCallback(() => {
+    setMaterialId((prev) => (prev === 'liquid-glass' ? 'standard' : 'liquid-glass'));
+  }, []);
+
+  // Keyboard shortcuts: Ctrl+Shift+T (cycle accent), Ctrl+Shift+G (toggle Liquid Glass)
   const cycleRef = useRef(cycleTheme);
+  const toggleMatRef = useRef(toggleMaterial);
   useEffect(() => { cycleRef.current = cycleTheme; }, [cycleTheme]);
+  useEffect(() => { toggleMatRef.current = toggleMaterial; }, [toggleMaterial]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
-      // Ignore when typing in input fields
       if (e.target?.tagName === 'INPUT' || e.target?.tagName === 'TEXTAREA') return;
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'T') {
         e.preventDefault();
         cycleRef.current();
+      } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'G') {
+        e.preventDefault();
+        toggleMatRef.current();
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -112,8 +188,14 @@ export function ThemeProvider({ children }) {
       themes: THEMES,
       setTheme,
       cycleTheme,
+      material: materialId,
+      currentMaterial,
+      materials: MATERIALS,
+      isLiquidGlass,
+      setMaterial,
+      toggleMaterial,
     }),
-    [themeId, currentTheme, setTheme, cycleTheme],
+    [themeId, currentTheme, setTheme, cycleTheme, materialId, currentMaterial, isLiquidGlass, setMaterial, toggleMaterial],
   );
 
   return (

@@ -230,7 +230,7 @@ const ProjectModal = ({ project: rawProject, onClose }) => {
             {project.technologies.map(tech => (
               <span
                 key={tech}
-                className="px-4 py-2 bg-white/5 border border-white/5 rounded-xl text-xs font-bold text-zinc-300 hover:bg-white/10 hover:border-accent-web/30 hover:text-accent-web transition-all duration-300"
+                className="lg-pill px-4 py-2 bg-white/5 border border-white/5 rounded-xl text-xs font-bold text-zinc-300 hover:bg-white/10 hover:border-accent-web/30 hover:text-accent-web transition-all duration-300"
               >
                 {tech}
               </span>
@@ -252,7 +252,7 @@ const ProjectModal = ({ project: rawProject, onClose }) => {
             {project.features.map(feature => (
               <div
                 key={feature}
-                className="flex items-start gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.03]"
+                className="lg-card flex items-start gap-3 p-4 rounded-xl border border-white/5 bg-white/[0.03]"
               >
                 <div className="w-5 h-5 rounded-full bg-accent-web/10 border border-accent-web/20 flex items-center justify-center shrink-0 mt-0.5">
                   <div className="w-1.5 h-1.5 rounded-full bg-accent-web" />
@@ -299,14 +299,14 @@ const ProjectModal = ({ project: rawProject, onClose }) => {
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="bg-zinc-900/90 border border-white/10 rounded-[2rem] w-full max-w-5xl max-h-[88vh] overflow-hidden relative shadow-2xl shadow-black/40 flex flex-col md:flex-row"
+        className="lg-sheet bg-zinc-900/90 border border-white/10 rounded-[2rem] w-full max-w-5xl max-h-[88vh] overflow-hidden relative shadow-2xl shadow-black/40 flex flex-col md:flex-row"
         onClick={(e) => e.stopPropagation()}
       >
           {/* ── Close Button ── */}
           <button
             ref={closeRef}
             onClick={onClose}
-            className="absolute top-4 right-4 z-50 p-2.5 rounded-xl bg-zinc-950/60 backdrop-blur-md border border-white/10 text-zinc-400 hover:text-white hover:scale-110 transition-all duration-300"
+            className="lg-control absolute top-4 right-4 z-50 p-2.5 rounded-xl bg-zinc-950/60 backdrop-blur-md border border-white/10 text-zinc-400 hover:text-white hover:scale-110 transition-all duration-300"
             aria-label={mt.closeModal}
           >
             <X size={18} aria-hidden="true" />
@@ -343,14 +343,14 @@ const ProjectModal = ({ project: rawProject, onClose }) => {
               <>
                 <button
                   onClick={(e) => { e.stopPropagation(); prevImage(); }}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-xl bg-zinc-950/60 backdrop-blur-md border border-white/10 text-zinc-300 hover:text-white hover:bg-zinc-900 transition-all opacity-0 group-hover:opacity-100"
+                  className="lg-control absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-xl bg-zinc-950/60 backdrop-blur-md border border-white/10 text-zinc-300 hover:text-white hover:bg-zinc-900 transition-all opacity-0 group-hover:opacity-100"
                   aria-label={mt.prevImg}
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={(e) => { e.stopPropagation(); nextImage(); }}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-xl bg-zinc-950/60 backdrop-blur-md border border-white/10 text-zinc-300 hover:text-white hover:bg-zinc-900 transition-all opacity-0 group-hover:opacity-100"
+                  className="lg-control absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-xl bg-zinc-950/60 backdrop-blur-md border border-white/10 text-zinc-300 hover:text-white hover:bg-zinc-900 transition-all opacity-0 group-hover:opacity-100"
                   aria-label={mt.nextImg}
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -374,7 +374,7 @@ const ProjectModal = ({ project: rawProject, onClose }) => {
 
             {/* Category badge */}
             <div className="absolute top-4 left-4 z-20">
-              <span className="px-3 py-1.5 rounded-lg bg-accent-web/15 border border-accent-web/25 backdrop-blur-md text-accent-web text-[9px] font-bold uppercase tracking-widest">
+              <span className="lg-pill px-3 py-1.5 rounded-lg bg-accent-web/15 border border-accent-web/25 backdrop-blur-md text-accent-web text-[9px] font-bold uppercase tracking-widest">
                 {project.category}
               </span>
             </div>
@@ -443,7 +443,7 @@ const ProjectModal = ({ project: rawProject, onClose }) => {
               <Link
                 to={`/projects/${project.slug}`}
                 onClick={onClose}
-                className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[hsl(var(--accent-web-btn))] rounded-xl text-white text-xs font-bold hover:brightness-110 transition-all duration-300 shadow-lg shadow-accent-web/20 whitespace-nowrap"
+                className="lg-cta flex items-center justify-center gap-2 px-5 py-2.5 bg-[hsl(var(--accent-web-btn))] rounded-xl text-white text-xs font-bold hover:brightness-110 transition-all duration-300 shadow-lg shadow-accent-web/20 whitespace-nowrap"
               >
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>{mt.fullCaseStudy}</span>
@@ -457,7 +457,7 @@ const ProjectModal = ({ project: rawProject, onClose }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-zinc-300 text-xs font-bold hover:bg-white/10 hover:text-white transition-all whitespace-nowrap"
+                  className="lg-control flex items-center justify-center gap-2 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-zinc-300 text-xs font-bold hover:bg-white/10 hover:text-white transition-all whitespace-nowrap"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>{mt.liveDemo}</span>
@@ -471,7 +471,7 @@ const ProjectModal = ({ project: rawProject, onClose }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-zinc-300 text-xs font-bold hover:bg-white/10 hover:text-white transition-all whitespace-nowrap"
+                  className="lg-control flex items-center justify-center gap-2 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-zinc-300 text-xs font-bold hover:bg-white/10 hover:text-white transition-all whitespace-nowrap"
                 >
                   <Github className="w-3.5 h-3.5" />
                   <span>{mt.code}</span>

@@ -112,7 +112,7 @@ export default function SegmentedNav({ items, onSelect, className = '' }) {
   return (
     <div
       className={
-        'relative rounded-[12px] p-[3px] ' +
+        'lg-control relative rounded-[12px] p-[3px] ' +
         'bg-white/[0.04] border border-white/10 backdrop-blur-md ' + className
       }
     >
@@ -121,7 +121,7 @@ export default function SegmentedNav({ items, onSelect, className = '' }) {
         <span
           aria-hidden="true"
           data-nara-indicator=""
-          className="pointer-events-none absolute top-0 h-full rounded-[9px] bg-white/[0.10]"
+          className="lg-pill pointer-events-none absolute top-0 h-full rounded-[9px] bg-white/[0.10]"
           style={{
             left: indicatorLeft,
             width: indicatorW,

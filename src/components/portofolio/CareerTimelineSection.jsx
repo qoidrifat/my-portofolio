@@ -157,7 +157,7 @@ function TimelineCard({ item, index, isLeft, isExpanded, onToggle, lang }) {
       >
         <button
           onClick={() => onToggle(item.year + item.title)}
-          className={`w-full text-left rounded-2xl border transition-all duration-300 overflow-hidden ${
+          className={`lg-card w-full text-left rounded-2xl border transition-all duration-300 overflow-hidden ${
             isExpanded
               ? expandedCardStyles[colorKey] || expandedCardStyles.blue
               : 'border-white/[0.06] bg-white/[0.02] hover:border-white/[0.15] hover:bg-white/[0.04]'

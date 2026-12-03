@@ -178,7 +178,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="py-24 md:py-32 relative overflow-hidden bg-zinc-950 scroll-mt-20">
+    <section className="lg-canvas py-24 md:py-32 relative overflow-hidden bg-zinc-950 scroll-mt-20">
       {/* Background decoration */}
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[hsl(var(--accent-web))]/5 rounded-full blur-[120px] pointer-events-none" />
 
@@ -233,13 +233,13 @@ export default function ContactSection() {
                 );
                 if (info.href) {
                   return (
-                    <a key={idx} href={info.href} className={`group block p-6 rounded-[2rem] bg-white/5 border border-white/5 ${info.hoverBorder} transition-all duration-500 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20`}>
+                    <a key={idx} href={info.href} className={`lg-card group block p-6 rounded-[2rem] bg-white/5 border border-white/5 ${info.hoverBorder} transition-all duration-500 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20`}>
                       {content}
                     </a>
                   );
                 }
                 return (
-                  <div key={idx} className={`group p-6 rounded-[2rem] bg-white/5 border border-white/5 ${info.hoverBorder} transition-all duration-500 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20`}>
+                  <div key={idx} className={`lg-card group p-6 rounded-[2rem] bg-white/5 border border-white/5 ${info.hoverBorder} transition-all duration-500 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20`}>
                     {content}
                   </div>
                 );
@@ -247,7 +247,7 @@ export default function ContactSection() {
             </div>
 
             {/* Social Proof & Quick Recruiter Actions */}
-            <div className="p-8 rounded-[2.5rem] bg-gradient-to-br from-[hsl(var(--accent-web))]/10 to-[hsl(var(--accent-ai))]/10 border border-white/5 backdrop-blur-sm space-y-4">
+            <div className="lg-card p-8 rounded-[2.5rem] bg-gradient-to-br from-[hsl(var(--accent-web))]/10 to-[hsl(var(--accent-ai))]/10 border border-white/5 backdrop-blur-sm space-y-4">
               <h3 className="text-white font-bold flex items-center gap-2">
                 <Send className="w-5 h-5 text-[hsl(var(--accent-web))]" aria-hidden="true" />
                 {t.recruiterHeading}
@@ -259,7 +259,7 @@ export default function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 text-white text-xs font-semibold hover:bg-white/10 transition-all duration-300 active:scale-95"
+                  className="lg-control inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 text-white text-xs font-semibold hover:bg-white/10 transition-all duration-300 active:scale-95"
                 >
                   {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-[hsl(var(--accent-web))]" />}
                   <span>{copied ? t.copiedEmail : t.copyEmail}</span>
@@ -268,7 +268,7 @@ export default function ContactSection() {
                   href="https://wa.me/6282337753394?text=Hi%20Qoid,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 hover:border-emerald-500/40 text-emerald-400 text-xs font-semibold hover:bg-emerald-500/20 transition-all duration-300 active:scale-95"
+                  className="lg-control inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 hover:border-emerald-500/40 text-emerald-400 text-xs font-semibold hover:bg-emerald-500/20 transition-all duration-300 active:scale-95"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>{t.whatsapp}</span>
@@ -287,7 +287,7 @@ export default function ContactSection() {
           >
             <form
               onSubmit={handleSubmit}
-              className="p-10 rounded-[3rem] bg-zinc-900/40 border border-white/5 backdrop-blur-2xl space-y-8 shadow-2xl"
+              className="lg-card p-10 rounded-[3rem] bg-zinc-900/40 border border-white/5 backdrop-blur-2xl space-y-8 shadow-2xl"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 <div className="space-y-3">
@@ -296,7 +296,7 @@ export default function ContactSection() {
                     type="text" name="name" id="name" required 
                     autoComplete="name"
                     placeholder={t.namePlaceholder}
-                    className="w-full bg-zinc-950/50 border border-white/5 rounded-2xl py-4 px-6 text-white placeholder:text-zinc-400 focus:ring-2 focus:ring-[hsl(var(--accent-web))]/50 focus:border-[hsl(var(--accent-web))]/50 outline-none transition-all duration-300 hover:border-[hsl(var(--accent-web))]/20" 
+                    className="lg-input w-full bg-zinc-950/50 border border-white/5 rounded-2xl py-4 px-6 text-white placeholder:text-zinc-400 focus:ring-2 focus:ring-[hsl(var(--accent-web))]/50 focus:border-[hsl(var(--accent-web))]/50 outline-none transition-all duration-300 hover:border-[hsl(var(--accent-web))]/20" 
                   />
                 </div>
                 <div className="space-y-3">
@@ -305,7 +305,7 @@ export default function ContactSection() {
                     type="email" name="email" id="email" required 
                     autoComplete="email"
                     placeholder={t.emailPlaceholder}
-                    className="w-full bg-zinc-950/50 border border-white/5 rounded-2xl py-4 px-6 text-white placeholder:text-zinc-400 focus:ring-2 focus:ring-[hsl(var(--accent-web))]/50 focus:border-[hsl(var(--accent-web))]/50 outline-none transition-all duration-300 hover:border-[hsl(var(--accent-web))]/20" 
+                    className="lg-input w-full bg-zinc-950/50 border border-white/5 rounded-2xl py-4 px-6 text-white placeholder:text-zinc-400 focus:ring-2 focus:ring-[hsl(var(--accent-web))]/50 focus:border-[hsl(var(--accent-web))]/50 outline-none transition-all duration-300 hover:border-[hsl(var(--accent-web))]/20" 
                   />
                 </div>
               </div>
@@ -315,7 +315,7 @@ export default function ContactSection() {
                   name="message" id="message" rows="6" required 
                   autoComplete="off"
                   placeholder={t.messagePlaceholder}
-                  className="w-full bg-zinc-950/50 border border-white/5 rounded-[2rem] py-4 px-6 text-white placeholder:text-zinc-400 focus:ring-2 focus:ring-[hsl(var(--accent-web))]/50 focus:border-[hsl(var(--accent-web))]/50 outline-none transition-all duration-300 resize-none hover:border-[hsl(var(--accent-web))]/20"
+                  className="lg-input w-full bg-zinc-950/50 border border-white/5 rounded-[2rem] py-4 px-6 text-white placeholder:text-zinc-400 focus:ring-2 focus:ring-[hsl(var(--accent-web))]/50 focus:border-[hsl(var(--accent-web))]/50 outline-none transition-all duration-300 resize-none hover:border-[hsl(var(--accent-web))]/20"
                 ></textarea>
               </div>
               {/* Honeypot — Formspree rejects any submission that fills _gotcha.
@@ -331,7 +331,7 @@ export default function ContactSection() {
               <button
                 type="submit"
                 disabled={status === 'submitting' || isCoolingDown}
-                className="group relative w-full overflow-hidden px-8 py-4 bg-[hsl(var(--accent-web-btn))] rounded-2xl text-white font-semibold text-sm transition-all hover:brightness-110 shadow-lg shadow-[hsl(var(--accent-web))]/20 disabled:opacity-60 disabled:cursor-wait"
+                className="lg-cta group relative w-full overflow-hidden px-8 py-4 bg-[hsl(var(--accent-web-btn))] rounded-2xl text-white font-semibold text-sm transition-all hover:brightness-110 shadow-lg shadow-[hsl(var(--accent-web))]/20 disabled:opacity-60 disabled:cursor-wait"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-[hsl(var(--accent-web))] to-[hsl(var(--accent-web-btn))] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <span className="relative z-10 flex items-center justify-center gap-3">

@@ -243,7 +243,7 @@ export default function GallerySection() {
               
               {/* Floating label */}
               <div className="absolute bottom-6 left-6 right-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 z-20">
-                <div className="px-4 py-3 bg-white/10 backdrop-blur-xl border border-white/10 rounded-2xl flex items-center justify-between">
+                <div className="lg-control px-4 py-3 bg-white/10 backdrop-blur-xl border border-white/10 rounded-2xl flex items-center justify-between">
                   <span className="text-xs font-bold text-white uppercase tracking-wider">{getAlt(photo)}</span>
                   <ZoomIn className="w-4 h-4 text-white/50" aria-hidden="true" />
                 </div>
@@ -295,7 +295,7 @@ export default function GallerySection() {
               exit={{ opacity: 0, rotate: 90 }}
               // eslint-disable-next-line jsx-a11y/no-autofocus -- intentional: focus close button when lightbox opens so keyboard users can dismiss without hunting for the X (lightbox is a transient modal surface)
               autoFocus
-              className="absolute top-8 right-8 z-20 p-4 rounded-2xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors"
+              className="lg-control absolute top-8 right-8 z-20 p-4 rounded-2xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors"
               onClick={closeLightbox}
               aria-label={t.closeLightbox}
             >
@@ -307,7 +307,7 @@ export default function GallerySection() {
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0 }}
-              className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 p-3 md:p-4 rounded-2xl bg-zinc-950/60 backdrop-blur-md border border-white/10 text-zinc-300 hover:text-white hover:bg-zinc-900 transition-all"
+              className="lg-control absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 p-3 md:p-4 rounded-2xl bg-zinc-950/60 backdrop-blur-md border border-white/10 text-zinc-300 hover:text-white hover:bg-zinc-900 transition-all"
               onClick={(e) => { e.stopPropagation(); goPrev(); }}
               aria-label={t.prevPhoto}
             >
@@ -317,7 +317,7 @@ export default function GallerySection() {
               initial={{ opacity: 0, x: 12 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0 }}
-              className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 p-3 md:p-4 rounded-2xl bg-zinc-950/60 backdrop-blur-md border border-white/10 text-zinc-300 hover:text-white hover:bg-zinc-900 transition-all"
+              className="lg-control absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 p-3 md:p-4 rounded-2xl bg-zinc-950/60 backdrop-blur-md border border-white/10 text-zinc-300 hover:text-white hover:bg-zinc-900 transition-all"
               onClick={(e) => { e.stopPropagation(); goNext(); }}
               aria-label={t.nextPhoto}
             >
@@ -348,7 +348,7 @@ export default function GallerySection() {
                   loading="eager"
                 />
               </AnimatePresence>
-              <div className="mt-8 px-8 py-4 bg-white/5 backdrop-blur-xl border border-white/5 rounded-2xl flex items-center gap-4">
+              <div className="lg-control mt-8 px-8 py-4 bg-white/5 backdrop-blur-xl border border-white/5 rounded-2xl flex items-center gap-4">
                 <p className="text-white font-bold uppercase tracking-[0.2em] text-sm">{getAlt(selectedImage)}</p>
                 <span className="text-zinc-400 text-xs font-mono" aria-live="polite">
                   {photos.findIndex(p => p.id === selectedImage.id) + 1} / {photos.length}
