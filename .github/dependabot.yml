@@ -21,6 +21,14 @@ updates:
         dependency-type: production
         update-types:
           - patch
+    # Hold major upgrades that break plugin peerDeps or diverge from Node 24 runtime.
+    ignore:
+      - dependency-name: vite
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "@types/node"
+        versions:
+          - ">= 25.0.0"
 
   # Keeps the SHA pins in .github/workflows/*.yml current.
   - package-ecosystem: github-actions
