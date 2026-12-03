@@ -109,13 +109,13 @@ const ProjectCard = React.forwardRef(({ project, index, onQuickView, t, isFeatur
       ) : (
         /* ── Standard / Featured Project Card ── */
         <div
-          className={`relative bg-zinc-900/60 border border-zinc-800/80 rounded-3xl overflow-hidden hover:border-zinc-700/80 hover:shadow-2xl hover:shadow-black/40 transition-all duration-300 flex flex-col group/card h-full ${
+          className={`lg-card relative bg-zinc-900/60 border border-zinc-800/80 rounded-3xl overflow-hidden hover:border-zinc-700/80 hover:shadow-2xl hover:shadow-black/40 transition-all duration-300 flex flex-col group/card h-full ${
             isFeaturedHighlight ? 'lg:flex-row' : ''
           }`}
         >
           {/* Featured pill badge */}
           {project.featured && (
-            <div className="absolute top-4 left-4 z-20 flex items-center gap-1.5 px-3 py-1 bg-zinc-950/80 border border-accent-web/40 rounded-full backdrop-blur-md shadow-md">
+            <div className="lg-pill absolute top-4 left-4 z-20 flex items-center gap-1.5 px-3 py-1 bg-zinc-950/80 border border-accent-web/40 rounded-full backdrop-blur-md shadow-md">
               <Star className="w-3.5 h-3.5 text-accent-web fill-accent-web" aria-hidden="true" />
               <span className="text-white text-[10px] font-mono font-bold uppercase tracking-wider">
                 {t.featuredBadge}
@@ -142,7 +142,7 @@ const ProjectCard = React.forwardRef(({ project, index, onQuickView, t, isFeatur
               className="absolute inset-0 z-10 flex items-center justify-center bg-zinc-950/50 opacity-0 group-hover/card:opacity-100 focus-visible:opacity-100 transition-opacity duration-300 backdrop-blur-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
               aria-label={`${t.quickView}: ${project.title}`}
             >
-              <div className="flex items-center gap-2 px-4 py-2.5 bg-zinc-900/90 backdrop-blur-md border border-white/20 rounded-xl text-white font-bold text-xs shadow-lg transform transition-transform duration-200 group-hover/card:scale-105">
+              <div className="lg-control flex items-center gap-2 px-4 py-2.5 bg-zinc-900/90 backdrop-blur-md border border-white/20 rounded-xl text-white font-bold text-xs shadow-lg transform transition-transform duration-200 group-hover/card:scale-105">
                 <Eye className="w-3.5 h-3.5 text-accent-web" aria-hidden="true" />
                 <span>{t.quickView}</span>
               </div>
@@ -215,7 +215,7 @@ const ProjectCard = React.forwardRef(({ project, index, onQuickView, t, isFeatur
               {/* Primary Action: Case Study */}
               <Link
                 to={`/projects/${project.slug}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-accent-web/25 border border-accent-web/50 text-white rounded-xl text-xs font-bold hover:bg-accent-web hover:text-accent-web-foreground transition-all duration-200 group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
+                className="lg-cta inline-flex items-center gap-1.5 px-3.5 py-2 bg-accent-web/25 border border-accent-web/50 text-white rounded-xl text-xs font-bold hover:bg-accent-web hover:text-accent-web-foreground transition-all duration-200 group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
               >
                 <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{t.caseStudy}</span>
@@ -228,7 +228,7 @@ const ProjectCard = React.forwardRef(({ project, index, onQuickView, t, isFeatur
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-zinc-800/80 border border-zinc-700/80 rounded-xl text-xs font-semibold text-zinc-200 hover:bg-zinc-700 hover:text-white transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
+                  className="lg-control inline-flex items-center gap-1.5 px-3 py-2 bg-zinc-800/80 border border-zinc-700/80 rounded-xl text-xs font-semibold text-zinc-200 hover:bg-zinc-700 hover:text-white transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
                   aria-label={`${project.title} ${t.liveDemo}`}
                 >
                   <ExternalLink className="w-3.5 h-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
@@ -242,7 +242,7 @@ const ProjectCard = React.forwardRef(({ project, index, onQuickView, t, isFeatur
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-zinc-800/80 border border-zinc-700/80 rounded-xl text-xs font-semibold text-zinc-300 hover:bg-zinc-700 hover:text-white transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
+                  className="lg-control inline-flex items-center gap-1.5 px-3 py-2 bg-zinc-800/80 border border-zinc-700/80 rounded-xl text-xs font-semibold text-zinc-300 hover:bg-zinc-700 hover:text-white transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
                   aria-label={`${project.title} ${t.code}`}
                 >
                   <Github className="w-3.5 h-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
@@ -365,7 +365,7 @@ export default function ProjectSection() {
           className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-10"
         >
           {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 bg-white/[0.02] p-1.5 rounded-2xl border border-white/[0.06]">
+          <div className="lg-control flex flex-wrap items-center gap-1.5 bg-white/[0.02] p-1.5 rounded-2xl border border-white/[0.06]">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -377,7 +377,7 @@ export default function ProjectSection() {
                 {filter === cat && (
                   <motion.div
                     layoutId="projectFilter"
-                    className="absolute inset-0 bg-accent-web rounded-xl shadow-md shadow-accent-web/20"
+                    className="lg-pill absolute inset-0 bg-accent-web rounded-xl shadow-md shadow-accent-web/20"
                     transition={{ type: 'spring', bounce: 0.15, duration: 0.35 }}
                   />
                 )}
@@ -399,7 +399,7 @@ export default function ProjectSection() {
               onChange={handleSearchChange}
               placeholder={t.searchPlaceholder}
               aria-label={t.searchPlaceholder}
-              className="w-full pl-9 pr-8 py-2.5 bg-white/[0.03] border border-white/[0.08] rounded-xl text-xs text-zinc-200 placeholder:text-zinc-400 focus:outline-none focus:border-accent-web focus:ring-1 focus:ring-accent-web transition-all"
+              className="lg-input w-full pl-9 pr-8 py-2.5 bg-white/[0.03] border border-white/[0.08] rounded-xl text-xs text-zinc-200 placeholder:text-zinc-400 focus:outline-none focus:border-accent-web focus:ring-1 focus:ring-accent-web transition-all"
             />
             {searchQuery && (
               <button

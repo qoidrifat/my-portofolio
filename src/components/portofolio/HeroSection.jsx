@@ -154,7 +154,7 @@ export default function HeroSection() {
               initial={shouldReduceMotion ? false : { opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: 'easeOut' }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-accent-web text-xs font-medium mb-6 backdrop-blur-sm cursor-default hover:border-accent-web/30 transition-colors"
+              className="lg-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-accent-web text-xs font-medium mb-6 backdrop-blur-sm cursor-default hover:border-accent-web/30 transition-colors"
             >
               <span className="relative flex h-2 w-2">
                 {!shouldReduceMotion && (
@@ -199,7 +199,7 @@ export default function HeroSection() {
               {t.capabilities.map((cap) => (
                 <span
                   key={cap}
-                  className="px-2.5 py-1 rounded-md text-[11px] font-medium text-zinc-300 bg-white/[0.03] border border-white/[0.07]"
+                  className="lg-pill px-2.5 py-1 rounded-md text-[11px] font-medium text-zinc-300 bg-white/[0.03] border border-white/[0.07]"
                 >
                   {cap}
                 </span>
@@ -216,7 +216,7 @@ export default function HeroSection() {
               {/* Primary: Explore My Work */}
               <motion.button
                 onClick={scrollToProjects}
-                className="group relative w-full sm:w-auto px-7 py-3.5 bg-accent-web text-accent-web-foreground shadow-lg shadow-accent-web/20 rounded-xl font-bold flex items-center justify-center gap-2 hover:brightness-110 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+                className="lg-cta group relative w-full sm:w-auto px-7 py-3.5 bg-accent-web text-accent-web-foreground shadow-lg shadow-accent-web/20 rounded-xl font-bold flex items-center justify-center gap-2 hover:brightness-110 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
                 whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
               >
@@ -230,7 +230,7 @@ export default function HeroSection() {
                   href={profile.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex-1 sm:flex-initial px-5 py-3.5 bg-white/[0.04] border border-white/10 rounded-xl text-zinc-200 font-semibold flex items-center justify-center gap-2 hover:bg-white/[0.08] hover:text-white hover:border-white/20 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
+                  className="lg-control group flex-1 sm:flex-initial px-5 py-3.5 bg-white/[0.04] border border-white/10 rounded-xl text-zinc-200 font-semibold flex items-center justify-center gap-2 hover:bg-white/[0.08] hover:text-white hover:border-white/20 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
                   whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
                   whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                   aria-label={t.previewCvAria || 'View CV (opens in new tab)'}
@@ -242,7 +242,7 @@ export default function HeroSection() {
                 <motion.a
                   href={profile.resumeUrl}
                   download
-                  className="p-3.5 bg-white/[0.04] border border-white/10 rounded-xl text-zinc-300 hover:text-white hover:bg-white/[0.08] hover:border-accent-web/30 transition-all duration-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
+                  className="lg-control p-3.5 bg-white/[0.04] border border-white/10 rounded-xl text-zinc-300 hover:text-white hover:bg-white/[0.08] hover:border-accent-web/30 transition-all duration-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
                   whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
                   whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                   aria-label={t.downloadCvAria || 'Download CV directly'}

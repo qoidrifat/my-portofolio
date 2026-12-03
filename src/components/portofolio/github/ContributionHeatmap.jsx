@@ -31,7 +31,7 @@ export default function ContributionHeatmap({ repos, eventsCount, isLoading, isI
 
   if (isLoading) {
     return (
-      <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+      <div className="lg-card p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
         <SkeletonLine width="140px" height="18px" className="mb-4" />
         <SkeletonLine width="100%" height="120px" />
       </div>
@@ -50,7 +50,7 @@ export default function ContributionHeatmap({ repos, eventsCount, isLoading, isI
       initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-      className="p-5 md:p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06] relative overflow-hidden"
+      className="lg-card p-5 md:p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06] relative overflow-hidden"
     >
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
@@ -144,7 +144,7 @@ export default function ContributionHeatmap({ repos, eventsCount, isLoading, isI
         {tooltip && (
           <div
             ref={tooltipRef}
-            className="fixed z-50 px-3 py-1.5 rounded-lg bg-zinc-800 border border-zinc-700 shadow-xl pointer-events-none transition-opacity duration-150"
+            className="lg-control fixed z-50 px-3 py-1.5 rounded-lg bg-zinc-800 border border-zinc-700 shadow-xl pointer-events-none transition-opacity duration-150"
             style={{
               left: tooltip.x,
               top: tooltip.y,

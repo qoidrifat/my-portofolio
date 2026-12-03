@@ -46,7 +46,7 @@ export function ErrorState({ onRetry }) {
         onClick={onRetry}
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
-        className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/10 rounded-xl text-sm font-semibold text-zinc-300 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-300"
+        className="lg-control inline-flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/10 rounded-xl text-sm font-semibold text-zinc-300 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-300"
       >
         <RefreshCw className="w-4 h-4" aria-hidden="true" />
         {t.retry}
@@ -70,7 +70,7 @@ export function EmptyState() {
         href="https://github.com/qoidrifat"
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 px-6 py-3 bg-[hsl(var(--accent-web-btn))] rounded-xl text-sm font-bold text-white hover:brightness-110 transition-all duration-300 shadow-lg shadow-accent-web/20"
+        className="lg-cta inline-flex items-center gap-2 px-6 py-3 bg-[hsl(var(--accent-web-btn))] rounded-xl text-sm font-bold text-white hover:brightness-110 transition-all duration-300 shadow-lg shadow-accent-web/20"
       >
         <Github className="w-4 h-4" aria-hidden="true" />
         {t.browseGitHub}
@@ -92,7 +92,7 @@ export function StreakBadge({ eventsCount, isLoading }) {
 
   if (isLoading) {
     return (
-      <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+      <div className="lg-card p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
         <SkeletonLine width="24px" height="24px" className="mb-3" />
         <SkeletonLine width="60%" height="24px" className="mb-1" />
         <SkeletonLine width="80%" height="10px" />
@@ -104,7 +104,7 @@ export function StreakBadge({ eventsCount, isLoading }) {
     <motion.div
       whileHover={{ y: -2 }}
       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-      className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.03] transition-all duration-300 h-full"
+      className="lg-card p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.03] transition-all duration-300 h-full"
     >
       <div className="w-9 h-9 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mb-3">
         <Flame className="w-4 h-4 text-rose-400" aria-hidden="true" />

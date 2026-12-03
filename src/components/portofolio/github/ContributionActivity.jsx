@@ -31,7 +31,7 @@ export default function ContributionActivity({ repos, isLoading, isInView, shoul
 
   if (isLoading) {
     return (
-      <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+      <div className="lg-card p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
         <SkeletonLine width="160px" height="18px" className="mb-4" />
         {Array.from({ length: 5 }).map((_, i) => (
           <div key={i} className="flex items-start gap-3 mb-4">
@@ -53,7 +53,7 @@ export default function ContributionActivity({ repos, isLoading, isInView, shoul
       initial={shouldReduceMotion ? false : { opacity: 0, y: 20}}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: 0.35, ease: [0.16, 1, 0.3, 1]}}
-      className="p-5 md:p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06]"
+      className="lg-card p-5 md:p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06]"
     >
       <div className="flex items-center gap-2.5 mb-5">
         <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">

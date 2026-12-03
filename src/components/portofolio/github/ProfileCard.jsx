@@ -22,7 +22,7 @@ export default function ProfileCard({ profile, isLoading, isInView, shouldReduce
 
   if (isLoading) {
     return (
-      <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+      <div className="lg-card p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
         <div className="flex items-center gap-5">
           <SkeletonLine width="72px" height="72px" className="rounded-2xl" />
           <div className="flex-1">
@@ -42,7 +42,7 @@ export default function ProfileCard({ profile, isLoading, isInView, shouldReduce
       initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="p-5 md:p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-accent-web/20 hover:bg-white/[0.03] transition-all duration-300"
+      className="lg-card p-5 md:p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-accent-web/20 hover:bg-white/[0.03] transition-all duration-300"
     >
       <div className="flex items-center gap-4 md:gap-5">
         {/* Avatar */}

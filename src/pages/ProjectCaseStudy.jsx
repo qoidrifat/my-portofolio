@@ -11,6 +11,7 @@ import { profile } from '@/lib/data';
 import { projects } from '@/lib/projects-data';
 import { localizeProject } from '@/lib/projects-data-id';
 import { useLanguage } from '@/lib/LanguageContext';
+import { useTheme } from '@/lib/ThemeContext';
 import ProjectVisual from '@/components/portofolio/ProjectVisual';
 import ArchitectureViewer from '@/components/portofolio/ArchitectureViewer';
 import TechGroups from '@/components/portofolio/TechGroups';
@@ -98,7 +99,7 @@ function FadeSection({ children, delay = 0, className = '' }) {
 // ── Stat card ───────────────────────────────────────────────────────────────
 function StatCard({ value, label }) {
   return (
-    <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center">
+    <div className="lg-card p-5 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center">
       <div className="text-2xl font-black text-white mb-1">{value}</div>
       <div className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">{label}</div>
     </div>
@@ -109,6 +110,7 @@ function StatCard({ value, label }) {
 export default function ProjectCaseStudy() {
   const { slug } = useParams();
   const { lang, setLang } = useLanguage();
+  const { isLiquidGlass, toggleMaterial } = useTheme();
   const t = CS_COPY[lang] || CS_COPY.en;
 
   const rawProject = projects.find(p => p.slug === slug);
@@ -127,8 +129,8 @@ export default function ProjectCaseStudy() {
 
   if (!project) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-zinc-950 px-6">
-        <div className="text-center max-w-md">
+      <div className="lg-canvas min-h-screen flex items-center justify-center bg-zinc-950 px-6">
+        <div className="lg-sheet rounded-3xl p-8 text-center max-w-md w-full">
           <div className="flex justify-center mb-6">
             <img src={profile.brand.dark} alt="QoidLab" className="h-9 w-auto" />
           </div>
@@ -137,7 +139,7 @@ export default function ProjectCaseStudy() {
           <p className="text-zinc-400 mb-8">{t.notFoundDesc}</p>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[hsl(var(--accent-web-btn))] rounded-xl text-white font-bold hover:brightness-110 transition-all duration-300"
+            className="lg-cta inline-flex items-center gap-2 px-6 py-3 bg-[hsl(var(--accent-web-btn))] rounded-xl text-white font-bold hover:brightness-110 transition-all duration-300"
           >
             <ArrowLeft className="w-4 h-4" />
             {t.backPortfolio}
@@ -155,9 +157,9 @@ export default function ProjectCaseStudy() {
     .map(p => localizeProject(p, lang));
 
   return (
-    <div className="min-h-screen bg-zinc-950">
+    <div className="lg-canvas min-h-screen bg-zinc-950">
       {/* ── Back navigation ── */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-lg border-b border-white/[0.06]">
+      <div className="lg-control lg-scroll-edge fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-lg border-b border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-4">
@@ -175,7 +177,21 @@ export default function ProjectCaseStudy() {
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="flex items-center p-0.5 rounded-full bg-white/5 border border-border-soft text-xs font-mono">
+              <button
+                type="button"
+                onClick={toggleMaterial}
+                aria-pressed={isLiquidGlass}
+                aria-label={isLiquidGlass ? 'Switch to Standard surface' : 'Enable Liquid Glass surface'}
+                title={isLiquidGlass ? 'Surface: Liquid Glass (Ctrl+Shift+G)' : 'Surface: Standard (Ctrl+Shift+G)'}
+                className={`lg-control p-1.5 rounded-full border transition-all duration-200 ${
+                  isLiquidGlass
+                    ? 'text-accent-web border-accent-web/40 bg-accent-web/15'
+                    : 'text-zinc-400 hover:text-white border-border-soft bg-white/5'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+              <div className="lg-control flex items-center p-0.5 rounded-full bg-white/5 border border-border-soft text-xs font-mono">
                 <button
                   type="button"
                   onClick={() => setLang('en')}
@@ -219,7 +235,7 @@ export default function ProjectCaseStudy() {
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="relative group"
             >
-              <div className="relative rounded-[2.5rem] overflow-hidden border border-white/[0.08] bg-zinc-900/40 backdrop-blur-sm shadow-2xl shadow-black/30">
+              <div className="lg-card relative rounded-[2.5rem] overflow-hidden border border-white/[0.08] bg-zinc-900/40 backdrop-blur-sm shadow-2xl shadow-black/30">
                 <div className="relative aspect-[4/3] overflow-hidden bg-zinc-950">
                   <ProjectVisual
                     project={project}
@@ -247,11 +263,11 @@ export default function ProjectCaseStudy() {
             >
               {/* Badge */}
               <div className="flex items-center gap-3 flex-wrap">
-                <span className="px-4 py-1.5 rounded-full bg-accent-web/10 border border-accent-web/20 text-accent-web text-[10px] font-bold uppercase tracking-[0.2em] inline-flex items-center gap-1.5">
+                <span className="lg-pill px-4 py-1.5 rounded-full bg-accent-web/10 border border-accent-web/20 text-accent-web text-[10px] font-bold uppercase tracking-[0.2em] inline-flex items-center gap-1.5">
                   <Sparkles className="w-3 h-3" />
                   {t.caseStudy}
                 </span>
-                <span className="px-3 py-1.5 rounded-full bg-zinc-800/50 border border-zinc-700/50 text-zinc-400 text-[10px] font-bold uppercase tracking-[0.2em] inline-flex items-center gap-1.5">
+                <span className="lg-pill px-3 py-1.5 rounded-full bg-zinc-800/50 border border-zinc-700/50 text-zinc-400 text-[10px] font-bold uppercase tracking-[0.2em] inline-flex items-center gap-1.5">
                   <Calendar className="w-3 h-3" />
                   {project.year}
                 </span>
@@ -289,7 +305,7 @@ export default function ProjectCaseStudy() {
                     href={project.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 px-8 py-4 bg-[hsl(var(--accent-web-btn))] rounded-2xl text-white font-bold hover:brightness-110 transition-all duration-300 shadow-lg shadow-accent-web/20 group"
+                    className="lg-cta flex items-center justify-center gap-2 px-8 py-4 bg-[hsl(var(--accent-web-btn))] rounded-2xl text-white font-bold hover:brightness-110 transition-all duration-300 shadow-lg shadow-accent-web/20 group"
                   >
                     <span>{t.liveDemo}</span>
                     <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -300,7 +316,7 @@ export default function ProjectCaseStudy() {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 px-8 py-4 bg-white/5 border border-white/10 rounded-2xl text-white font-bold hover:bg-white/10 hover:border-white/20 transition-all duration-300"
+                    className="lg-control flex items-center justify-center gap-2 px-8 py-4 bg-white/5 border border-white/10 rounded-2xl text-white font-bold hover:bg-white/10 hover:border-white/20 transition-all duration-300"
                   >
                     <Github className="w-4 h-4" />
                     <span>{t.sourceCode}</span>
@@ -348,7 +364,7 @@ export default function ProjectCaseStudy() {
                   {project.impact.map((item, i) => (
                     <div
                       key={i}
-                      className="flex items-start gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.04] hover:border-emerald-500/20 transition-all duration-300"
+                      className="lg-card flex items-start gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.04] hover:border-emerald-500/20 transition-all duration-300"
                     >
                       <div className="w-6 h-6 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 mt-0.5">
                         <div className="w-2 h-2 rounded-full bg-emerald-500" />
@@ -375,7 +391,7 @@ export default function ProjectCaseStudy() {
                   {project.metrics.map((metric, i) => (
                     <div
                       key={i}
-                      className="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.04] hover:border-accent-web/20 transition-all duration-300"
+                      className="lg-card p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.04] hover:border-accent-web/20 transition-all duration-300"
                     >
                       <div className="text-2xl md:text-3xl font-black text-white mb-1">{metric.value}</div>
                       <div className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">{metric.label}</div>
@@ -415,7 +431,7 @@ export default function ProjectCaseStudy() {
                   {project.tiers.map((tier) => (
                     <div
                       key={tier.tier}
-                      className={`relative p-5 rounded-2xl border transition-all duration-300 ${
+                      className={`lg-card relative p-5 rounded-2xl border transition-all duration-300 ${
                         tier.recommended
                           ? 'bg-accent-web/[0.06] border-accent-web/25 hover:border-accent-web/40'
                           : 'bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.04] hover:border-white/[0.12]'
@@ -465,7 +481,7 @@ export default function ProjectCaseStudy() {
                   {project.platforms.map((platform) => (
                     <div
                       key={platform.name}
-                      className="flex items-center justify-between gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.04] transition-all duration-300"
+                      className="lg-card flex items-center justify-between gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.04] transition-all duration-300"
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-9 h-9 rounded-xl bg-zinc-800/60 border border-zinc-700/50 flex items-center justify-center">
@@ -515,7 +531,7 @@ export default function ProjectCaseStudy() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {project.screenshots.map((shot) => (
-                    <div key={shot.src} className="group relative rounded-2xl overflow-hidden border border-white/[0.06] bg-zinc-950">
+                    <div key={shot.src} className="lg-card group relative rounded-2xl overflow-hidden border border-white/[0.06] bg-zinc-950">
                       <img
                         src={shot.src}
                         alt={shot.label}
@@ -551,7 +567,7 @@ export default function ProjectCaseStudy() {
                   {project.technologies.map(tech => (
                     <span
                       key={tech}
-                      className="px-5 py-2.5 bg-white/[0.03] border border-white/[0.06] rounded-xl text-sm font-semibold text-zinc-300 hover:bg-white/[0.06] hover:border-accent-web/30 hover:text-accent-web transition-all duration-300"
+                      className="lg-pill px-5 py-2.5 bg-white/[0.03] border border-white/[0.06] rounded-xl text-sm font-semibold text-zinc-300 hover:bg-white/[0.06] hover:border-accent-web/30 hover:text-accent-web transition-all duration-300"
                     >
                       {tech}
                     </span>
@@ -575,7 +591,7 @@ export default function ProjectCaseStudy() {
                   {project.features.map(feature => (
                     <div
                       key={feature}
-                      className="flex items-start gap-3 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06]"
+                      className="lg-card flex items-start gap-3 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06]"
                     >
                       <div className="w-5 h-5 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0 mt-0.5">
                         <ChevronRight className="w-3 h-3 text-amber-500" />
@@ -621,7 +637,7 @@ export default function ProjectCaseStudy() {
                   {project.lessons.map((lesson, i) => (
                     <div
                       key={i}
-                      className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.04] hover:border-violet-500/25 transition-all duration-300"
+                      className="lg-card p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.04] hover:border-violet-500/25 transition-all duration-300"
                     >
                       <div className="flex items-center gap-3 mb-3">
                         <div className="w-6 h-6 rounded-lg bg-violet-500/10 border border-violet-500/20 flex items-center justify-center shrink-0">
@@ -666,7 +682,7 @@ export default function ProjectCaseStudy() {
                           </span>
                         </div>
                         <div
-                          className={`p-5 rounded-2xl border transition-all duration-300 ${
+                          className={`lg-card p-5 rounded-2xl border transition-all duration-300 ${
                             item.tone === 'active'
                               ? 'bg-accent-web/[0.04] border-accent-web/20 hover:border-accent-web/35'
                               : 'bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.04]'
@@ -714,7 +730,7 @@ export default function ProjectCaseStudy() {
                       href={doc.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center gap-3 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.04] hover:border-accent-web/25 transition-all duration-300"
+                      className="lg-card group flex items-center gap-3 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.04] hover:border-accent-web/25 transition-all duration-300"
                     >
                       <div className="w-9 h-9 rounded-xl bg-accent-web/10 border border-accent-web/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
                         <BookOpen className="w-4 h-4 text-accent-web" aria-hidden="true" />
@@ -750,7 +766,7 @@ export default function ProjectCaseStudy() {
                     to={`/projects/${rp.slug}`}
                     className="block group"
                   >
-                    <div className="rounded-[2rem] border border-white/[0.06] bg-white/[0.02] overflow-hidden hover:bg-white/[0.04] hover:border-white/[0.12] transition-all duration-500 h-full">
+                    <div className="lg-card rounded-[2rem] border border-white/[0.06] bg-white/[0.02] overflow-hidden hover:bg-white/[0.04] hover:border-white/[0.12] transition-all duration-500 h-full">
                       <div className="aspect-[16/10] bg-zinc-950 relative overflow-hidden">
                         <ProjectVisual project={rp} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent" />

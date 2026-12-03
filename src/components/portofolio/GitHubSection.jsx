@@ -321,7 +321,7 @@ export default function GitHubSection() {
                   rel="noopener noreferrer"
                   whileHover={shouldReduceMotion ? undefined : { y: -2 }}
                   whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                  className="group inline-flex items-center gap-3 px-8 py-4 bg-accent-web/10 border border-accent-web/20 rounded-2xl hover:bg-accent-web/20 hover:border-accent-web/40 transition-all duration-300 shadow-lg shadow-accent-web/5"
+                  className="lg-control group inline-flex items-center gap-3 px-8 py-4 bg-accent-web/10 border border-accent-web/20 rounded-2xl hover:bg-accent-web/20 hover:border-accent-web/40 transition-all duration-300 shadow-lg shadow-accent-web/5"
                 >
                   <Github className="w-5 h-5 text-accent-web" aria-hidden="true" />
                   <div className="text-left">

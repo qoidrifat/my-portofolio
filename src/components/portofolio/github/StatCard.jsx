@@ -17,7 +17,7 @@ export default function StatCard({ icon: Icon, label, value, accent = 'blue', is
     <motion.div
       whileHover={{ y: -3 }}
       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-      className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.03] transition-all duration-300 h-full"
+      className="lg-card p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.03] transition-all duration-300 h-full"
     >
       <div className={`w-9 h-9 rounded-xl ${accentClass} flex items-center justify-center mb-3`}>
         <Icon className="w-4 h-4" aria-hidden="true" />

@@ -94,7 +94,7 @@ export default function DevInsights({ repos, profile, isLoading, isInView, shoul
     return (
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+          <div key={i} className="lg-card p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
             <SkeletonLine width="60%" height="24px" className="mb-1" />
             <SkeletonLine width="80%" height="10px" />
           </div>
@@ -113,7 +113,7 @@ export default function DevInsights({ repos, profile, isLoading, isInView, shoul
         {insights.map((item, i) => (
           <div
             key={i}
-            className="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.03] transition-all duration-300"
+            className="lg-card p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.03] transition-all duration-300"
           >
             <div className={`w-8 h-8 rounded-xl ${item.accentClass} flex items-center justify-center mb-3`}>
               <item.icon className="w-4 h-4" aria-hidden="true" />

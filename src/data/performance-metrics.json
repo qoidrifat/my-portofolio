@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T08:38:08.731Z",
+  "generatedAt": "2026-12-03T11:31:46.397Z",
   "buildTime": "< 10s",
   "bundles": [
     {
@@ -15,21 +15,21 @@
       "type": "js"
     },
     {
-      "name": "index.css",
-      "size": 94595,
-      "sizeLabel": "92.4 KB",
-      "type": "css"
-    },
-    {
       "name": "index.js",
-      "size": 90955,
-      "sizeLabel": "88.8 KB",
+      "size": 97789,
+      "sizeLabel": "95.5 KB",
       "type": "js"
     },
     {
+      "name": "index.css",
+      "size": 97416,
+      "sizeLabel": "95.1 KB",
+      "type": "css"
+    },
+    {
       "name": "CommandPalette.js",
-      "size": 54055,
-      "sizeLabel": "52.8 KB",
+      "size": 54968,
+      "sizeLabel": "53.7 KB",
       "type": "js"
     },
     {
@@ -40,8 +40,8 @@
     },
     {
       "name": "GitHubSection.js",
-      "size": 43056,
-      "sizeLabel": "42.0 KB",
+      "size": 43216,
+      "sizeLabel": "42.2 KB",
       "type": "js"
     },
     {
@@ -52,8 +52,8 @@
     },
     {
       "name": "HomeBelowFold.js",
-      "size": 40830,
-      "sizeLabel": "39.9 KB",
+      "size": 41026,
+      "sizeLabel": "40.1 KB",
       "type": "js"
     },
     {
@@ -70,57 +70,57 @@
     },
     {
       "name": "TechGroups.js",
-      "size": 35811,
+      "size": 35835,
       "sizeLabel": "35.0 KB",
       "type": "js"
     },
     {
+      "name": "ProjectCaseStudy.js",
+      "size": 27730,
+      "sizeLabel": "27.1 KB",
+      "type": "js"
+    },
+    {
       "name": "PortfolioIntro.js",
-      "size": 27101,
+      "size": 27110,
       "sizeLabel": "26.5 KB",
       "type": "js"
     },
     {
-      "name": "ProjectCaseStudy.js",
-      "size": 26969,
-      "sizeLabel": "26.3 KB",
-      "type": "js"
-    },
-    {
       "name": "ProjectSection.js",
-      "size": 26206,
-      "sizeLabel": "25.6 KB",
+      "size": 26385,
+      "sizeLabel": "25.8 KB",
       "type": "js"
     },
     {
       "name": "NaraWidget.js",
-      "size": 23816,
-      "sizeLabel": "23.3 KB",
+      "size": 23963,
+      "sizeLabel": "23.4 KB",
       "type": "js"
     },
     {
       "name": "TechStackSection.js",
-      "size": 8748,
-      "sizeLabel": "8.5 KB",
+      "size": 8775,
+      "sizeLabel": "8.6 KB",
       "type": "js"
     },
     {
       "name": "TerminalEasterEgg.js",
-      "size": 7328,
+      "size": 7337,
       "sizeLabel": "7.2 KB",
       "type": "js"
     }
   ],
   "summary": {
-    "totalJsSize": 901104,
-    "totalJsSizeLabel": "880.0 KB",
-    "totalCssSize": 94595,
-    "totalCssSizeLabel": "92.4 KB",
-    "totalPageSize": 1005048,
-    "totalPageSizeLabel": "981.5 KB",
+    "totalJsSize": 910363,
+    "totalJsSizeLabel": "889.0 KB",
+    "totalCssSize": 97416,
+    "totalCssSizeLabel": "95.1 KB",
+    "totalPageSize": 1017128,
+    "totalPageSizeLabel": "993.3 KB",
     "totalBundles": 18,
     "totalSourceFiles": 73,
-    "totalLinesOfCode": 16408,
+    "totalLinesOfCode": 16779,
     "jsxComponents": 51
   },
   "scoresEstimated": {

@@ -68,7 +68,7 @@ const TechCard = React.forwardRef(({ item, index, isExpanded, onToggle, lang }, 
   const catLabel = lang === 'id' ? (TECH_CAT_LABELS_ID[item.categoryId] || item.categoryLabel) : item.categoryLabel;
   return (
     <motion.div ref={ref} layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10, scale: 0.95 }} transition={{ duration: 0.35, delay: index * 0.03, ease: [0.16, 1, 0.3, 1] }}>
-      <button onClick={() => onToggle(item.name)} className={"w-full text-left rounded-2xl border transition-all duration-300 overflow-hidden group " + (isExpanded ? "border-accent-web/30 bg-accent-web/5" : "border-white/[0.06] bg-white/[0.02] hover:border-white/[0.15] hover:bg-white/[0.04]")}>
+      <button onClick={() => onToggle(item.name)} className={"lg-card w-full text-left rounded-2xl border transition-all duration-300 overflow-hidden group " + (isExpanded ? "border-accent-web/30 bg-accent-web/5" : "border-white/[0.06] bg-white/[0.02] hover:border-white/[0.15] hover:bg-white/[0.04]")}>
         <div className="flex items-center gap-4 px-5 py-4">
           <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/[0.06] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-accent-web/10 transition-all duration-300">
             <item.icon className="text-lg text-zinc-300 group-hover:text-accent-web transition-colors duration-300" aria-hidden="true" />
@@ -182,7 +182,7 @@ export default function TechStackSection() {
 
         <motion.div initial={{ opacity: 0, y: 10 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5, delay: 0.25 }} className="flex flex-wrap items-center justify-center gap-2 mb-12">
           {filters.map(f => (
-            <button key={f.id} onClick={() => { setActiveFilter(f.id); setExpandedItems(new Set()); }} className={"relative px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-300 " + (activeFilter === f.id ? "text-white bg-accent-web/15 border border-accent-web/30 shadow-lg shadow-accent-web/10" : "text-zinc-400 bg-white/[0.04] border border-white/[0.06] hover:text-zinc-200 hover:bg-white/[0.08] hover:border-white/[0.12]")}>
+            <button key={f.id} onClick={() => { setActiveFilter(f.id); setExpandedItems(new Set()); }} className={"relative px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-300 " + (activeFilter === f.id ? "lg-pill text-white bg-accent-web/15 border border-accent-web/30 shadow-lg shadow-accent-web/10" : "lg-control text-zinc-400 bg-white/[0.04] border border-white/[0.06] hover:text-zinc-200 hover:bg-white/[0.08] hover:border-white/[0.12]")}>
               {lang === 'id' ? (TECH_CAT_LABELS_ID[f.id] || f.label) : f.label}
               {activeFilter === f.id && <motion.div layoutId="activeFilter" className="absolute inset-0 rounded-xl border border-accent-web/20" transition={{ type: "spring", bounce: 0.15, duration: 0.4 }} />}
             </button>

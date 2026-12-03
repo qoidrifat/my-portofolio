@@ -517,7 +517,7 @@ const PortfolioTerminal = memo(function PortfolioTerminal({
 
   return (
     <div
-      className="relative overflow-hidden w-full"
+      className="lg-sheet relative overflow-hidden w-full"
       aria-hidden="true"
       style={{
         maxWidth: 'min(620px, calc(100vw - 32px))',

@@ -37,7 +37,7 @@ function ArchNode({ node, index, isInView, shouldReduceMotion }) {
       initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.45, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative p-3.5 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.05] hover:border-accent-web/30 transition-all duration-300"
+      className="lg-card group relative p-3.5 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.05] hover:border-accent-web/30 transition-all duration-300"
     >
       <div className="flex items-center gap-3">
         <div className="w-9 h-9 rounded-xl bg-accent-web/10 border border-accent-web/20 flex items-center justify-center shrink-0 group-hover:bg-accent-web/20 group-hover:scale-105 transition-all duration-300">

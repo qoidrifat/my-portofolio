@@ -182,7 +182,7 @@ export default function NaraChatPanel({ open, onClose, onStateChange, seed = nul
           aria-label={t.chatTitle + ' — ' + t.chatSubtitle}
           style={{ zIndex: 60 }}
           className={
-            'fixed z-[60] flex flex-col overflow-hidden ' +
+            'lg-sheet fixed z-[60] flex flex-col overflow-hidden ' +
             'border border-white/10 bg-zinc-950/95 backdrop-blur-md shadow-2xl ' +
             'inset-x-0 bottom-0 h-[82dvh] rounded-t-2xl ' +
             'sm:inset-x-auto sm:bottom-32 sm:right-6 sm:h-[560px] sm:max-h-[70vh] sm:w-[380px] sm:rounded-2xl'
@@ -213,7 +213,7 @@ export default function NaraChatPanel({ open, onClose, onStateChange, seed = nul
 
           {/* Messages */}
           <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
-            <p className="mx-auto max-w-[92%] rounded-xl border border-white/5 bg-white/[0.03] px-3 py-2 text-[13px] leading-relaxed text-zinc-300">
+            <p className="lg-card mx-auto max-w-[92%] rounded-xl border border-white/5 bg-white/[0.03] px-3 py-2 text-[13px] leading-relaxed text-zinc-300">
               {t.chatIntro}
             </p>
 
@@ -227,7 +227,7 @@ export default function NaraChatPanel({ open, onClose, onStateChange, seed = nul
                       type="button"
                       onClick={() => submit(s)}
                       disabled={busy}
-                      className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-zinc-300 transition-colors hover:border-accent-web/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web disabled:opacity-50"
+                      className="lg-pill rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-zinc-300 transition-colors hover:border-accent-web/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web disabled:opacity-50"
                     >
                       {s}
                     </button>
@@ -250,8 +250,8 @@ export default function NaraChatPanel({ open, onClose, onStateChange, seed = nul
                 return (
                   <div key={i} className="flex justify-end">
                     <div
-                      className="max-w-[85%] rounded-[10px] rounded-br-[4px] px-2.5 py-1.5 text-[12px] font-medium leading-[1.4]"
-                      style={{ background: SURFACE.userBubble, color: SURFACE.userBubbleText }}
+                      className="lg-pill max-w-[85%] rounded-[10px] rounded-br-[4px] border border-transparent px-2.5 py-1.5 text-[12px] font-medium leading-[1.4]"
+                      style={{ background: 'var(--nara-user-bubble, #1C1C20)', color: SURFACE.userBubbleText }}
                     >
                       {m.content}
                     </div>
@@ -322,13 +322,13 @@ export default function NaraChatPanel({ open, onClose, onStateChange, seed = nul
                 maxLength={500}
                 autoComplete="off"
                 disabled={busy}
-                className="flex-1 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[13px] text-white placeholder:text-zinc-600 focus:border-accent-web/40 focus:outline-none focus:ring-1 focus:ring-accent-web/40 disabled:opacity-50"
+                className="lg-input flex-1 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[13px] text-white placeholder:text-zinc-600 focus:border-accent-web/40 focus:outline-none focus:ring-1 focus:ring-accent-web/40 disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={busy || !input.trim()}
                 aria-label={t.send}
-                className="rounded-xl bg-accent-web/20 p-2.5 text-accent-web transition-colors hover:bg-accent-web/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web disabled:opacity-40"
+                className="lg-cta rounded-xl bg-accent-web/20 p-2.5 text-accent-web transition-colors hover:bg-accent-web/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web disabled:opacity-40"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
               </button>

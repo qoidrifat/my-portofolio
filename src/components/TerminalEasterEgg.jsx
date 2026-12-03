@@ -251,7 +251,7 @@ export default function TerminalEasterEgg() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.99 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-3xl pointer-events-auto overflow-hidden border border-[#30363d] rounded-lg shadow-[0_24px_70px_-12px_rgba(0,0,0,0.9)]"
+            className="lg-sheet relative w-full max-w-3xl pointer-events-auto overflow-hidden border border-[#30363d] rounded-xl shadow-[0_24px_70px_-12px_rgba(0,0,0,0.9)]"
             style={{ background: '#0d1117' }}
             onClick={(e) => e.stopPropagation()}
           >
