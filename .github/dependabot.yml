@@ -29,6 +29,9 @@ updates:
       - dependency-name: "@types/node"
         versions:
           - ">= 25.0.0"
+      - dependency-name: "@testing-library/jest-dom"
+        update-types:
+          - version-update:semver-major
 
   # Keeps the SHA pins in .github/workflows/*.yml current.
   - package-ecosystem: github-actions
