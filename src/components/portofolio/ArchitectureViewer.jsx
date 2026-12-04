@@ -156,11 +156,11 @@ export default function ArchitectureViewer({ architecture, compact = false }) {
       {foot.length > 0 && (
         <div className="mt-10">
           <div className="flex items-center gap-3 mb-4">
-            <div className="flex-1 h-px bg-white/[0.06]" />
+            <div className="lg-divider flex-1 h-px bg-white/[0.06]" />
             <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-zinc-600">
               Observability · Testing · Quality
             </span>
-            <div className="flex-1 h-px bg-white/[0.06]" />
+            <div className="lg-divider flex-1 h-px bg-white/[0.06]" />
           </div>
           <div className="grid gap-2.5 grid-cols-1 sm:grid-cols-3">
             {foot.map((node, i) => (

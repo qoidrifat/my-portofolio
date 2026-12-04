@@ -263,7 +263,7 @@ function TimelineCard({ item, index, isLeft, isExpanded, onToggle, lang }) {
         <div
           className={`w-12 h-12 rounded-full ${nodeBgStyles[colorKey] || nodeBgStyles.blue} border-4 ${nodeBorderStyles[colorKey] || nodeBorderStyles.blue} flex items-center justify-center shadow-xl ${shadowGlowStyles[colorKey] || shadowGlowStyles.blue} hover:scale-110 transition-transform duration-300`}
         >
-          <Icon className="w-5 h-5 text-white" aria-hidden="true" />
+          <Icon className="lg-node-icon w-5 h-5 text-white" aria-hidden="true" />
         </div>
       </div>
     </div>
@@ -320,12 +320,12 @@ export default function CareerTimelineSection() {
         <div className="relative max-w-5xl mx-auto">
           {/* Animated vertical line (desktop only — mobile keeps full-width cards rail-free) */}
           <div className="hidden md:block absolute left-1/2 -translate-x-px top-0 bottom-0 w-px z-0">
-            <div className="absolute inset-0 bg-white/[0.06]" />
+            <div className="lg-rail absolute inset-0 bg-white/[0.06]" />
             <motion.div
               initial={{ scaleY: 0 }}
               animate={isSectionInView ? { scaleY: 1 } : {}}
               transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute top-0 left-0 w-full origin-top bg-white/20"
+              className="lg-rail absolute top-0 left-0 w-full origin-top bg-white/20"
               style={{ height: '100%' }}
             />
           </div>
@@ -354,7 +354,7 @@ export default function CareerTimelineSection() {
           className="flex flex-wrap items-center justify-center gap-4 mt-16"
         >
           {Object.entries(categoryConfig).map(([key, cfg]) => (
-            <div key={key} className="flex items-center gap-2 px-3 py-1.5 bg-white/[0.02] border border-white/[0.06] rounded-xl">
+            <div key={key} className="lg-pill flex items-center gap-2 px-3 py-1.5 bg-white/[0.02] border border-white/[0.06] rounded-xl">
               <span className={`w-2.5 h-2.5 rounded-full ${legendDotStyles[cfg.color]} border`} />
               <span className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">
                 {lang === 'id' ? cfg.labelId : cfg.label}

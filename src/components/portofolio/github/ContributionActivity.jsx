@@ -66,7 +66,7 @@ export default function ContributionActivity({ repos, isLoading, isInView, shoul
       </div>
 
       <div className="relative">
-        <div className="absolute left-[11px] top-2 bottom-0 w-px bg-white/[0.06]" />
+        <div className="lg-divider absolute left-[11px] top-2 bottom-0 w-px bg-white/[0.06]" />
         <div className="space-y-0">
           {recentActivity.map((repo, i) => (
             <motion.a

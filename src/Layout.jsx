@@ -105,27 +105,29 @@ export default function Layout({ children }) {
           paddingTop: 'env(safe-area-inset-top, 0px)',
           background: isScrolled
             ? isLiquidGlass
-              ? 'rgba(243, 242, 237, 0.78)'
+              ? 'rgba(252, 252, 250, 0.96)'
               : 'rgba(9, 9, 11, 0.82)'
-            : 'transparent',
-          backdropFilter: isScrolled
+            : isLiquidGlass
+              ? 'rgba(243, 242, 237, 0.92)'
+              : 'transparent',
+          backdropFilter: isScrolled || isLiquidGlass
             ? isLiquidGlass
               ? 'blur(10px)'
               : 'blur(16px) saturate(180%)'
             : 'none',
-          WebkitBackdropFilter: isScrolled
+          WebkitBackdropFilter: isScrolled || isLiquidGlass
             ? isLiquidGlass
               ? 'blur(10px)'
               : 'blur(16px) saturate(180%)'
             : 'none',
-          borderBottom: isScrolled
+          borderBottom: isScrolled || isLiquidGlass
             ? isLiquidGlass
-              ? '1px solid rgba(32, 41, 41, 0.12)'
+              ? '1px solid #d4ded9'
               : '1px solid rgba(255,255,255,0.06)'
             : '1px solid transparent',
           boxShadow: isScrolled
             ? isLiquidGlass
-              ? 'inset 0 1px 0 rgba(255,255,255,0.78), 0 8px 24px rgba(19, 37, 41, 0.08)'
+              ? 'inset 0 1px 0 #ffffff, 0 6px 20px rgba(19, 37, 41, 0.08)'
               : '0 1px 40px rgba(0,0,0,0.3)'
             : 'none',
         }}
@@ -276,7 +278,9 @@ export default function Layout({ children }) {
                   >
                     <span
                       className={`w-5 h-5 rounded-full border-2 transition-all duration-200 block ${
-                        currentTheme.id === t.id ? 'border-white scale-110' : 'border-transparent opacity-55 hover:opacity-85'
+                        currentTheme.id === t.id
+                          ? isLiquidGlass ? 'border-zinc-900 scale-110 shadow-sm' : 'border-white scale-110'
+                          : 'border-transparent opacity-60 hover:opacity-90'
                       }`}
                       style={{ backgroundColor: t.primary }}
                     />
@@ -300,7 +304,7 @@ export default function Layout({ children }) {
                     aria-pressed={material === m.id}
                     className={`px-2.5 py-1 rounded-full transition-all ${
                       material === m.id
-                        ? 'lg-pill bg-accent-web text-accent-web-foreground font-semibold'
+                        ? 'lg-cta bg-accent-web text-accent-web-foreground font-semibold'
                         : 'text-zinc-400 hover:text-white'
                     }`}
                   >
@@ -406,7 +410,7 @@ export default function Layout({ children }) {
                 className="flex flex-col items-center md:items-start gap-2"
                 whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
               >
-                <OptimizedImage src={profile.brand.primary} alt="QoidLab — Build. Innovate. Inspire." className="h-11 w-auto" />
+                <OptimizedImage src={isLiquidGlass ? profile.brand.light : profile.brand.primary} alt="QoidLab — Build. Innovate. Inspire." className="h-11 w-auto" />
                 <p className="text-text-body text-sm font-medium tracking-wide">{profile.role}</p>
               </motion.div>
               <p className="text-text-muted text-sm max-w-xs mx-auto md:mx-0">
@@ -486,7 +490,7 @@ export default function Layout({ children }) {
                           {currentTheme.id === t.id && (
                             <motion.span
                               layoutId="footerThemeDot"
-                              className="absolute inset-0 rounded-full border border-white/40"
+                              className={`absolute inset-0 rounded-full border-2 ${isLiquidGlass ? 'border-zinc-900' : 'border-white/50'}`}
                               transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
                             />
                           )}
@@ -512,7 +516,7 @@ export default function Layout({ children }) {
                           aria-pressed={material === m.id}
                           className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full transition-all ${
                             material === m.id
-                              ? 'lg-pill bg-accent-web text-accent-web-foreground font-semibold'
+                              ? 'lg-cta bg-accent-web text-accent-web-foreground font-semibold'
                               : 'text-zinc-400 hover:text-white'
                           }`}
                         >

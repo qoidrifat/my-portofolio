@@ -27,8 +27,8 @@ function getLevelLabel(v, lang) {
 
 function getLevelColor(v) {
   if (v >= 75) return "hsl(var(--accent-web))";
-  if (v >= 55) return "rgb(52, 211, 153)";
-  return "rgb(96, 165, 250)";
+  if (v >= 55) return "var(--tech-lvl-mid, rgb(52, 211, 153))";
+  return "var(--tech-lvl-base, rgb(96, 165, 250))";
 }
 
 const allTech = techCategories.flatMap(cat =>
@@ -50,7 +50,7 @@ function MarqueeRow({ items, direction, speed, shouldReduceMotion }) {
         className="flex flex-nowrap gap-4 min-w-full"
       >
         {[...items, ...items].map((t, i) => (
-          <div key={t.name + i} className="flex items-center gap-3 px-6 py-4 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm hover:bg-white/10 hover:border-accent-web/30 transition-all duration-300">
+          <div key={t.name + i} className="lg-card flex items-center gap-3 px-6 py-4 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm hover:bg-white/10 hover:border-accent-web/30 transition-all duration-300">
             <t.icon className="text-2xl text-zinc-400" aria-hidden="true" />
             <span className="text-sm font-bold text-zinc-300">{t.name}</span>
           </div>

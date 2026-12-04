@@ -143,7 +143,7 @@ export default function SegmentedNav({ items, onSelect, className = '' }) {
               className="relative z-10 flex-1 whitespace-nowrap rounded-[9px] px-3 py-2 text-sm hover:bg-white/[0.06]"
               style={{
                 fontWeight: 500,
-                color: near ? '#FFFFFF' : 'rgba(161,161,170,0.9)',
+                color: near ? 'var(--seg-active, #FFFFFF)' : 'var(--seg-idle, rgba(161,161,170,0.9))',
                 transition: 'color 260ms ease-out, background-color 200ms ease-out',
               }}
             >
@@ -153,7 +153,7 @@ export default function SegmentedNav({ items, onSelect, className = '' }) {
                 className="pointer-events-none absolute inset-0 flex items-center justify-center px-3"
                 style={{
                   fontWeight: 600,
-                  color: '#FFFFFF',
+                  color: 'var(--seg-active, #FFFFFF)',
                   opacity: near ? 1 : 0,
                   transition: 'opacity 300ms ease-out',
                 }}

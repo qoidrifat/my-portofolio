@@ -180,7 +180,7 @@ export default function ContactSection() {
   return (
     <section className="lg-canvas py-24 md:py-32 relative overflow-hidden bg-zinc-950 scroll-mt-20">
       {/* Background decoration */}
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[hsl(var(--accent-web))]/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="lg-hide-neon absolute bottom-0 right-0 w-[500px] h-[500px] bg-[hsl(var(--accent-web))]/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
