@@ -84,7 +84,7 @@ export default function LanguageChart({ repos, isLoading, isInView, shouldReduce
               cy={cy}
               r={normalizedR}
               fill="none"
-              stroke="rgba(255,255,255,0.04)"
+              stroke="var(--lg-track, rgba(255,255,255,0.04))"
               strokeWidth={strokeWidth}
             />
             {segments.map((seg, i) => {
@@ -136,7 +136,7 @@ export default function LanguageChart({ repos, isLoading, isInView, shouldReduce
               />
               <span className="text-xs text-zinc-400 flex-1 truncate">{lang.name}</span>
               <div className="flex items-center gap-2">
-                <div className="w-16 md:w-24 h-1.5 rounded-full bg-white/[0.04] overflow-hidden">
+                <div className="lg-track w-16 md:w-24 h-1.5 rounded-full bg-white/[0.04] overflow-hidden">
                   <div
                     className="h-full rounded-full transition-all duration-500"
                     style={{
@@ -156,7 +156,7 @@ export default function LanguageChart({ repos, isLoading, isInView, shouldReduce
               <span className="w-2.5 h-2.5 rounded-full shrink-0 bg-zinc-600" />
               <span className="text-xs text-zinc-400 flex-1">{isId ? 'Lainnya' : 'Others'}</span>
               <div className="flex items-center gap-2">
-                <div className="w-16 md:w-24 h-1.5 rounded-full bg-white/[0.04] overflow-hidden">
+                <div className="lg-track w-16 md:w-24 h-1.5 rounded-full bg-white/[0.04] overflow-hidden">
                   <div
                     className="h-full rounded-full bg-zinc-600"
                     style={{ width: `${Math.round((othersCount / total) * 100)}%` }}

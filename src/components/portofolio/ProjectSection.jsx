@@ -332,8 +332,8 @@ export default function ProjectSection() {
   return (
     <section id="projects" className="py-28 md:py-40 relative overflow-hidden scroll-mt-20" ref={ref}>
       {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-[550px] h-[550px] bg-accent-web/5 rounded-full blur-[140px] pointer-events-none" aria-hidden="true" />
-      <div className="absolute bottom-0 left-0 w-[550px] h-[550px] bg-accent-ai/5 rounded-full blur-[140px] pointer-events-none" aria-hidden="true" />
+      <div className="lg-hide-neon absolute top-0 right-0 w-[550px] h-[550px] bg-accent-web/5 rounded-full blur-[140px] pointer-events-none" aria-hidden="true" />
+      <div className="lg-hide-neon absolute bottom-0 left-0 w-[550px] h-[550px] bg-accent-ai/5 rounded-full blur-[140px] pointer-events-none" aria-hidden="true" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
@@ -463,7 +463,7 @@ export default function ProjectSection() {
             href="https://github.com/qoidrifat"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-4 px-8 py-4 bg-zinc-900/60 border border-zinc-800 rounded-2xl hover:border-accent-web/40 hover:bg-zinc-900 transition-all duration-300 shadow-xl shadow-black/20"
+            className="lg-card group inline-flex items-center gap-4 px-8 py-4 bg-zinc-900/60 border border-zinc-800 rounded-2xl hover:border-accent-web/40 hover:bg-zinc-900 transition-all duration-300 shadow-xl shadow-black/20"
           >
             <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/5 group-hover:border-accent-web/30 transition-colors">
               <Code2 className="w-5 h-5 text-zinc-400 group-hover:text-accent-web transition-colors" aria-hidden="true" />

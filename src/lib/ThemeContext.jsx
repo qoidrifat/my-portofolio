@@ -59,7 +59,7 @@ function getSnellDisplacementMapUrl() {
     const img = ctx.createImageData(w, h);
     const data = img.data;
     const r = h * 0.5; // full capsule endcap radius
-    const rim = 14;    // optical bevel width in map pixels
+    const rim = 10;    // crisp optical bevel width in map pixels
     const halfW = w * 0.5;
     const halfH = h * 0.5;
     const innerHalfW = halfW - r;
@@ -119,7 +119,7 @@ function LiquidGlassOptics() {
       <defs>
         <filter id="lg-refract" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
           <feImage href={mapUrl} x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="lensMap" />
-          <feDisplacementMap in="SourceGraphic" in2="lensMap" scale="16" xChannelSelector="R" yChannelSelector="G" />
+          <feDisplacementMap in="SourceGraphic" in2="lensMap" scale="8" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </defs>
     </svg>

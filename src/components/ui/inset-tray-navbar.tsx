@@ -98,10 +98,10 @@ export function InsetTrayNavbar({
               onMouseEnter={() => setHovered(item.name)}
               onFocus={() => setHovered(item.name)}
               onClick={() => handleSelect(item)}
-              className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap select-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web ${
+              className={`relative px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap select-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web ${
                 isSelected
-                  ? "text-zinc-100"
-                  : "text-zinc-400 hover:text-zinc-100"
+                  ? "font-semibold text-zinc-100"
+                  : "font-medium text-zinc-400 hover:text-zinc-100"
               }`}
             >
               <AnimatePresence>
@@ -113,7 +113,7 @@ export function InsetTrayNavbar({
                     animate={{ opacity: isSelected ? 0.35 : 1 }}
                     exit={reduced ? { opacity: 0 } : { opacity: 0 }}
                     transition={reduced ? { duration: 0 } : { ...SPRING, opacity: { duration: 0.16 } }}
-                    className="pointer-events-none absolute inset-0 z-0 rounded-full bg-white/10"
+                    className="lg-nav-hover pointer-events-none absolute inset-0 z-0 rounded-full bg-white/10"
                   />
                 )}
               </AnimatePresence>

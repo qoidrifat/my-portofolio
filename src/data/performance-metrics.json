@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T11:57:14.227Z",
+  "generatedAt": "2026-12-04T06:38:13.890Z",
   "buildTime": "< 10s",
   "bundles": [
     {
@@ -16,14 +16,14 @@
     },
     {
       "name": "index.css",
-      "size": 102649,
-      "sizeLabel": "100.2 KB",
+      "size": 104783,
+      "sizeLabel": "102.3 KB",
       "type": "css"
     },
     {
       "name": "index.js",
-      "size": 97800,
-      "sizeLabel": "95.5 KB",
+      "size": 97914,
+      "sizeLabel": "95.6 KB",
       "type": "js"
     },
     {
@@ -40,8 +40,8 @@
     },
     {
       "name": "GitHubSection.js",
-      "size": 43216,
-      "sizeLabel": "42.2 KB",
+      "size": 43643,
+      "sizeLabel": "42.6 KB",
       "type": "js"
     },
     {
@@ -52,8 +52,8 @@
     },
     {
       "name": "HomeBelowFold.js",
-      "size": 41080,
-      "sizeLabel": "40.1 KB",
+      "size": 41130,
+      "sizeLabel": "40.2 KB",
       "type": "js"
     },
     {
@@ -70,7 +70,7 @@
     },
     {
       "name": "TechGroups.js",
-      "size": 35835,
+      "size": 35857,
       "sizeLabel": "35.0 KB",
       "type": "js"
     },
@@ -88,8 +88,8 @@
     },
     {
       "name": "ProjectSection.js",
-      "size": 26447,
-      "sizeLabel": "25.8 KB",
+      "size": 26481,
+      "sizeLabel": "25.9 KB",
       "type": "js"
     },
     {
@@ -100,7 +100,7 @@
     },
     {
       "name": "TechStackSection.js",
-      "size": 8775,
+      "size": 8826,
       "sizeLabel": "8.6 KB",
       "type": "js"
     },
@@ -112,15 +112,15 @@
     }
   ],
   "summary": {
-    "totalJsSize": 910716,
-    "totalJsSizeLabel": "889.4 KB",
-    "totalCssSize": 102649,
-    "totalCssSizeLabel": "100.2 KB",
-    "totalPageSize": 1022714,
-    "totalPageSizeLabel": "998.7 KB",
+    "totalJsSize": 911414,
+    "totalJsSizeLabel": "890.1 KB",
+    "totalCssSize": 104783,
+    "totalCssSizeLabel": "102.3 KB",
+    "totalPageSize": 1025546,
+    "totalPageSizeLabel": "1001.5 KB",
     "totalBundles": 18,
     "totalSourceFiles": 73,
-    "totalLinesOfCode": 16884,
+    "totalLinesOfCode": 16933,
     "jsxComponents": 51
   },
   "scoresEstimated": {

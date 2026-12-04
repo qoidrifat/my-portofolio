@@ -110,7 +110,7 @@ function ScoreGauge({ label, score, delay }) {
       <div className="relative w-24 h-24 mx-auto mb-3">
         {/* Background circle */}
         <svg className="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.04)" strokeWidth="8" />
+          <circle cx="50" cy="50" r="42" fill="none" stroke="var(--lg-track, rgba(255,255,255,0.04))" strokeWidth="8" />
           <motion.circle
             cx="50" cy="50" r="42" fill="none"
             stroke="currentColor" strokeWidth="8" strokeLinecap="round"
@@ -140,7 +140,7 @@ function BundleBar({ bundle, maxSize, index }) {
       <span className="w-28 text-[10px] font-medium text-zinc-400 truncate text-right shrink-0 leading-tight" title={bundle.name}>
         {bundle.name}
       </span>
-      <div className="flex-1 h-5 rounded-lg bg-white/[0.04] overflow-hidden relative">
+      <div className="lg-track flex-1 h-5 rounded-lg bg-white/[0.04] overflow-hidden relative">
         <motion.div
           initial={{ width: 0 }}
           animate={isInView ? { width: `${pct}%` } : {}}
@@ -148,7 +148,7 @@ function BundleBar({ bundle, maxSize, index }) {
           className={`h-full rounded-lg ${
             bundle.size > 100000 ? 'bg-amber-500' : bundle.size > 50000 ? 'bg-accent-web' : 'bg-emerald-500'
           }`}
-          style={{ opacity: 0.7 }}
+          style={{ opacity: 0.9 }}
         />
       </div>
       <span className="w-16 text-[10px] font-semibold text-zinc-300 text-right shrink-0">{bundle.sizeLabel}</span>
@@ -259,12 +259,12 @@ export default function PerformanceSection() {
               </div>
               <div className="flex-1">
                 {/* Visual breakdown bar */}
-                <div className="h-4 rounded-full bg-white/[0.04] overflow-hidden flex">
+                <div className="lg-track h-4 rounded-full bg-white/[0.04] overflow-hidden flex">
                   {loadBreakdown.map(item => (
                     <div
                       key={item.label}
                       className={`${item.color} h-full`}
-                      style={{ width: `${(item.size / summary.totalPageSize) * 100}%`, opacity: 0.7 }}
+                      style={{ width: `${(item.size / summary.totalPageSize) * 100}%`, opacity: 0.9 }}
                       title={`${item.label}: ${(item.size / 1024).toFixed(1)} KB`}
                     />
                   ))}
@@ -291,7 +291,7 @@ export default function PerformanceSection() {
 
         {/* ── Footer note ── */}
         <FadeIn delay={0.6}>
-          <div className="flex items-start gap-3 p-5 rounded-2xl bg-amber-500/5 border border-amber-500/10 max-w-2xl mx-auto">
+          <div className="lg-card flex items-start gap-3 p-5 rounded-2xl bg-amber-500/5 border border-amber-500/10 max-w-2xl mx-auto">
             <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
             <div className="text-xs text-zinc-400 leading-relaxed">
               <span className="font-bold text-zinc-300">{t.noteLead}</span> {t.noteBody}

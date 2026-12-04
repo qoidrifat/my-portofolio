@@ -3,11 +3,11 @@ export const HEATMAP_CELL = 13;
 export const HEATMAP_GAP = 3;
 export const HEATMAP_RADIUS = 3;
 export const HEATMAP_LEVELS = [
-  { threshold: 0,  fill: 'rgba(255,255,255,0.04)' },
-  { threshold: 1,  fill: 'rgba(6,78,59,0.35)' },
-  { threshold: 4,  fill: 'rgba(4,120,87,0.50)' },
-  { threshold: 8,  fill: 'rgba(5,150,105,0.60)' },
-  { threshold: 14, fill: 'rgba(16,185,129,0.70)' },
+  { threshold: 0,  fill: 'var(--lg-cell-0, rgba(255,255,255,0.04))' },
+  { threshold: 1,  fill: 'var(--lg-cell-1, rgba(6,78,59,0.35))' },
+  { threshold: 4,  fill: 'var(--lg-cell-2, rgba(4,120,87,0.50))' },
+  { threshold: 8,  fill: 'var(--lg-cell-3, rgba(5,150,105,0.60))' },
+  { threshold: 14, fill: 'var(--lg-cell-4, rgba(16,185,129,0.70))' },
 ];
 
 // ── Formatting ──────────────────────────────────────────────────────────────

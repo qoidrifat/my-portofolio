@@ -26,6 +26,13 @@ const COPY = {
   },
 };
 
+const ACCENT_COLORS = {
+  blue: 'text-accent-web bg-accent-web/10 border border-accent-web/20',
+  emerald: 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20',
+  violet: 'text-violet-400 bg-violet-500/10 border border-violet-500/20',
+  amber: 'text-amber-400 bg-amber-500/10 border border-amber-500/20',
+};
+
 export default function DevInsights({ repos, profile, isLoading, isInView, shouldReduceMotion }) {
   const { lang } = useLanguage();
   const t = useCopy(COPY);
@@ -115,7 +122,7 @@ export default function DevInsights({ repos, profile, isLoading, isInView, shoul
             key={i}
             className="lg-card p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.03] transition-all duration-300"
           >
-            <div className={`w-8 h-8 rounded-xl ${item.accentClass} flex items-center justify-center mb-3`}>
+            <div className={`w-8 h-8 rounded-xl ${ACCENT_COLORS[item.accent] || ACCENT_COLORS.blue} flex items-center justify-center mb-3`}>
               <item.icon className="w-4 h-4" aria-hidden="true" />
             </div>
             <div>
