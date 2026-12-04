@@ -598,6 +598,15 @@ img {
   box-shadow: 0 6px 20px rgba(19,37,41,.10), inset 0 1px 0 #fff;
 }
 [data-material="liquid-glass"] .lg-control:hover { background: #fff !important; border-color: #8da39d !important; }
+[data-material="liquid-glass"] .lg-menu-btn {
+  background: #fff !important;
+  border-color: #9cb0a9 !important;
+  color: #18262e !important;
+  box-shadow: 0 4px 14px rgba(19,37,41,.14), inset 0 1px 0 #fff;
+}
+[data-material="liquid-glass"] .lg-menu-btn:hover { background: #e4efeb !important; border-color: #557b79 !important; }
+[data-material="liquid-glass"] .lg-menu-btn[aria-expanded="true"] { background: #25414a !important; border-color: #25414a !important; color: #fff !important; }
+[data-material="liquid-glass"] .lg-menu-btn:active { transform: none !important; }
 [data-material="liquid-glass"] [data-liquid-scene="dark"] .lg-control {
   background: rgba(18,32,40,.82) !important;
   border-color: rgba(255,255,255,.32) !important;
@@ -709,7 +718,7 @@ img {
 [data-material="liquid-glass"] :is(.border-white\/\[0\.06\], .border-white\/\[0\.08\], .border-white\/10, .border-white\/5, .border-zinc-800, .border-zinc-700\/50) { border-color: #cfd8d3; }
 [data-material="liquid-glass"] :is(.bg-zinc-950, .bg-zinc-950\/80, .bg-zinc-950\/60, .bg-zinc-950\/30) { background-color: #f3f2ed; }
 [data-material="liquid-glass"] :is(.bg-zinc-900\/40, .bg-zinc-900\/50, .bg-zinc-900\/60, .bg-zinc-800\/50, .bg-zinc-800\/60, .bg-white\/\[0\.02\], .bg-white\/\[0\.03\], .bg-white\/\[0\.04\], .bg-white\/\[0\.06\], .bg-white\/5, .bg-white\/10) { background-color: #e4efeb; }
-[data-material="liquid-glass"] .hover\:bg-zinc-900:hover { background-color: #e8f1ee !important; }
+[data-material="liquid-glass"] :is(.hover\:bg-zinc-900, .hover\:bg-zinc-800\/60, .hover\:bg-zinc-800\/80):hover { background-color: #dce9e4 !important; }
 
 /* Preserve crisp light-on-dark typography inside Deep Sea Scenes & photo overlays */
 [data-material="liquid-glass"] [data-liquid-scene="dark"] :is(.text-white, .text-zinc-100, .text-zinc-200) { color: #fff !important; }

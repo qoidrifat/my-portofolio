@@ -144,18 +144,18 @@ export function InsetTrayNavbar({
       aria-controls={drawerId}
       aria-haspopup="menu"
       onClick={() => setMobileOpen((prev) => !prev)}
-      className="lg-control inline-flex lg:hidden items-center justify-center w-10 h-10 rounded-full border border-zinc-800 bg-[#09090b] text-zinc-200 hover:bg-zinc-800/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
+      className="lg-control lg-menu-btn inline-flex lg:hidden items-center justify-center w-11 h-11 rounded-full border border-zinc-800 bg-[#09090b] text-zinc-200 hover:bg-zinc-800/80 transition-colors touch-manipulation select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
     >
-      <span aria-hidden="true" className="relative w-4 h-4 flex items-center justify-center">
+      <span aria-hidden="true" className="relative w-5 h-5 flex items-center justify-center pointer-events-none">
         <motion.span
-          animate={mobileOpen ? { y: 0, rotate: 45 } : { y: -3.5, rotate: 0 }}
+          animate={mobileOpen ? { y: 0, rotate: 45 } : { y: -4, rotate: 0 }}
           transition={reduced ? { duration: 0 } : SPRING}
-          className="absolute block w-4 h-[1.75px] rounded-full bg-zinc-200"
+          className="absolute block w-[18px] h-[2px] rounded-full bg-current"
         />
         <motion.span
-          animate={mobileOpen ? { y: 0, rotate: -45 } : { y: 3.5, rotate: 0 }}
+          animate={mobileOpen ? { y: 0, rotate: -45 } : { y: 4, rotate: 0 }}
           transition={reduced ? { duration: 0 } : SPRING}
-          className="absolute block w-4 h-[1.75px] rounded-full bg-zinc-200"
+          className="absolute block w-[18px] h-[2px] rounded-full bg-current"
         />
       </span>
     </button>
@@ -246,18 +246,19 @@ export function InsetTrayNavbar({
                         role="menuitem"
                         aria-current={isActive ? "page" : undefined}
                         onClick={() => handleSelect(item)}
-                        className={`relative w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                        className={`relative w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium touch-manipulation transition-colors ${
                           isActive
-                            ? "text-zinc-100"
+                            ? "font-semibold text-zinc-100"
                             : "text-zinc-400 hover:bg-zinc-800/60 hover:text-zinc-100"
                         }`}
                       >
                         {isActive && (
                           <motion.span
                             layoutId="mobile-tray-active-pill"
+                            data-nara-indicator=""
                             aria-hidden="true"
                             transition={reduced ? { duration: 0 } : SPRING}
-                            className="pointer-events-none absolute inset-0 rounded-xl bg-zinc-800 border border-zinc-700/70 shadow-sm"
+                            className="lg-pill pointer-events-none absolute inset-0 rounded-xl bg-zinc-800 border border-zinc-700/70 shadow-sm"
                           />
                         )}
                         <span className="relative z-10">{item.label}</span>
