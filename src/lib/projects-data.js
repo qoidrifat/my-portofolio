@@ -994,7 +994,7 @@ To achieve optimal performance, an 'Aggressive Fine-Tuning' strategy was impleme
     challenges:
       '1. Public Data Minimization: Prevent internal user IDs, analytics counters, and raw phone numbers from leaking through public queries.\n   Solution: Introduced explicit server-side DTO whitelists (toPublicCatalogVendor, request-dto.ts) and opaque 128-bit contactRef handoffs, verified by regression tests.\n\n2. Encrypting Citizen Phone Numbers Without Breaking Lookups: Raw numbers had to be encrypted at rest while remaining searchable.\n   Solution: Built phoneVault.ts with HKDF-derived AES-GCM-256 ciphertext paired with separate HMAC-128 search keys and an idempotent zero-downtime migration sequence.\n\n3. Preventing Auth Drift Across 113 Public Functions: Large serverless codebases easily ship unguarded mutations.\n   Solution: Wrote public-surface-audit.test.ts to statically scan src/convex/*.ts on every test run and fail CI if any public endpoint omits an authorization guard.',
     githubUrl: 'https://github.com/qoidrifat/sumenepbukukerja',
-    demoUrl: 'https://sumenepbukukerja.freebuff.app',
+    demoUrl: 'https://sumenepbukukerja.com',
     featured: false,
     icon: Store,
     color: 'from-blue-500 to-cyan-500',

@@ -117,14 +117,14 @@ describe('upgraded knowledge coverage — 2-tier projects, grouped skills, full 
     ]) {
       expect(text, expected).toContain(expected);
     }
-    expect(text).toContain('https://sumenepbukukerja.freebuff.app');
+    expect(text).toContain('https://sumenepbukukerja.com');
     expect(text).toContain('https://qoidlab.my.id/projects/payrollpro');
   });
 
   it('activates technical deep-dive mode with architecture & demo URL on specific project queries', () => {
     const text = renderContextForPrompt({ question: 'Bagaimana arsitektur dan keamanan SumenepBukuKerja?' });
     expect(text).toContain('Architecture:');
-    expect(text).toContain('https://sumenepbukukerja.freebuff.app');
+    expect(text).toContain('https://sumenepbukukerja.com');
     expect(text).toContain('https://qoidlab.my.id/projects/sumenep-buku-kerja');
     expect(text.length).toBeLessThanOrEqual(3800);
   });
