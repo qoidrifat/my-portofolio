@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Download, Briefcase, Code2, CheckCircle2, FileText } from 'lucide-react';
+import { ArrowRight, Download, Briefcase, Code2, CheckCircle2, FileText, Play } from 'lucide-react';
 import { profile } from '@/lib/profile-data';
 import { useAnimatedCounter } from '@/hooks/useAnimatedCounter';
 import HeroDeveloperPass from '@/components/portofolio/HeroDeveloperPass';
+import IntroVideoModal from '@/components/portofolio/IntroVideoModal';
 import { useLanguage } from '@/lib/LanguageContext';
 
 function AnimatedStat({ value, suffix = '', label, icon: Icon, delay = 0 }) {
@@ -51,6 +53,7 @@ function StaticStat({ display, label, icon: Icon }) {
 export default function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
   const { lang } = useLanguage();
+  const [introOpen, setIntroOpen] = useState(false);
 
   const t = {
     en: {
@@ -62,6 +65,7 @@ export default function HeroSection() {
       explore: 'Explore My Work',
       viewCv: 'View CV',
       downloadCv: 'Download CV',
+      watchIntro: 'Watch Intro',
       capabilities: [
         'Full-Stack Web Apps',
         'Backend & REST APIs',
@@ -83,6 +87,7 @@ export default function HeroSection() {
       explore: 'Jelajahi Proyek',
       viewCv: 'Lihat CV',
       downloadCv: 'Unduh CV',
+      watchIntro: 'Tonton Intro',
       capabilities: [
         'Aplikasi Web Full-Stack',
         'Backend & REST API',
@@ -107,6 +112,7 @@ export default function HeroSection() {
     explore: 'Explore My Work',
     viewCv: 'View CV',
     downloadCv: 'Download CV',
+    watchIntro: 'Watch Intro',
     capabilities: [
       'Full-Stack Web Apps',
       'Backend & REST APIs',
@@ -250,6 +256,19 @@ export default function HeroSection() {
                 >
                   <Download className="w-4 h-4 text-accent-web" aria-hidden="true" />
                 </motion.a>
+
+                {/* Intro video — opens the luxury lightbox */}
+                <motion.button
+                  type="button"
+                  onClick={() => setIntroOpen(true)}
+                  className="lg-control p-3.5 bg-white/[0.04] border border-white/10 rounded-xl text-zinc-300 hover:text-white hover:bg-white/[0.08] hover:border-accent-web/30 transition-all duration-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-web"
+                  whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                  aria-label={t.watchIntro}
+                  title={t.watchIntro}
+                >
+                  <Play className="w-4 h-4 text-accent-web" aria-hidden="true" />
+                </motion.button>
               </div>
             </motion.div>
 
@@ -288,6 +307,8 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
+
+      <IntroVideoModal open={introOpen} onClose={() => setIntroOpen(false)} />
     </section>
   );
 }
