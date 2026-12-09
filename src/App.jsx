@@ -141,6 +141,10 @@ function App() {
     if (!introDone) return;
 
     const restoreScrolling = () => {
+      // A modal opened right after the intro owns the scroll lock now (e.g. the
+      // hero intro-video lightbox). Clearing it here would let the page scroll
+      // behind the dialog until the modal closes.
+      if (document.body.dataset.scrollLockedBy) return;
       document.body.style.overflow = '';
       document.body.style.position = '';
       document.body.style.height = '';

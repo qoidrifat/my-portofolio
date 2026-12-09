@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T01:37:08.458Z",
+  "generatedAt": "2026-12-09T07:32:32.638Z",
   "buildTime": "< 10s",
   "bundles": [
     {
@@ -16,14 +16,14 @@
     },
     {
       "name": "index.css",
-      "size": 105323,
-      "sizeLabel": "102.9 KB",
+      "size": 106633,
+      "sizeLabel": "104.1 KB",
       "type": "css"
     },
     {
       "name": "index.js",
-      "size": 98056,
-      "sizeLabel": "95.8 KB",
+      "size": 104115,
+      "sizeLabel": "101.7 KB",
       "type": "js"
     },
     {
@@ -34,13 +34,13 @@
     },
     {
       "name": "projects-data.js",
-      "size": 47852,
+      "size": 47843,
       "sizeLabel": "46.7 KB",
       "type": "js"
     },
     {
       "name": "GitHubSection.js",
-      "size": 43643,
+      "size": 43644,
       "sizeLabel": "42.6 KB",
       "type": "js"
     },
@@ -52,14 +52,14 @@
     },
     {
       "name": "HomeBelowFold.js",
-      "size": 41130,
+      "size": 41126,
       "sizeLabel": "40.2 KB",
       "type": "js"
     },
     {
       "name": "vendor-icons.js",
-      "size": 40264,
-      "sizeLabel": "39.3 KB",
+      "size": 40527,
+      "sizeLabel": "39.6 KB",
       "type": "js"
     },
     {
@@ -112,16 +112,16 @@
     }
   ],
   "summary": {
-    "totalJsSize": 911556,
-    "totalJsSizeLabel": "890.2 KB",
-    "totalCssSize": 105323,
-    "totalCssSizeLabel": "102.9 KB",
-    "totalPageSize": 1026228,
-    "totalPageSizeLabel": "1002.2 KB",
+    "totalJsSize": 917866,
+    "totalJsSizeLabel": "896.4 KB",
+    "totalCssSize": 106633,
+    "totalCssSizeLabel": "104.1 KB",
+    "totalPageSize": 1033848,
+    "totalPageSizeLabel": "1009.6 KB",
     "totalBundles": 18,
-    "totalSourceFiles": 73,
-    "totalLinesOfCode": 16943,
-    "jsxComponents": 51
+    "totalSourceFiles": 74,
+    "totalLinesOfCode": 17212,
+    "jsxComponents": 52
   },
   "scoresEstimated": {
     "performance": 78,
